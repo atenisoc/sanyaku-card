@@ -1,0 +1,19 @@
+/* 総当たり安全性ストレス: ループ/例外/未終了/リプレイ不一致/異常な効果回数を検出。 node sim/stress.js <1組局数> */
+for (const f of ['engine','cards','cards_ext','cards_weak','cards_late','cards_wipe','cards_extra','cards_six','cards_counter','cards_mecha','cards_puppet','cards_witch','cards_ai','custom','cards_board','cards_wheel','cards_gods','cards_maze','cards_chess','cards_garden','cards_dolls','cards_answer','cards_legacy','cards_silver','cards_black','cards_overload','cards_copycat','cards_uroboros','cards_zerograve','cards_hunter','cards_clock','cards_sand','cards_curse','cards_tri','cards_kg','cards_fd','cards_ann','cards_rs','cards_ew','cards_tt','cards_tea','cards_stage','cards_trump','cards_post','cards_hs','cards_val','cards_me','cards_illusion','cards_nc','cards_res','cards_babel','cards_std','cards_echo','cards_luna','cards_arena','cards_eater','cards_dimension','cards_sb','cards_im','cards_oc','cards_ct','cards_lq','cards_bs','cards_sh','cards_pt','cards_kd','cards_rb','cards_ag','cards_kx','cards_wb','cards_fa','cards_rw','cards_rn','cards_tk','collection','text_short','deck_ruby','deck_eval','card_numbers','balance_v1_1','balance_v1_2','balance_v1_3','balance_v1_4','balance_v1_5','balance_v1_6','balance_v1_7','balance_v1_8','balance_v1_9','balance_v2_0','balance_v2_1','balance_v2_2','balance_v2_3','balance_v2_4','balance_v2_5','balance_v2_6','balance_v2_7','balance_v2_8','balance_v2_9','balance_v3_0','balance_v3_1','balance_v3_2','balance_v3_3','balance_v3_4','balance_v3_5','balance_v3_6','balance_v3_7','balance_v3_8','balance_v3_9','ai']) require('../src/' + f + '.js');   // ui/build.js と同じ並び(2026-12-23 読み込み漏れの修正)
+const X = globalThis.W3; const N = +process.argv[2] || 60;
+const OPT = {}; for (const k of 'ext weak late wipe extra six counter mecha puppet witch ai board wheel maze chess garden dolls answer legacy silver black overload copycat uroboros zerograve hunter clock sand curse tri'.split(' ')) OPT[k] = true;
+const C = X.buildCards(require('../src/balance_v3_9.js'), 'v3.9', OPT);   // 最新のカード・バランス(新デッキを含む)
+const PS = X.deckPresets(...Array(25).fill(true)); const keys = Object.keys(PS); const LVS = ['EASY', 'NORMAL', 'HARD'];   // 全プリセット
+{ const kg = X.pickExtrasFor('kigai', PS.kigai.ids, C.map, X.mulberry32(1), 10); if (kg.join() !== 'kg1,kg2,kg3,kg4,kg5,kg6,kg7,kg8,kg9,kg10') { console.log('機骸昇神のエクストラがkg1〜kg10ではない: ' + kg.join()); process.exit(1); } }   // 機骸昇神の試験が本来のエクストラで行われること
+const bad = []; let games = 0, maxEff = 0, maxTurn = 0, maxEffAt = '';
+for (let i = 0; i < keys.length; i++) for (let j = i; j < keys.length; j++) for (let k = 0; k < N; k++) {
+  const seed = 9100000 + (i * 40 + j) * 5000 + k, first = k % 2, l0 = LVS[k % 3], l1 = LVS[(k + 1) % 3]; games++;
+  try {
+    const e0 = X.pickExtrasFor(keys[i], PS[keys[i]].ids, C.map, X.mulberry32(seed * 31 + 7), 10), e1 = X.pickExtrasFor(keys[j], PS[keys[j]].ids, C.map, X.mulberry32(seed * 31 + 8), 10);
+    const g = new X.Game({ cards: C.map, cardsLabel: 'v3.9', seed, first, decks: [PS[keys[i]].ids, PS[keys[j]].ids], extras: [e0, e1], log: false, ctrls: [X.makeAI(l0, seed * 2 + 1), X.makeAI(l1, seed * 2 + 2)] }).run();
+    if (!g.over) bad.push([keys[i], keys[j], seed, '未終了']); else if (g.endReason === 'loop' || g.st.loop) bad.push([keys[i], keys[j], seed, 'ループ判定']);
+    if (g.effCount > maxEff) { maxEff = g.effCount; maxEffAt = keys[i] + 'vs' + keys[j] + '#' + seed; } maxTurn = Math.max(maxTurn, g.endTurn || g.turn || 0);
+    if (k % 10 === 0) { const g2 = X.replay(g.exportReplay(), C.map); if (g2.winner !== g.winner || g2.endTurn !== g.endTurn) bad.push([keys[i], keys[j], seed, 'リプレイ不一致']); }
+  } catch (e) { bad.push([keys[i], keys[j], seed, '例外 ' + String(e && e.stack || e).split('\n').slice(0, 3).join(' | ')]); }
+}
+console.log(JSON.stringify({ games, maxEff, maxEffAt, maxTurn, bad: bad.length })); bad.slice(0, 15).forEach((b) => console.log(b.join(' ')));
