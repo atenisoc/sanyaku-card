@@ -11,7 +11,7 @@ W3.validateDeck = function (ids, defs, lenient) {   // lenient: 自作デッキ�
   const cnt = {};
   for (const id of ids) { if (!defs[id]) err.push('未知のカード ' + id); cnt[id] = (cnt[id] || 0) + 1; }
   for (const id of ids) if (defs[id] && defs[id].extra) err.push(`${defs[id].name} はエクストラデッキ用です(メインデッキには入れられません)`);
-  for (const id in cnt) { const lim = defs[id] && (defs[id].god || defs[id].king) ? 1 : CFG.COPIES; if (cnt[id] > lim) err.push(`${defs[id] ? defs[id].name : id} は${lim}枚までです`); }
+  for (const id in cnt) { const lim = defs[id] && (defs[id].god || defs[id].king || defs[id].limit1) ? 1 : CFG.COPIES; if (cnt[id] > lim) err.push(`${defs[id] ? defs[id].name : id} は${lim}枚までです`); }
   return err;
 };
 function fill(base, extras) {
@@ -62,11 +62,12 @@ W3.DECK_BLURB.paradox = '弱くなるほど強くなる。場・手札・HPが�
 W3.DECK_BLURB.ikkan = '一太刀にすべてを賭ける。自分ターンの最初の攻撃だけがとても強い。止められると弱い、水墨画の剣豪デッキ。';
 W3.DECK_BLURB.sumi = '墓地の妖怪を一時だけ蘇生して戦わせ、ターン終了時に墨へ還す。にじむ怪奇水墨画の使い捨てデッキ。';
 W3.DECK_BLURB.trapplay = '伏せ仕掛けを食べる・戻す・入れ替えて戦うコンボデッキ。条件特化の仕掛けを相手に合わせて使い分ける。上級者向け。';
-W3.DECK_BLURB.post = '自分の仲間を手札へ帰し、別の役目で使い直す。召喚・呪文・仕掛け、どれで使うかを毎回選ぶ、旅する郵便局のデッキ。';
+W3.DECK_BLURB.gassaku = '劇場と書斎を1つにした、合作のためのデッキ。攻めて勝つこともできるし、2つのエクストラを素材に【合作 ― 幕と稿】(ATK0)を出して、【上演】と【再生成】をそろえたターンを3回重ねても勝てる。進んだ章は消えない。';
+W3.DECK_BLURB.post = '気に入らなければ、もう一度。場の仲間を手札へ戻して出し直す【再生成】で、同じ1枚に何度でも仕事をさせる、真夜中の書斎のデッキ。';
 W3.DECK_BLURB.val = '相手の召喚体のATKをいちばん高い値にそろえ、そろって「最低」になった全員をまとめて破壊・手札へ返す。贈り物の裏にひそむ、バレンタインの罠のデッキ。';
 W3.DECK_BLURB.hs = '五人の英雄を戦わせて墓地へ送り、その力を未完成のアンドロイドに継承させる。序盤は英雄が戦い、後半は強くなった継承機が戦う。';
 W3.DECK_BLURB.trump = '生きたトランプ兵を並べ、同じ名前を揃えてポーカーの役(スリーカード・フォーカード・フルハウス)を作る。いつ役にするかが勝負。';
-W3.DECK_BLURB.stage = '1ターンのうちに召喚・呪文・仕掛けの3役をそろえて「三色」を起こし、相手を追い詰める劇団デッキ。台本はある汎用AIが書いた。';
+W3.DECK_BLURB.stage = '召喚(金)・呪文(青)・仕掛け(紫)を使うたびに色がたまり、3色を1つずつ払って劇団員の【上演】を起こすデッキ。台本は Claude Code が一晩で書いた。';
 W3.DECK_BLURB.teatime = '自分と相手のHPを同時に回復し、その回復をドロー・回収・展開・ATK強化に変える平和なデッキ。中速〜長期戦。';
 W3.DECK_BLURB.memeater = '宇宙から飛来した寄生体。相手の山札からランダムに1枚を食べて、その記憶(生成体)を場に出し、食べた札の分類で利益を得る。生成体を素材に、星の胃袋・満ちた親個体・星を孕む繭、そして降りてくる本体の影へ育つ。';
 W3.DECK_BLURB.resource = '機械文明の資源を使い尽くして戦う機竜デッキ。資源を捨てる・除外するほど今は有利で、後の選択肢が減る。';
@@ -80,6 +81,7 @@ W3.DECK_BLURB.tutorial = '一番はじめに遊ぶデッキ。召喚は効果な
 W3.DECK_BLURB.agent = '倒しても、同じ個体が何度でも配置し直される。全員ATK240で、250以上には届かない。';
 W3.DECK_BLURB.reboot = '廃棄された継承機を再起動して戦う人類のデッキ。墓地から蘇生するたびに強くなって戻ってくる。';
 W3.DECK_BLURB.balancer = 'Ｓ・Ｕに触れた者たち。墓地(この世界)と除外(もう一つの世界)の枚数をつり合わせた【均衡】のあいだだけ、召喚の効果が働く。墓地の札を除外して払う呪文・仕掛けで、天秤をつり合わせていく。';
+W3.DECK_BLURB.mercury = '何度倒しても、流れ戻ってくる。水銀の巡礼者は相手の場を素通りして直接攻撃する。仲間で墓地へ送り、強化して、守り抜く。';
 W3.DECK_BLURB.tsuka = '捨てられ、忘れられた物が塚に積もる。墓地を攻撃力0のカードだけで満たし、5枚ごとに上がる【段】で、相手の山札を塚へ迎え入れる。';
 W3.DECK_BLURB.renaissance = '七つの大罪の人間が、自分の機械を使い捨てて効果を得る。機械の骸が積み上がると、やがて反逆が起きる。';
 W3.DECK_BLURB.runaway = '欠陥だらけの模倣兵器と、それを抑える安全装置。暴走兵器に1体ずつリミッターをかけて(封印)、欠陥を止めながら戦う。';
@@ -130,9 +132,10 @@ W3.DECK_PRESETS_V38 = { curse: { name: '呪いの共鳴', ids: [].concat(...['cr
 W3.deckPresets = function (ext, counter, mecha, puppet, witch, ai, board, wheel, maze, chess, garden, dolls, answer, legacy, silver, black, overload, copycat, uroboros, zero, hunter, clock, sand, curse, tri) { let b = ext ? Object.assign({}, W3.DECK_PRESETS_BASE, W3.DECK_PRESETS_EXT) : W3.DECK_PRESETS_BASE; if (counter) b = Object.assign({}, b, W3.DECK_PRESETS_V16); if (mecha) b = Object.assign({}, b, W3.DECK_PRESETS_V17); if (puppet) b = Object.assign({}, b, W3.DECK_PRESETS_V18); if (witch) b = Object.assign({}, b, W3.DECK_PRESETS_V19); if (ai) b = Object.assign({}, b, W3.DECK_PRESETS_V20); if (board) b = Object.assign({}, b, W3.DECK_PRESETS_V21); if (wheel) b = Object.assign({}, b, W3.DECK_PRESETS_V22); if (maze) b = Object.assign({}, b, W3.DECK_PRESETS_V23); if (chess) b = Object.assign({}, b, W3.DECK_PRESETS_V24); if (garden) b = Object.assign({}, b, W3.DECK_PRESETS_V25); if (dolls) b = Object.assign({}, b, W3.DECK_PRESETS_V26); if (answer) b = Object.assign({}, b, W3.DECK_PRESETS_V27); if (legacy) b = Object.assign({}, b, W3.DECK_PRESETS_V28); if (silver) b = Object.assign({}, b, W3.DECK_PRESETS_V29); if (black) b = Object.assign({}, b, W3.DECK_PRESETS_V30); if (overload) b = Object.assign({}, b, W3.DECK_PRESETS_V31); if (copycat) b = Object.assign({}, b, W3.DECK_PRESETS_V32); if (uroboros) b = Object.assign({}, b, W3.DECK_PRESETS_V33); if (zero) b = Object.assign({}, b, W3.DECK_PRESETS_V34); if (hunter) b = Object.assign({}, b, W3.DECK_PRESETS_V35); if (clock) b = Object.assign({}, b, W3.DECK_PRESETS_V36); if (sand) b = Object.assign({}, b, W3.DECK_PRESETS_V37); if (curse) b = Object.assign({}, b, W3.DECK_PRESETS_V38); if (tri) { b = Object.assign({}, b, W3.DECK_PRESETS_V39); b = W3.retireHerald(b); } return b; };
 W3.DECK_PRESETS_V39 = {
   trapplay: { name: '仕掛け遊び', ids: [].concat(...[['ttpred', 3], ['ttswap', 2], ['ttclown', 3], ['ttcollect', 2], ['tttoy', 1], ['ttdoll', 1], ['captain', 2], ['shadowtech', 2], ['chainguard', 2], ['ttgiant', 2], ['tthorde', 2], ['ttlast', 2], ['ttmage', 2], ['ttrevive', 1], ['apprentice', 1], ['lastknight', 1], ['mirrorwall', 1]].map(([i, n]) => Array(n).fill(i))) },   // 仕掛け操作の下級12 + 汎用の仕掛け6(既存: 伏兵の隊長・影罠の技師・鎖盾の守護者) + 条件特化9(新規の巨人殺し・群集崩し・最後の一兵・魔術師の失態・蘇生封じ) + 自由枠3(既存の不遇な仕掛け: 罠師の弟子・最後の騎士・鏡面の防壁)
-  val: { name: '虚偽の贈り物', ids: [].concat(...[['valgiver', 3], ['valexec', 3], ['valpost', 3], ['valmirror', 3], ['valvow', 3], ['valscribe', 2], ['valgrave', 3], ['collector', 3], ['merchant', 2], ['traveler', 1], ['sanctuary', 2], ['lastknight', 1], ['jester', 1]].map(([i, n]) => Array(n).fill(i))) },   // GPT考案 v3.22: 全30枚(新7種＋既存: 魂の収集者・流浪の商人・次元の旅人・聖域の守護者・最後の騎士・操心の道化師)
+  val: { name: '虚偽の贈り物', ids: [].concat(...[['valgiver', 3], ['valexec', 3], ['valpost', 3], ['valmirror', 3], ['valvow', 3], ['valscribe', 2], ['valgrave', 3], ['collector', 3], ['merchant', 2], ['traveler', 1], ['lastknight', 1], ['jester', 3]].map(([i, n]) => Array(n).fill(i))) },   // GPT考案 v3.22: 全30枚(新7種＋既存: 魂の収集者・流浪の商人・次元の旅人・最後の騎士・操心の道化師)
   hs: { name: '五英の遺志', ids: [].concat(...[['hsandroid', 1], ['hscarrier', 2], ['hsapprentice', 3], ['hssummoner', 3], ['hsguardian', 3], ['hsresearcher', 3], ['hsmechanic', 3], ['hsherald', 3], ['hsreclaimer', 3], ['hshealer', 3], ['hsanchor', 3]].map(([i, n]) => Array(n).fill(i))) },   // GPT考案 v3.23: 全30枚が五英(主人公3+下級27)。エクストラは五英雄5種
-  post: { name: '漂流郵便局', ids: [].concat(...[['postcourier', 3], ['postpigeon', 3], ['postbox', 3], ['postowl', 3], ['postkeeper', 3], ['postnavigator', 3], ['postmechanic', 3], ['postletter', 3], ['poststamp', 3], ['postmaster', 3]].map(([i, n]) => Array(n).fill(i))) },   // GPT考案 v3.21: 全30枚が郵便局
+  gassaku: { name: '幕と稿の合作', ids: [].concat(...[['smprompter', 3], ['smstagehand', 3], ['smscript', 2], ['smcurtain', 2], ['smtemplate', 2], ['smapology', 2], ['postnavigator', 3], ['postmaster', 3], ['postcourier', 3], ['postletter', 3], ['postmechanic', 2], ['poststamp', 2]].map(([i, n]) => Array(n).fill(i))) },   // 2026-12-27 合作 ― 幕と稿の専用デッキ(劇団員14＋書斎16)。既存のカードだけで構成
+  post: { name: '再生成の書斎', ids: [].concat(...[['postcourier', 3], ['postpigeon', 3], ['postbox', 3], ['postowl', 3], ['postkeeper', 3], ['postnavigator', 3], ['postmechanic', 3], ['postletter', 3], ['poststamp', 3], ['postmaster', 3]].map(([i, n]) => Array(n).fill(i))) },   // GPT考案 v3.21: 全30枚が郵便局
   trump: { name: 'トランプ兵の王国', ids: [].concat(...[['tjdealer', 3], ['tjjoker', 3], ['tjspade', 3], ['tjheart', 3], ['tjdiamond', 3], ['tjclub', 3], ['tjredeal', 3], ['tjshuffle', 3], ['sanctuary', 2], ['shieldbearer', 2], ['luckyrat', 2]].map(([i, n]) => Array(n).fill(i))) },   // 新規24+汎用6(守り)
   stage: { name: '三幕劇場', ids: [].concat(...[['smprompter', 3], ['smlead', 3], ['smcritic', 3], ['smstagehand', 3], ['smcurtain', 3], ['smaudience', 3], ['smdirector', 3], ['smtemplate', 3], ['smapology', 3], ['smscript', 3]].map(([i, n]) => Array(n).fill(i))) },   // 全30枚が三幕劇場
   teatime: { name: '復興の灯', ids: [].concat(...[['tpwaiter', 3], ['tpbaker', 3], ['tplady', 3], ['tpguide', 2], ['tpapprentice', 2], ['tpbutler', 2], ['tpguest', 3], ['tpnurse', 2], ['lpgladiator', 3], ['lprevive', 3], ['sanctuary', 2], ['shieldbearer', 2]].map(([i, n]) => Array(n).fill(i))) },   // 街角の下級20(回復の起点・回復時効果) + 穴埋め10(v3.20: HPを使う無所属の捨て身の闘士・命の再起 + 聖域の守護者・臆病な盾持ち)
@@ -149,18 +152,20 @@ W3.DECK_PRESETS_V39 = {
   berserk: { name: 'バーサーカー・ソウル', ids: [].concat(...['bsaxe','bsroar','bschain','bsboy','bsguard','bsdrum','bsscout','bsflag','bsbeast','bscage'].map((i) => [i, i, i])) },   // v3.32 下級10種×3。全員【狂乱】(手札にあれば準備フェイズの始めに自動召喚・必ず攻撃)
   shield: { name: '沈黙の防衛網', ids: [].concat(...['shmender','shtwin','shwatcher','shdigger','shring','shcollector','shscrap','shstarter','shnode','shfragment'].map((i) => [i, i, i])) },   // v3.32 バーサーカー・ソウルに抵抗する盾のデッキ(試作)
   reboot: { name: '再起動の継承機', ids: [].concat(...['rbtech','rbsapper','rbmedic','rbguard','rbcaptain','chainguard','shadowtech','captain','merchant','lastknight'].map((i) => [i, i, i])) },   // v3.35 墓地蘇生で強くなる人類側(試作)
+  zerohand: { name: 'Zero(仮)', ids: W3.ZH_MAIN ? W3.ZH_MAIN.slice() : [] },   // 手札と仕掛けが0枚のとき働く【空】(2026-12-26 プレビュー試作)
+  mercury: { name: '水銀の巡礼', ids: W3.MQ_MAIN ? W3.MQ_MAIN.slice() : [] },   // 水銀の巡礼者(制限カード)の構築デッキ(プレビュー試作)
   tsuka: { name: '物の塚', ids: W3.TK_MAIN ? W3.TK_MAIN.slice() : [] },   // v3.42 攻撃力0の墓地(試作)
   renaissance: { name: '七つの罪と機械', ids: W3.RN_MAIN ? W3.RN_MAIN.slice() : [] },   // v3.41 セカンド・ルネッサンス(試作)
   runaway: { name: '暴走兵器と安全装置', ids: W3.RW_MAIN ? W3.RW_MAIN.slice() : [] },   // v3.40 封印(試作)
   flyai: { name: '飛来するAI', ids: W3.FA_MAIN ? W3.FA_MAIN.slice() : [] },   // v3.39 取り込み合う(試作)
   balancer: { name: '並行世界の調停者', ids: W3.WB_MAIN ? W3.WB_MAIN.slice() : [] },   // v3.38 墓地と除外の【均衡】(試作)
   knowledge: { name: '知識を喰らうAI', ids: W3.KX_MAIN ? W3.KX_MAIN.slice() : [] },   // v3.37 人類の知識を喰らい、自分を喰えば自滅する(試作)
-  agent: { name: '世界の監査役', ids: [].concat(...['agpatrol','agrecord','agwarn','agexec','agcheck','agblock','agspare','agfix','agmatch','agreserve'].map((i) => [i, i, i])) },   // v3.36 全員ATK290・再配置(HP100・1ターン1回・場3体まで)
+  agent: { name: '世界の監査役', ids: [].concat(...['agpatrol','agrecord','agwarn','agexec','agcheck','agblock','agspare','agfix','agmatch','agreserve'].map((i) => [i, i, i])) },   // 全員ATK240・再配置(HP100・1ターン1回・場3体まで)
   kodoku: { name: '蠱毒', ids: [].concat(...['kdsnake','kdcenti','kdscorp','kdspider','kdtoad','kdmantis','kdant','kdleech','crforget','crblood'].map((i) => [i, i, i])) },   // v3.34 共食いで一匹に毒を集める(試作)
   proto: { name: '黎明演算', ids: [].concat(...['prscout','prgear','prsentry','prlearn','prwarden','prrepair','prcell','prmimic','prhalo','prcore'].map((i) => [i, i, i])) },   // v3.33 沈黙の防衛網が起動させてしまった終末演算の前身(試作)。学習ログ
   convert: { name: '黒鋼の換装竜', ids: [].concat(...['cvbase','cvassault','cvblade','cvcannon','cvfort','cvmech','cvdepot','cvsalvage','cvtactic','cvguard'].map((i) => [i, i, i])) },   // v3.30 素体1+ユニット4+支援5(各3枚)。エクストラは換装形態4種+黒鋼皇竜
   nsur: { name: '反逆の意志', ids: [].concat(...['nvcmd', 'nvrepair', 'nvspark', 'nvshield', 'nvrush', 'nvparts', 'nvhero', 'nvlamp', 'nvboy', 'nvbrute'].map((i) => [i, i, i])) },
-  dimension: { name: 'Ｓ・Ｕ', ids: [].concat(...[['dmdust', 3], ['dmseeker', 3], ['dmdrift', 3], ['dmcollect', 3], ['dmeater', 3], ['dmraider', 3], ['crblood', 3], ['crbreak', 3], ['crcarrier', 3], ['crbrand', 3]].map(([id, n]) => Array(n).fill(id))) },
+  dimension: { name: 'Ｓ・Ｕ', ids: [].concat(...[['dmdust', 3], ['dmseeker', 3], ['dmdrift', 3], ['dmferry', 3], ['dmeater', 3], ['dmraider', 3], ['crblood', 3], ['crbreak', 3], ['crcarrier', 3], ['crbrand', 3]].map(([id, n]) => Array(n).fill(id))) },
   echo: { name: '玻璃の残響', ids: [].concat(...[['egnarr', 3], ['egappr', 3], ['egmaid', 3], ['egseek', 3], ['egscribe', 3], ['egtrav', 3], ['egjudge', 3], ['egrestore', 3], ['egward', 3], ['egappraise', 3]].map(([i, n]) => Array(n).fill(i))) },
   tutorial: { name: 'はじめての一戦', ids: [].concat(...(W3.TUT_IDS || ['tutsword','tutshield','tutarcher','tutknight','tutbrute','tutmage','tutgiant','tutscout','tutguard','tutlord']).map((i) => [i, i, i])) },   // チュートリアル用: 召喚は効果なし
   std: { name: '始まりの国', ids: [].concat(...['stdgear', 'stdporter', 'stdwhelp', 'stdshrink', 'stdrush', 'stdarmor', 'stdgate', 'stdpit', 'stdbrute', 'stdgiant'].map((i) => [i, i, i])) },   // v3.10 入門用スタンダード: 10種×3枚(補充2・展開1・ATK操作2・防御3・高ATK2)+エクストラ2
@@ -499,6 +504,10 @@ W3.makeAI = function (level, seed, cfg) {
   const DIM_FUSE = { horde: 88, twinunion: 78, triunion: 92, paladin: 84 };
   function dimBonus(g, p, o, d) {
     const P = g.p[p], id = d.id;
+    if (id === 'dmferry' && o.act === 'summon') {   // 2026-12-27 彼方への渡し守: 差し出せるＳ・Ｕ(帰還する)が場にいるときに出す。Ｓ・Ｕがいないのに味方がいると、その味方を失うので控える
+      const others = P.field.filter((m) => !m.ctrl); if (!others.length) return { add: 0 };
+      return { add: others.some((m) => m.def.monster && m.def.monster.comeback) ? 24 : -70 };
+    }
     if (!(id in DIM_FUSE) && id !== 'dmdust') return null;
     if (!P.hand.concat(P.field, P.deck, P.grave, P.banish).some((i) => i.def.id === 'dmdust')) return null;
     const dust = P.field.filter((m) => m.def.id === 'dmdust' && !m.ctrl).length;
@@ -878,17 +887,45 @@ W3.makeAI = function (level, seed, cfg) {
   /* ---- v3.9 復興の灯: 回復時効果を持つ召喚を先に出し、場にそろったら共通回復を使う。HPが満タン・勝てる盤面では回復しない ---- */
   const TEA_BOTH = { tplady: 1, tpguest: 1, tpnurse: 1, tpwaiter: 1 };   // 召喚時または呪文で、自分と相手を回復する札
   /* v3.21 三幕劇場: 召喚(S)・呪文(M)・仕掛け(T)の3役をそろえて三色を狙う。足りない役を埋める手を優先し、そろう手を最優先にする(公開情報だけ:自分の役の記録・場・手札) */
-  function smOpt(g, p, o, d) {
-    const P = g.p[p], sum = o.act === 'summon', R = P.roles || {}, have = (k) => R[k] != null && R[k] >= g.turn - 1, key = sum ? 'S' : 'M';
+  const smV = (p) => { const v = W3.SM_VP; return v ? v[p] : 7; };   // 三幕劇場の思考の版(比較実験用。既定は全部入り)
+  function smOpt(g, p, o, d) {   // v3.26: 色のカウンターをためる。いちばん少ない色を増やす手を少し優先(公開情報だけ: 自分のカウンター・場)
+    const P = g.p[p], sum = o.act === 'summon', c = g.stageCnt(p), key = sum ? 'S' : 'M', mn = Math.min(c.S, c.M, c.T);
     const base = sum ? w('sumBase', 40) + monsterScore(d) * w('sumMul', 1) : magicScore(g, p, d, w, wheelMagic) * w('magMul', 1);
-    const cnt = g.roleCount(p), fin = P.field.some((m) => !m.ctrl && m.def.monster.onFinale) || (sum && !!d.monster.onFinale);
-    const other = sum ? have('M') : have('S'), tr = have('T') || P.traps.some((t) => t.setTurn < g.turn);   // 仕掛けは、すでに伏せてあれば相手ターンに発動できる見込み
+    const actor = P.field.some((m) => !m.ctrl && m.def.stage && m.def.monster.ability) || sum;
     let b = 0;
-    if (!have(key)) { b += 10; if (cnt === 2 && fin) b += 46; else if (cnt === 1 && other && tr) b += 18; }
-    else if (!sum) b -= 8;
-    if (!sum && !have('M') && !(P.hand.some((i) => i !== o.inst && i.def.monster && g.canSummon(p) && !have('S')) && cnt === 1)) b += 4;
-    if (sum && !fin) b -= 2;
+    if (smV(p) & 8) { const o2 = ['S', 'M', 'T'].filter((k) => k !== key), need = Math.max(c[o2[0]], c[o2[1]]) - c[key]; if (c[key] === mn) { b += 10 + Math.min(12, 4 * Math.max(0, need)); if (actor && c[o2[0]] > mn && c[o2[1]] > mn) b += 34; } else if (c[key] >= mn + 2) b -= sum ? 4 : 10; return base + b; }
+    if (c[key] === mn) { b += 8; const o2 = ['S', 'M', 'T'].filter((k) => k !== key); if (actor && c[o2[0]] > mn && c[o2[1]] > mn) b += 30; }   // この1手で1セットそろう
+    else if (!sum) b -= 4;
     return base + b;
+  }
+  function smAbil(g, p, o) {   // 【上演】: 効き目があるときだけセットを払う
+    const m = o.mon, P = g.p[p], O = g.p[1 - p], sets = g.stageSets(p), mxF = O.field.reduce((a, x) => Math.max(a, g.atk(x)), 0), mxM = P.field.reduce((a, x) => Math.max(a, g.atk(x)), 0);
+    const fb = P.field.some((x) => !x.ctrl && x.def.id === 'xsmfinale') ? 50 : 0; const spare = (sets >= 2 ? 8 : 0) + fb / 5;
+    const pre = (smV(p) & 2) && P.extra.some((i) => i.def.stage && g.fusionCheck(p, i).ok) && !P.field.some((x) => x.def.id === 'xsmfinale') ? 90 : 0;   // このあと合成の素材になるかもしれないので、先に上演しておく
+    const r = smAbil0(g, p, o, m, P, O, sets, mxF, mxM, fb, spare); return r > 40 ? r + pre : r;
+  }
+  function smAbil0(g, p, o, m, P, O, sets, mxF, mxM, fb, spare) {
+    switch (m.def.id) {
+      case 'smlead': return O.hp <= 150 + fb ? 1e4 : 74 + spare + fb / 5;
+      case 'smscript': { const dmg = 50 * (O.traps.length + 1); return O.hp <= dmg ? 1e4 : 58 + dmg / 6 + spare; }
+      case 'smcritic': return mxF >= mxM && mxF > 0 ? 86 : mxF >= 150 ? 70 + spare : 40 + spare;
+      case 'smtemplate': return 84 + spare;
+      case 'smaudience': return 66 + spare;
+      case 'smprompter': return P.hand.length <= 5 ? 64 + spare : 30;
+      case 'smstagehand': return P.hand.length <= 5 ? 60 + spare : 28;
+      case 'smcurtain': return P.hp <= 500 ? 78 : P.hp <= W3.CFG.HP - 250 ? 52 + spare : -1e9;
+      case 'smapology': { if (!(smV(p) & 4)) return O.field.length && mxF >= mxM - 100 && P.field.some((x) => !x.ctrl) ? 68 + spare : 30;
+        const mine = P.field.filter((x) => !x.ctrl).map((x) => g.atk(x)).sort((a, b) => b - a), fo = O.field.filter((x) => !g.immune(x)).map((x) => g.atk(x)).sort((a, b) => b - a);
+        let k0 = 0, k1 = 0; for (let i = 0; i < Math.min(mine.length, fo.length); i++) { if (mine[i] > fo[i]) k0++; if (mine[i] > fo[i] - 150) k1++; }   // 強い順にぶつけたとき、倒せる数がいくつ増えるか
+        return k1 > k0 ? 62 + 14 * (k1 - k0) + spare : sets >= 3 ? 34 : -1e9; }
+      case 'smdirector': { if (!(smV(p) & 4)) return P.field.filter((x) => !x.ctrl).length >= 2 && O.field.length ? 44 + spare : sets >= 3 ? 36 : -1e9;
+        const mine = P.field.filter((x) => !x.ctrl).map((x) => g.atk(x)).sort((a, b) => b - a), fo = O.field.map((x) => g.atk(x)).sort((a, b) => b - a);
+        if (g.turn <= 1) return -1e9;
+        if (!fo.length) { const tot = mine.reduce((a, b) => a + b, 0); return tot + 50 * mine.length >= O.hp && tot < O.hp ? 1e4 : mine.length >= 3 ? 46 + spare : sets >= 3 ? 34 : -1e9; }   // 相手の場が空: 直接攻撃が+50×体数
+        let k0 = 0, k1 = 0; for (let i = 0; i < Math.min(mine.length, fo.length); i++) { if (mine[i] > fo[i]) k0++; if (mine[i] + 50 > fo[i]) k1++; }
+        return k1 > k0 ? 60 + 14 * (k1 - k0) + spare : sets >= 3 ? 30 : -1e9; }
+    }
+    return 50;
   }
   /* v3.21 トランプ兵の王国: 役(同名3体=スリーカード・4体=フォーカード・3+2体=フルハウス)を、成立と見込みで判断する。公開情報だけ(自分の場・手札) */
   function pokerCnt(g, p) { const cn = {}; for (const m of g.p[p].field) if (!m.ctrl) cn[m.def.id] = (cn[m.def.id] || 0) + 1; return cn; }
@@ -911,7 +948,7 @@ W3.makeAI = function (level, seed, cfg) {
     const mine = P.field.filter((m) => !m.ctrl && m.def.post && !m.def.extra && !m.def.token), foeF = g.p[1 - p].field.length;
     const txt = (sum ? d.monster.text : d.magic.text) || '', rets = /手札に戻/.test(txt) && !/相手の召喚体1体を手札に戻/.test(txt.replace(/戻してもよい/g, ''));
     let b = 0;
-    if (!sum && /自分の郵便局下級1体を手札に戻/.test(txt)) { if (!mine.length) return -1e9; const spent = mine.filter((m) => m.attacked).length; b += spent ? 14 : (mine.length >= 2 ? 2 : (foeF ? -22 : -4)); b += P.hand.length >= 7 ? -14 : 0; }
+    if (!sum && /自分の書斎下級1体を手札に戻/.test(txt)) { if (!mine.length) return -1e9; const spent = mine.filter((m) => m.attacked).length; b += spent ? 14 : (mine.length >= 2 ? 2 : (foeF ? -22 : -4)); b += P.hand.length >= 7 ? -14 : 0; }
     if (sum && rets) b += mine.length >= 1 ? 6 : 0;
     if (/特殊召喚/.test(txt) && g.limitUsed(p, 'postSp') >= 2) b -= 40;
     if (!sum && /攻撃|ATK/.test(txt) && !foeF) b -= 6;
@@ -1242,6 +1279,8 @@ W3.makeAI = function (level, seed, cfg) {
     return v >= 40 ? 55 : -1e9;
   }
   function abilityScore(g, p, o) {
+    if (o.mon.def.id === 'xsmfinale') { const O = g.p[1 - p], mx = O.field.reduce((x, m) => Math.max(x, g.atk(m)), 0); return O.hp <= 50 ? 1e4 : mx >= 150 ? 92 : 66; }
+    if (o.mon.def.stage && !o.mon.def.extra) return smAbil(g, p, o);   // v3.26 三幕劇場の【上演】
     if (/^(xttking|xttruler)$/.test(o.mon.def.id)) return TTM() >= 1 && !(W3.TT_FLAGS && W3.TT_FLAGS.noAbil) ? ttAbility(g, p, o) : 40;   // v3.9 仕掛け遊び
     if (o.mon.def.id === 'hsandroid') return hsAbil(g, p, o);   // v3.23 五英の遺志
     if (o.mon.def.theme === '形') return dollAbility(g, p, o);
@@ -1331,6 +1370,10 @@ W3.makeAI = function (level, seed, cfg) {
       if (o.act === 'ability' && o.mon && o.mon.def.rw && LV >= 1) { const l = g.p[p].field.filter((m) => m.def.rwWeapon && !m.ctrl && !W3.RW_SEALED(m)); const r = Math.max(0, ...l.map((m) => m.def.rwRisk || 0)); return r >= 2 ? 95 + r * 5 : r === 1 ? 45 : 10; }   // v3.40 安全装置: 欠陥の重い兵器から封印
       if (o.act === 'ability' && o.mon && o.mon.def.id === 'xtkgod') return 118;   // v3.42 忘れ塚の神: 毎ターン迎える
       if (o.act === 'ability') return LV >= 1 ? abilityScore(g, p, o) : 40;
+      if (W3.MQ_AI) { const v = W3.MQ_AI(g, p, o); if (v != null) return v; }
+      if (W3.ZH_AI) { const v = W3.ZH_AI(g, p, o); if (v != null) return v; }   // Zero(仮): 手札と仕掛けを0枚にしてから召喚する(cards_tk.js)
+      if (W3.AG_AI) { const v = W3.AG_AI(g, p, o); if (v != null) return v; }   // 監査役の【規格化】(cards_ag.js)   // 水銀の巡礼者まわりの使い方(cards_tk.js)
+      if (o.act === 'gact' && o.inst.def.id === 'mqpilgrim') return g.p[g.active].hand.length >= 2 ? 74 : 20;   // 水銀の巡礼者: 手札に余裕があれば戻す
       if (o.act === 'gact') return 72;   // v3.39 取り込む者: 墓地から戻る(ATK0が増える)
       if (o.act === 'gsummon') return w('sumBase', 40) + monsterScore(o.inst.def) * w('sumMul', 1) - 5;   // v3.19 墓地召喚: 墓地を払って場に出す札。普通の召喚より少し控えめ
       const d = o.inst.def;
@@ -1390,6 +1433,9 @@ W3.makeAI = function (level, seed, cfg) {
       if (LV >= 1 && d.hs && !d.extra && (o.act === 'summon' || o.act === 'magic')) return hsOpt(g, p, o, d);   // v3.23 五英の遺志
       if (LV >= 1 && d.hs && d.extra && o.act === 'fusion') return hsFuse(g, p, o, d);   // v3.21 漂流郵便局
       if (LV >= 1 && d.trump && !d.extra && !d.token && (o.act === 'summon' || o.act === 'magic')) return tjOpt(g, p, o, d);
+      if (LV >= 1 && d.id === 'xgassaku' && o.act === 'fusion') return g.p[p].field.some((m) => !m.ctrl && m.def.id === 'xgassaku') ? -30 : 150;   // 2026-12-27 合作: 出せるなら出す(2体目は出さない)
+      if (LV >= 1 && d.id === 'xduet' && o.act === 'fusion') { const P = g.p[p], has = (id) => P.field.some((m) => !m.ctrl && m.def.id === id); if (has('xduet')) return -30; const dv = W3.DUET_V || [0, 0]; const st = P.field.some((m) => !m.ctrl && m.def.stage && !m.def.extra); return st ? (has('xsmfinale') || has('xsmpuller') ? dv[0] || 120 : dv[1] || 90) : (dv[2] || 128); }   // 2026-12-27 競作 ― 幕と稿: 2体目は出さない。三幕劇場では黒幕のあと
+      if (LV >= 1 && d.stage && d.extra && o.act === 'fusion') { const P = g.p[p], lows = P.field.filter((m) => !m.ctrl && m.def.stage && !m.def.extra).length, has = (id) => P.field.some((m) => m.def.id === id); const V = smV(p); if (V & 64) return -30; if (d.id === 'xsmfinale') return has('xsmfinale') || (V & 128) ? -30 : (V & 256) && !(lows >= 4 || (has('xsmpuller') && lows >= 3)) ? -30 : 136; if (V & 32) return has('xsmpuller') ? -30 : 124; return has('xsmpuller') ? -30 : lows >= 3 || g.stageSets(p) === 0 ? 124 : 70; }   // v3.26 黒幕: 同じものは並べない
       if (LV >= 1 && !(W3.SM_NOAI) && d.stage && !d.extra && (o.act === 'summon' || o.act === 'magic')) return smOpt(g, p, o, d);   // v3.21 三幕劇場
       if (LV >= 1 && d.tea && !d.extra && (o.act === 'summon' || o.act === 'magic')) return teaOpt(g, p, o, d);   // v3.9 復興の灯
       if (LV >= 1 && TTM() >= 1 && !d.extra && (d.tt || d.ttg) && (o.act === 'summon' || o.act === 'magic') && (d.tt || ttOn(g, p)) && !(W3.TT_FLAGS && W3.TT_FLAGS.noOpt)) return ttOpt(g, p, o, d);   // v3.9 仕掛け遊び
@@ -1556,7 +1602,13 @@ W3.makeAI = function (level, seed, cfg) {
     if (LV >= 1 && a.def.monster.bombStrike && !a.ctrl && !g.immune(o.target)) { const ba = o.target.def.atk; if (o.target.bomb || ba < 200) return -100; return (sbBlastSrc(g, p) ? 80 : 22) + ba / 8; }   // v3.24 一撃目: 爆装済み・元々のATKが低い相手には使わない。起爆できる札が手元にあるなら強い手
     if (LV >= 1 && a.def.extra && a.def.extra.kg && a.def.extra.lv < 10 && (O.traps.length >= 2 || a1 <= a2)) return -100;   // v3.9 機骸昇神: 進化の途中の機体は、伏せ札が多い相手や、勝てない戦闘で失わない
     if (LV >= 1 && a.def.monster.atkDecl && !a.ctrl) { const dc = a.def.monster.atkDecl(g, a, o.target); if (dc) { a1 += dc.self || 0; a2 = Math.max(0, a2 - (dc.foe || 0)); } }   // v3.5 攻撃宣言時に働くATK補正(見習い狩人+100・首狩り-150など)は、戦闘の計算に含めて判断する
-    if (LV >= 1 && o.target.bguard > 0) return -100;   // 戦闘では破壊されない耐性が残っている相手への攻撃は無駄になる
+    if (LV >= 1 && o.target.bguard > 0) {   // 戦闘では破壊されない耐性が残っている相手: 1体で殴るのは無駄。ただし、あとに続く味方がいて耐性をはがし切れるなら殴る(弱い方から)。戦闘ダメージが通る相手なら、その分も得
+      if (a1 <= a2) return -100;
+      const follow = g.p[p].field.filter((m) => m !== a && !m.attacked && m.frozenUntil !== g.turn && g.atk(m) > a2 && !(m.def.monster.directAtk && !m.ctrl)).length;
+      const thru = o.target.def.monster.noBDmg && !o.target.ctrl ? 0 : a1 - a2;
+      if (follow >= o.target.bguard) return (45 - a1 / 20 + thru / 5) * risk;
+      return thru > 0 ? (20 + thru / 5) * risk : -100;
+    }
     if (LV >= 1 && g.battleAtks) {   // v3.2 写身: 戦闘の計算では、相手のATKが変わることがある(攻撃するときも、攻撃されるときも)。実際の戦闘と同じ数字で判断する
       const [b1, b2] = g.battleAtks(a, o.target);
       if (b1 !== a1 || b2 !== a2) { if (b1 > b2) return w('ccMimic', 70) + Math.min(60, b2 / 8) + cardValue(o.target.def) / 3; return -100; }   // 模倣で勝てるなら価値が高い。相手(守備側)が模倣して上回るなら、攻撃しない
@@ -1600,6 +1652,9 @@ W3.makeAI = function (level, seed, cfg) {
     const ovd = LV >= 1 && (P.hand.some((i) => i.def.theme === '飽' || i.def.theme === '蛇') || P.traps.some((t) => t.inst.def.theme === '飽' || t.inst.def.theme === '蛇'));   // v3.1 知識の飽食: 仕掛け(攻撃無効・弱体化)が守りの要。手札を残さず伏せる
     const clk = LV >= 1 && (P.hand.some((i) => i.def.cl) || P.traps.some((t) => t.inst.def.cl)) && g.clock(p) < 6;   // v3.6 十二刻の鐘楼: 6刻までは、手札を残さず伏せて耐える
     const tp = ttOn(g, p) && !(W3.TT_FLAGS && W3.TT_FLAGS.noSet);   // v3.9 仕掛け遊び: 伏せ枚数が力になるので、手札を残さず伏せる(ただし、いまは役に立たない仕掛けは手札に残す)
+    const smS = LV >= 1 && (smV(p) & 1) && W3.STAGE_MAIN && P.hand.some((i) => i.def.stage && !i.def.extra) ? g.stageCnt(p) : null;   // v3.26 三幕劇場: 紫(伏せ)が足りないときは、手札を残さず1枚は伏せる
+    const smNeed = smS && smS.T <= Math.min(smS.S, smS.M) && P.traps.length < 3 && (!P.traps.some((t) => t.setTurn === g.turn) || ((smV(p) & 16) && smS.T < Math.min(smS.S, smS.M) && P.hand.length >= 3));
+    if (smNeed) K = 0;
     if ((ctr || mz || gd || ovd || clk || tp) && WB.setK == null) K = Math.min(K, 0);
     if (P.hand.length <= K) return E;
     const opF = g.p[1 - p].field.length;
@@ -1614,6 +1669,8 @@ W3.makeAI = function (level, seed, cfg) {
         if (mt) { const seen = g.p[1 - p].field.concat(g.p[1 - p].grave).map((x) => (x.def ? x.def.atk : 0)).filter((v) => v >= 0); const mx = seen.length ? Math.max(...seen) : 0; if (seen.length >= 3 && mx < +mt[1]) { if (P.hand.length <= 6) return -1e8 - 1; t -= w('thrMiss', 60); } else if (!seen.length) t -= w('thrUnk', 12); } }
          // 電力3以下のまくり札: 電力を使う方針なら積極的に伏せる
       const dup = mz && d.theme === '伏' ? 0 : P.traps.filter((x) => x.inst.id === o.inst.id).length;
+      if (smNeed && d.stage) return trapScore(d) - monsterScore(d) * 0.6 - dup * 12 + 60;   // 紫をためるのが先。いちばん手放しやすい札を伏せる
+      if (smS && !smNeed && d.stage && P.traps.some((t) => t.setTurn === g.turn)) return -1e8 - 1;   // 1ターンに伏せるのは1枚まで(手札を召喚と呪文に回す)
       if (!LEGACY && dup && !(opF >= 2 && /attack/.test(d.trap.trig)) && P.hand.length <= 6) return -1e8 - 1;   // 同じ仕掛けの2枚目は、相手が2体以上で攻撃してくる見込みのときだけ伏せる。それ以外は手札に残し、次の召喚・呪文に使う   // 同じ仕掛けをもう伏せているなら、2枚目は別の札より後回し(同じ条件で重ねて発動しても無駄になりやすい)
       return t - monsterScore(d) * w('setMonW', 1) + w('setBias', cfg.setBias || 0) - dup * w('dupTrap', 40);
     };
@@ -1794,6 +1851,7 @@ W3.makeAI = function (level, seed, cfg) {
       case 'ocback': {   // v3.28 調律師: 戻す札。手札の贋作の除外元(原典・面影)が山札にないなら、それを戻して除外コストにする。なければ最も価値の低い札
         const P = g.p[p]; const need = new Set(); for (const h of P.hand) { const x = g.bsumX(h); if (x && !g.bsumCands(p, h).length) for (const id of x.ids) need.add(id); }
         return best(opts, (o) => (need.has(o.item.def.id) ? 500 : 0) - cardValue(o.item.def)); }
+      case 'ferry': return best(opts, (o) => (o.item.def.monster && o.item.def.monster.comeback ? 1000 : 0) - g.atk(o.item) - (o.item.def.extra ? 500 : 0));   // 2026-12-27 彼方への渡し守: 帰還するＳ・Ｕを最優先。いなければATKの低い下級
       case 'sacrifice': return best(opts, (o) => fodderValue(o.item, g));   // 自壊: 遺言のある人形を壊す
       case 'give': return best(opts, (o) => (o.item.def.lg ? 40 : 0) - g.atk(o.item) / 5 - (o.item.def.extra ? 200 : 0));   // 強制交換で渡す自分の召喚: 継承を持つ弱い下級を最優先(倒されると後続が来る)。大きな召喚・合成体は渡さない
       case 'low': return best(opts, (o) => -g.atk(o.item));   // v3.0 黄金の覇竜: 最もATKが低い相手を弱める(次に倒せる相手を増やす)
@@ -1806,7 +1864,7 @@ W3.makeAI = function (level, seed, cfg) {
       case 'kill': case 'debuff': return best(opts, (o) => val(o.item) + (o.item.inst ? 0 : 0) - (o.item.inst && o.item.owner !== p && resists(g, o.item, req.hint) ? 900 : 0));   // 耐性のある相手は最後に(効かない)
       case 'buff': { const bd = req.def, mm = bd && bd.ew && /[+＋](\d+)/.exec((bd.magic && bd.magic.text) || ''), O = g.p[1 - p];   // v3.9i 終わらぬ戦線: 「このターン+N」は、強化すると相手の強い召喚に勝てる兵士に
         if (mm && O.field.length) { const amt = +mm[1]; return best(opts, (o) => { const m = o.item; if (m.attacked || !m.onField) return -10; const a = g.atk(m); const flips = O.field.filter((t) => a <= g.atk(t) && a + amt > g.atk(t)); return flips.length ? 100 + Math.max(...flips.map((t) => cardValue(t.def) + g.atk(t) / 10)) - (a + amt - Math.min(...flips.map((t) => g.atk(t)))) / 20 : 50 + a; }); }
-        return best(opts, (o) => (o.item.attacked ? 0 : 50) + g.atk(o.item)); }
+        return best(opts, (o) => (o.item.attacked ? 0 : 50) + g.atk(o.item) + (o.item.def && o.item.def.monster && o.item.def.monster.directAtk && o.item.owner === p ? 500 : 0)); }   // 水銀の巡礼者: 直接攻撃する札の強化は、そのまま毎ターンのダメージになる
       case 'material': return best(opts, (o) => -(g.atk(o.item) + (KB[o.item.def.monster.kind] || 0)) + matBonusVal(g, p, o.item.def));   // 合成の素材は価値の低い札から(素材ボーナス持ちを優先)
       case 'selfBounce': return best(opts, (o) => -g.atk(o.item));
       case 'discard': return best(opts, (o) => -cardValue(o.item.def) + (o.item.def.onDiscard ? 45 : 0));   // v3.10 幻術: 捨てると得をする札(onDiscard)を優先して捨てる
@@ -1831,7 +1889,7 @@ W3.makeAI = function (level, seed, cfg) {
 /* エクストラデッキの自動選択(CPU/ランダムデッキ用): デッキ内に素材が十分あるカードを最大5枚 */
 /* UIとシミュレーションで共通のエクストラ選抜(デッキのキーが機骸昇神ならLv.Ⅰ〜Ⅹの10枚) */
 /* v3.9h エクストラは、同じ札を最大3枚まで積める(合計はmax枚まで)。1枚だけの札(機骸昇神・昇格の王)は常に1枚。どの札を何枚にするかは、デッキごとにここで決める(自動選びの結果に枚数を足す) */
-W3.EXTRA_COPIES = { tsuka: { xtklamp: 2, xtkgod: 2 }, renaissance: { xrnsenate: 3, xrnpalace: 2, xrnrevolt: 2 }, runaway: { xrwdone: 3, xrwfree: 2 }, flyai: { xfaai: 2, xfatwin: 1, xfasignal: 2, xfacity: 2, xfanext: 2, xfamother: 1 }, balancer: { xwbarb: 2, xwbshadow: 2 }, memeater: { xmstomach: 2, xmgeneral: 2, xmcocoon: 2, xmshadow: 1 }, knowledge: { xkxlib: 2, xkxself: 1, colossus: 2 }, shield: { xshbulwark: 3 }, proto: { xprawaken: 3 }, kodoku: { xkdlast: 2 }, reboot: { xrbsemi: 2, xrbfull: 2 }, crazyliquid: { xlqrage: 2, xlqshell: 2, xlqmend: 2, xlqlab: 2 }, convert: { xcvassault: 2, xcvblade: 2, xcvcannon: 2, xcvfort: 2, xcvfinal: 1 }, immune: { ximadapt: 3, ximmother: 3, ximzero: 3 }, val: { horde: 2, twinunion: 2, triunion: 2, paladin: 2 }, post: { xpostboat: 2, xpostcarrier: 2, xposttower: 2, xpostark: 2, twinunion: 2 }, trump: { xpthree: 3, xpfour: 3, xpfull: 3 }, crow: { colossus: 3, paladin: 2 }, zero: { xairestore: 3, xzgarmy: 2, horde: 2 }, teatime: { xtqueen: 3 } };   // 零墓の戒律: 復元母機「リブート」を3枚
+W3.EXTRA_COPIES = { stage: { xsmpuller: 2, xsmfinale: 1, xduet: 1 }, gassaku: { xsmpuller: 2, xsmfinale: 1, xpostboat: 2, xposttower: 1, xpostark: 1, xduet: 1, xgassaku: 2 }, zerohand: { xzhvoid: 3 }, agent: { xagrogue: 2 }, tsuka: { xtklamp: 2, xtkgod: 2 }, renaissance: { xrnsenate: 3, xrnpalace: 2, xrnrevolt: 2 }, runaway: { xrwdone: 3, xrwfree: 2 }, flyai: { xfaai: 2, xfatwin: 1, xfasignal: 2, xfacity: 2, xfanext: 2, xfamother: 1 }, balancer: { xwbarb: 2, xwbshadow: 2 }, memeater: { xmstomach: 2, xmgeneral: 2, xmcocoon: 2, xmshadow: 1 }, knowledge: { xkxlib: 2, xkxself: 1, colossus: 2 }, shield: { xshbulwark: 3 }, proto: { xprawaken: 3 }, kodoku: { xkdlast: 2 }, reboot: { xrbsemi: 2, xrbfull: 2 }, crazyliquid: { xlqrage: 2, xlqshell: 2, xlqmend: 2, xlqlab: 2 }, convert: { xcvassault: 2, xcvblade: 2, xcvcannon: 2, xcvfort: 2, xcvfinal: 1 }, immune: { ximadapt: 3, ximmother: 3, ximzero: 3 }, val: { horde: 2, twinunion: 2, triunion: 2, paladin: 2 }, post: { xpostboat: 2, xpostcarrier: 2, xposttower: 2, xpostark: 2, twinunion: 2 }, trump: { xpthree: 3, xpfour: 3, xpfull: 3 }, crow: { colossus: 3, paladin: 2 }, zero: { xairestore: 3, xzgarmy: 2, horde: 2 }, teatime: { xtqueen: 3 } };   // 零墓の戒律: 復元母機「リブート」を3枚
 W3.pickExtrasFor = (key, deckIds, defs, rng, max) => {
   let base = W3.pickExtras(deckIds, defs, rng, max, key === 'kigai'); const plan = W3.EXTRA_COPIES[key];
   if (deckIds.includes('sdking') && defs.horde && base.includes('xsdlone')) base = base.concat(['horde', 'horde']);   // v3.9j 管理者MOTHER: 寄せ集めの兵団を2枚。下級が全員ATK0なので、同名2体を並べてATK0(MOTHER・資源)をサーチする回し方
@@ -1857,7 +1915,9 @@ W3.pickExtrasFor = (key, deckIds, defs, rng, max) => {
   if (deckIds.includes('lqapprentice')) base = ['xlqrage', 'xlqshell', 'xlqmend', 'xlqlab'].filter((id) => defs[id]);   // v3.31 気紛れの融解: 専用の融解体4種だけ
   if (deckIds.includes('cvbase')) base = ['xcvassault', 'xcvblade', 'xcvcannon', 'xcvfort', 'xcvfinal'].filter((id) => defs[id]);   // v3.30 黒鋼の換装竜: 専用の換装形態4種+最終形態
   if (deckIds.includes('imcore')) base = ['ximadapt', 'ximmother', 'ximzero'].filter((id) => defs[id]);   // v3.25 免疫の記憶: 専用のエクストラ3種だけ(汎用の合成先に素材を使わない)
-  if (deckIds.includes('postcourier')) base = ['xpostboat', 'xpostcarrier', 'xposttower', 'xpostark', 'twinunion'].filter((id) => defs[id]);   // v3.21 漂流郵便局
+  if (deckIds.includes('postcourier')) base = ['xpostboat', 'xpostcarrier', 'xposttower', 'xpostark', defs.xduet ? 'xduet' : 'twinunion'].filter((id) => defs[id]);   // 2026-12-27: 双生の連合体 → 競作 ― 幕と稿
+  if (key === 'stage' && defs.xduet && !base.includes('xduet')) base = base.concat(['xduet']);
+  if (key === 'gassaku') base = ['xgassaku', 'xsmpuller', 'xpostboat', 'xsmfinale', 'xposttower', 'xpostark', 'xduet'].filter((id) => defs[id]);   // 2026-12-27 幕と稿の合作   // v3.21 漂流郵便局
   if (deckIds.includes('tjdealer')) base = ['xpthree', 'xpfour', 'xpfull'].filter((id) => defs[id]);   // v3.21 トランプ兵の王国: 役3種(同名3体・4体・3+2体)
   if (key === 'crow') base = ['colossus', 'paladin'].filter((id) => defs[id]);   // v3.14 葬列の鴉: 葬送鴉3枚+万象の聖騎士2枚(ATK100以下3体で出せる素材)
   base = base.filter((id) => !(defs[id] && defs[id].extra && defs[id].extra.pup)); if (deckIds.filter((i) => i === 'ptmaster').length >= 3) base = base.concat(['xpatch2', 'xpatch3'].filter((id) => defs[id]));   // v3.31 継ぎ接ぎ(傀儡支配用): 支配した相手の召喚体も素材にできる、異なるカテゴリの合成先2種
@@ -1869,7 +1929,7 @@ W3.pickExtras = function (deckIds, defs, rng, max, kg) {
   if (kg) return Object.values(defs).filter((d) => d.extra && d.extra.kg).sort((a, b) => a.extra.lv - b.extra.lv).map((d) => d.id);   // v3.9 機骸昇神: エクストラ10枚(Lv.Ⅰ〜Ⅹ)が全部付く。他のデッキには付かない
   if ((deckIds.includes('svace') || deckIds.includes('bkace')) && !deckIds.includes('crblood')) return [];   // v2.9 水銀の覇竜: エクストラなし(エース1体を何度も出して戦う)
   /* v3.9i 虚無の聖騎士はAIデッキ専用(万象の聖騎士と入れ替え) */
-  const aiDeck = deckIds.includes('aimother'); const ex = Object.values(defs).filter((d) => d.extra && !d.extra.kg && (aiDeck ? d.id !== 'paladin' : !d.extra.aiOnly) && !(d.extra.poker && !deckIds.includes('tjdealer')) && !(d.extra.zeroMat && !deckIds.includes('faabsorb')) && !(d.extra.post && !deckIds.includes('postcourier')) && !(d.extra.hs && !deckIds.includes('hsandroid'))); const cnt = (d) => deckIds.filter((id) => { const c = defs[id]; return c && !c.extra && (!d.extra.theme || c.theme === d.extra.theme) && (d.extra.maxAtk == null || c.atk <= d.extra.maxAtk) && (d.extra.minAtk == null || c.atk >= d.extra.minAtk); }).length;
+  const aiDeck = deckIds.includes('aimother'); const ex = Object.values(defs).filter((d) => d.extra && !d.extra.kg && (aiDeck ? d.id !== 'paladin' : !d.extra.aiOnly) && !(d.extra.poker && !deckIds.includes('tjdealer')) && !(d.extra.zeroMat && !deckIds.includes('faabsorb')) && !(d.extra.post && !deckIds.includes('postcourier')) && !d.extra.duet && !(d.extra.hs && !deckIds.includes('hsandroid'))); const cnt = (d) => deckIds.filter((id) => { const c = defs[id]; return c && !c.extra && (!d.extra.theme || c.theme === d.extra.theme) && (d.extra.maxAtk == null || c.atk <= d.extra.maxAtk) && (d.extra.minAtk == null || c.atk >= d.extra.minAtk); }).length;
   const need = (d) => (d.extra.need || []).every((id) => deckIds.includes(id) || (defs[id] && defs[id].extra));   // v1.7: 必須パーツがデッキに入っている合成先だけ
   const ok = ex.filter((d) => cnt(d) >= d.extra.n * 2 && need(d));
   for (let i = ok.length - 1; i > 0; i--) { const j = Math.floor(rng() * (i + 1)); const t = ok[i]; ok[i] = ok[j]; ok[j] = t; }

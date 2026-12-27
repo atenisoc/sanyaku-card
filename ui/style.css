@@ -740,14 +740,17 @@ span.dkfr{display:inline-block;border:1px solid rgba(217,194,122,.5);border-radi
 .t-post .art,.t-post.card{background:linear-gradient(160deg,#f4ecd8,#c9b896 55%,#34476b)}.thh.t-post{background:#9a8a5e}
 .t-hs .art,.t-hs.card{background:linear-gradient(160deg,#0f1722,#3a4a63 55%,#b9c4d6)}.thh.t-hs{background:#55688a}
 
-.stmeter{display:inline-flex;gap:2px;align-items:center;padding:1px 4px;background:#1a1420;border:1px solid #6a5a3a}.stmeter .role{font-style:normal;font-size:10px;line-height:14px;width:14px;height:14px;text-align:center;border-radius:50%;background:#2a2430;color:#7a7088}.stmeter .role.on{background:#e0b04a;color:#2a1a08;box-shadow:0 0 6px #e0b04a}.stmeter.two{border-color:#e0b04a;animation:stpulse 1s ease-in-out infinite}@keyframes stpulse{50%{box-shadow:0 0 8px #e0b04a}}
-
-.stmeter .role.r0.on{background:#e0584a;color:#fff;box-shadow:0 0 6px #e0584a}.stmeter .role.r1.on{background:#4f8cff;color:#fff;box-shadow:0 0 6px #4f8cff}.stmeter .role.r2.on{background:#4fc47a;color:#0a2414;box-shadow:0 0 6px #4fc47a}.stmeter .role.r0{color:#a86a64}.stmeter .role.r1{color:#6a82b0}.stmeter .role.r2{color:#6a9a7c}
+.stmeter{display:inline-flex;gap:3px;align-items:center;padding:1px 5px;background:#14121c;border:1px solid #5a5070}.stmeter .role{font-style:normal;font-size:11px;line-height:15px;min-width:24px;height:15px;padding:0 3px;text-align:center;border-radius:8px;background:#221e2c;color:#7a7088;font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}.stmeter .role em{font-style:normal;font-size:9px;font-weight:400;margin-right:1px;opacity:.85}
+.stmeter .role.r0.on{background:#e0b04a;color:#2a1a08;box-shadow:0 0 5px #e0b04a}.stmeter .role.r1.on{background:#4f8cff;color:#fff;box-shadow:0 0 5px #4f8cff}.stmeter .role.r2.on{background:#a070e0;color:#fff;box-shadow:0 0 5px #a070e0}.stmeter .role.r0{color:#a8905a}.stmeter .role.r1{color:#6a82b0}.stmeter .role.r2{color:#8a74ac}
+.stmeter.two{border-color:#e8e0ff;animation:stpulse 1.2s ease-in-out infinite}@keyframes stpulse{50%{box-shadow:0 0 8px #c8b8ff}}.stmeter .sets{font-size:10px;color:#fff;margin-left:1px}
+.actions button.ability.stg{background:linear-gradient(#2a2440,#16121f);border:1.5px solid;border-image:linear-gradient(90deg,#e0b04a,#4f8cff,#a070e0) 1;color:#f2ecff}
 
 /* ---- 初回案内 ---- */
 .tutov{position:fixed;inset:0;z-index:100000;background:radial-gradient(ellipse at 50% 30%,#1d2a46f2,#0b0e14f7 70%);display:flex;align-items:center;justify-content:center;padding:16px;cursor:pointer;animation:efIn .25s ease both}
 .tutbox{width:100%;max-width:340px;text-align:center;display:flex;flex-direction:column;gap:12px}
 .tuth{font-size:12px;letter-spacing:.14em;color:#9fb4e0}
+.tuthero{display:block;width:100%;aspect-ratio:3/2;max-height:27vh;object-fit:cover;border-radius:14px;pointer-events:none;-webkit-mask-image:radial-gradient(ellipse 72% 78% at 50% 50%,#000 62%,transparent 100%);mask-image:radial-gradient(ellipse 72% 78% at 50% 50%,#000 62%,transparent 100%);margin:-4px 0 -6px}
+@media (max-height:640px){.tuthero{max-height:22vh}}
 .tutbig{font-size:clamp(24px,7.4vw,30px);font-weight:900;line-height:1.3;color:#fff;text-shadow:0 2px 8px #000}
 .tutroles{display:flex;gap:8px}
 .tutrole{flex:1;border-radius:12px;padding:12px 4px 10px;border:1.5px solid;background:#ffffff0d;display:flex;flex-direction:column;gap:4px}
@@ -778,3 +781,35 @@ span.dkfr{display:inline-block;border:1px solid rgba(217,194,122,.5);border-radi
 
 .t-rn .art,.t-rn.card{background:linear-gradient(160deg,#2a1a08,#8a6a2a 55%,#e8d8a8)}.thh.t-rn{background:#6a4a1a}
 .t-tk .art,.t-tk.card{background:linear-gradient(160deg,#1c2118,#5d6a4a 55%,#e3c98a)}.thh.t-tk{background:#4a5638}
+
+/*AV-BEGIN 対戦相手のドット絵(仮) */
+.av{display:inline-block;flex:none;background-repeat:no-repeat;background-size:1000% 100%;image-rendering:pixelated;pointer-events:none;background-position-x:calc(var(--f0)*100%/9);animation:avA var(--fd,1s) steps(1,end) infinite}
+.av.av-smooth{image-rendering:auto}
+.av.av-rim{filter:drop-shadow(0 0 1px #d9ccff) drop-shadow(0 0 2px #a48cffcc)}
+@keyframes avA{0%{background-position-x:calc(var(--f0)*100%/9)}50%,100%{background-position-x:calc(var(--f1)*100%/9)}}
+@keyframes avShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-3px) rotate(-6deg)}75%{transform:translateX(3px) rotate(6deg)}}
+@keyframes avHop{0%,100%{transform:translateY(0)}45%{transform:translateY(-12%)}}
+@keyframes avBob{0%,100%{transform:translateY(0)}50%{transform:translateY(2.5%)}}
+.av.av-bob{animation:avBob 2.2s ease-in-out infinite}
+.av.avp-hit{animation:avA var(--fd) steps(1,end) infinite,avShake .26s linear 3}
+.av.avp-draw,.av.avp-summon{animation:avA var(--fd) steps(1,end) infinite,avHop .36s ease-out 1}
+.av.avp-win{animation:avA var(--fd) steps(1,end) infinite,avHop .55s ease-in-out infinite}
+.av-sm{width:36px;height:36px;align-self:center;margin:-13px -4px -5px -4px;position:relative;z-index:2;filter:drop-shadow(0 1px 2px #000)}
+.info:has(.av-lg){position:relative}
+.av-lg{pointer-events:none;position:absolute;right:4px;top:44px;width:84px;height:84px;filter:drop-shadow(0 3px 6px #000a)}   /* 説明欄の右上(相手の場のすぐ下)。案内の1行の下に置く */
+@media (prefers-reduced-motion:reduce){.av{animation:none!important}}
+/*AV-END*/
+/* HP欄の行: 横にはみ出さない(2026-12-24) */
+html,body{overflow-x:clip}
+.hp{min-width:0}.hpl{min-width:0;flex-wrap:nowrap;transform-origin:left center}.hpl>*{flex:0 0 auto}
+.hpl .hcards{flex:0 1 auto;min-width:0}.hpl .hcards i{flex:0 1 7px;min-width:2px}.hpl .hcards b{flex:none}
+.hpl.tight{gap:3px}.hpl.tight .gvbtn,.hpl.tight .xbtn{margin:0;padding:1px 3px}.hpl.tight .hcards{padding:1px 3px 1px 2px}.hpl.tight2 .hcards{flex:none;min-width:0!important}.hpl.tight2 .hcards i{display:none}.hpl.tight2 .hcards i:first-child{display:inline-block;flex:none;width:7px}.hpl.tight .zic{margin-right:1px}.hpl.tight .av-sm{margin-right:-6px}
+
+
+.lim1{font-size:10px;line-height:1;padding:2px 4px;border-radius:4px;background:#5a1d2a;color:#ffd7de;border:1px solid #b8506a;margin-left:4px;white-space:nowrap}
+
+/* 召喚・呪文・仕掛けボタンの台座画像(btn_summon / btn_spell / btn_trap)。両端の飾りは border-image の左右で保つ */
+.btnskin .info.hasthumb .tagbtn.M,.btnskin .info.hasthumb .tagbtn.S,.btnskin .info.hasthumb .tagbtn.T{background:none;border-color:transparent;border-image-slice:59 80 fill;border-image-width:50% 1.05em;border-image-repeat:stretch;box-shadow:none;text-shadow:0 1px 2px #000d,0 0 3px #0009;filter:drop-shadow(0 2px 1px #0009);min-width:4.4em!important}
+.btnskin .info.hasthumb .tagbtn.M{border-image-source:var(--bi-summon)}.btnskin .info.hasthumb .tagbtn.S{border-image-source:var(--bi-spell)}.btnskin .info.hasthumb .tagbtn.T{border-image-source:var(--bi-trap)}
+.btnskin .info.hasthumb .tagbtn:active:not(:disabled){filter:brightness(.85)}
+.btnskin .info.hasthumb .tagbtn:disabled{filter:grayscale(.8) brightness(.75);opacity:.5}

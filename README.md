@@ -25,8 +25,10 @@
 | `src/ai.js` | CPUの思考と、デッキの一覧 |
 | `ui/` | 画面(`ui.js`・`style.css`)と、1ファイルにまとめるビルド(`build.js`) |
 | `ui/art/` | 絵(入門デッキ・チュートリアル・枠・ボタン・背景) |
-| `test/run_tests.js` | 自動テスト(975件) |
+| `test/run_tests.js` | 自動テスト(1,032件。結果は `out/test_results.json`) |
 | `sim/stress.js` | 全デッキ総当たりの安全性テスト(例外・終わらない対戦・リプレイのずれを検出) |
+| `tools/` | 登録もれの検査(`check_registry.js`)、カード番号の採番(`assign_numbers.js`)、絵の変換(`make_art.py`・`make_derivs.py`) |
+| `AGENTS.md`・`docs/EXTENDING.ja.md` | 生成AIと一緒に拡張するための決まりごとと手順 |
 
 **ほかのデッキの札絵は入っていません。** このリポジトリからビルドした場合、絵のない札はテーマの文字で表示されます。全部の絵がそろった版は、上の公開ページで遊べます。
 
@@ -38,6 +40,7 @@ Node.js があれば動きます(追加のパッケージは不要です)。
 node ui/build.js          # dist/index.html を生成。ブラウザで開くと遊べます
 node test/run_tests.js    # 自動テスト
 node sim/stress.js 1      # 総当たりの安全性テスト(各組1戦)
+node tools/check_registry.js   # カード・デッキの登録もれ検査
 ```
 
 ## カードの書き方(例)
@@ -57,6 +60,20 @@ def({ id: 'stdgear', name: '歯車の見習い', atk: 50,
     act: (g, c) => { g.draw(c.player, 1); } }) });
 ```
 
+## 自分用に拡張する(生成AIと一緒に)
+
+このリポジトリは、**生成AI(Claude Code・Codex・Cursor など)に頼んで、自分のカードやデッキを足せる**ように整えてあります。プログラムを自分で書けなくても、「こういうカードが欲しい」と頼めば進められます。
+
+- 手順と、そのまま貼れる頼み方の例: [docs/EXTENDING.ja.md](docs/EXTENDING.ja.md)
+- AIが最初に読む決まりごと: [AGENTS.md](AGENTS.md)
+- 足したあとの確認: `node tools/check_registry.js`
+
+最初の一言はこれで十分です。
+
+```
+AGENTS.md と docs/EXTENDING.ja.md を読んで、ビルドとテストが通ることを確かめてください。
+```
+
 ## ライセンス
 
 - **コード**: MIT([LICENSE](LICENSE))
@@ -73,3 +90,13 @@ def({ id: 'stdgear', name: '歯車の見習い', atk: 50,
 - This repository contains the core system (rules engine, card definitions, AI, UI) and the artwork of the starter deck. Artwork for the other decks is not included; those cards render with a text placeholder.
 - Build with `node ui/build.js`, test with `node test/run_tests.js`. No dependencies.
 - Code: MIT. Images: CC BY-NC 4.0 (no commercial use).
+
+### Extend it yourself with an AI assistant
+
+The repository is prepared so that an AI coding assistant (Claude Code, Codex, Cursor, …) can add your own cards and decks for you.
+
+- Step-by-step guide with copy-paste requests: [docs/EXTENDING.md](docs/EXTENDING.md)
+- House rules for AI assistants: [AGENTS.md](AGENTS.md)
+- Registry check after any addition: `node tools/check_registry.js`
+
+In-game text (card names, effect text, UI) is Japanese. The guide and the AI instructions are in English, so you can extend the game without reading Japanese; your own cards can be written in any language.

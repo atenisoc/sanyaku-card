@@ -2,3 +2,5 @@ node_modules/
 dist/
 out/
 *.log
+ui/art_md/
+ui/art_th/

@@ -1,6 +1,6 @@
 /* 次元*ウロボロス (v3.16 作り直し): 「たった1種類の札『Ｓ・Ｕ』を、徹底的に使いまわす。」
  * 看板は「Ｓ・Ｕ」(ATK0・3枚)。効果は【帰還】(戻ること自体)だけ。戻ったときの追加効果も、呪文・仕掛けの効果もない。呪いの札のコスト(自分の召喚体を破壊)や、墓地を除外して働く札の「餌」として使いつぶされるのが仕事。
- *   使いつぶされたＳ・Ｕは、墓地から除外されると、次の自分のターンに場へ戻って【帰還】効果(1枚ドロー)を使う。→ また呪いで壊せる。
+ *   使いつぶされたＳ・Ｕは、墓地から除外されると、次の自分のターンに場へ戻る(【帰還】。戻ったときの追加効果はない)。→ また呪いで壊せる。
  * Ｓ・Ｕは呪いカテゴリではない(呪いの蘇生・墓地送りの対象にならない)。あくまで、呪いの効果を発動するための餌と、墓地を除外する札の餌。
  * 【帰還】(monster.comeback): 除外された次の(最初の)自分のターン開始時に、特殊召喚で場に戻る。場に戻れないとき(場がいっぱいなど)は墓地へ送る(engine.comebacks)。
  *   場・手札・墓地・山札のどこから除外された札も戻る。トークンは戻らない。
@@ -28,6 +28,7 @@ const fx = {
   draw: (g, p) => { if (g.p[p].deck.length > 0) g.draw(p, 1); },
   searchDust: (g, p) => { if (deckDust(g, p)) g.search(p, isDust); },
   milDust: (g, p) => { const i = g.p[p].deck.find(isDust); if (i) g.move(i, 'grave'); },
+  exDust: (g, c) => { const i = g.p[c.player].deck.find(isDust); if (i) { g.banishInst(i); g.stat('dmExile', c.player); return true; } return exileDust(g, c, 'S'); },   // 山札のＳ・Ｕを除外(無ければ墓地から)
 };
 const targ = (g, c) => foe(g, c).filter((m) => !g.immune(m));
 
@@ -46,14 +47,14 @@ def({ id: 'dmbu', name: 'Ｂ・Ｕ', atk: 0,
 /* ---- 支援: 探す役 ---- */
 def({ id: 'dmseeker', name: '次元の探索者', atk: 100,
   monster: { kind: 'search', hint: 'search', text: '召喚時：デッキから「Ｓ・Ｕ」1枚を手札に加える。(同名1ターン1度)', on: { SUMMON: (g, m, ev) => summoned(g, m, ev) && deckDust(g, m.owner) }, opt: true, resolve: (g, c) => { fx.searchDust(g, c.player); } },
-  magic: { kind: 'selfmill', hint: 'draw', text: 'デッキから「Ｓ・Ｕ」1枚を墓地に送り、カードを1枚引く。', can: (g, c) => deckDust(g, c.player), resolve: (g, c) => { fx.milDust(g, c.player); fx.draw(g, c.player); } },
+  magic: { kind: 'selfmill', hint: 'draw', text: 'デッキか自分の墓地の「Ｓ・Ｕ」1枚を除外して、カードを1枚引く。', can: (g, c) => deckDust(g, c.player) || hasDust(g, c.player), resolve: (g, c) => { if (fx.exDust(g, c)) fx.draw(g, c.player); } },   // 2026-12-27: 墓地へ送る→除外する(除外→帰還がほとんど起きなかったため、除外する札を増やした)
   trap: { kind: 'search', trig: 'summon', text: '相手の召喚時：デッキから「Ｓ・Ｕ」1枚を手札に加える。', cond: (g, c) => oppAtk(c) && c.ev.mon.onField && deckDust(g, c.player), resolve: (g, c) => { fx.searchDust(g, c.player); } } });
 
 /* ---- 支援: 墓地へ送る役 ---- */
 def({ id: 'dmdrift', name: '虚空の吹きだまり', atk: 100,
-  monster: { kind: 'selfmill', hint: 'draw', text: '召喚時：デッキから「Ｓ・Ｕ」1枚を墓地に送り、カードを1枚引く。(同名1ターン1度)', on: { SUMMON: (g, m, ev) => summoned(g, m, ev) && deckDust(g, m.owner) }, opt: true, resolve: (g, c) => { fx.milDust(g, c.player); fx.draw(g, c.player); } },
+  monster: { kind: 'selfmill', hint: 'draw', text: '召喚時：デッキか自分の墓地の「Ｓ・Ｕ」1枚を除外して、カードを1枚引く。(同名1ターン1度)', on: { SUMMON: (g, m, ev) => summoned(g, m, ev) && (deckDust(g, m.owner) || hasDust(g, m.owner)) }, opt: true, resolve: (g, c) => { if (fx.exDust(g, c)) fx.draw(g, c.player); } },   // 2026-12-27: 墓地へ送る→除外する
   magic: { kind: 'selfmill', hint: 'draw', text: '手札を1枚捨てて、デッキから「Ｓ・Ｕ」1枚を墓地に送り、カードを2枚引く。', can: (g, c) => handOk(g, c) && deckDust(g, c.player) && g.p[c.player].deck.length > 1, resolve: (g, c) => { if (!handOk(g, c)) return; g.discardOwn(c.player, 1); fx.milDust(g, c.player); fx.draw(g, c.player); fx.draw(g, c.player); } },
-  trap: { kind: 'selfmill', trig: 'destroyed', text: '自分のモンスターが破壊されたとき：デッキから「Ｓ・Ｕ」1枚を墓地に送る。', cond: (g, c) => c.ev.player === c.player && deckDust(g, c.player), resolve: (g, c) => { fx.milDust(g, c.player); } } });
+  trap: { kind: 'selfmill', trig: 'destroyed', text: '自分のモンスターが破壊されたとき：自分の墓地の「Ｓ・Ｕ」1枚を除外して、カードを1枚引く。', cond: (g, c) => c.ev.player === c.player && hasDust(g, c.player), resolve: (g, c) => { if (exileDust(g, c, 'T')) fx.draw(g, c.player); } } });   // 2026-12-27: 呪いで壊したＳ・Ｕを、そのまま除外して帰還につなげる
 
 /* ---- 支援: 補充役(墓地のＳ・Ｕを手札へ) ---- */
 def({ id: 'dmcollect', name: '星屑の回収者', atk: 100,
@@ -66,6 +67,15 @@ def({ id: 'dmeater', name: '虚無の喰らい手', atk: 100,
   monster: { kind: 'removal', hint: 'kill', text: '召喚時：自分の墓地の「Ｓ・Ｕ」1枚を除外して、相手のモンスター1体を破壊する。(同名1ターン1度)', on: { SUMMON: (g, m, ev) => summoned(g, m, ev) && hasDust(g, m.owner) && g.p[1 - m.owner].field.some((t) => !g.immune(t)) }, opt: true, target: (g, c) => targ(g, c), resolve: (g, c) => { if (exileDust(g, c, 'M')) g.destroy(c.target, 'effect'); } },
   magic: { kind: 'bounce', hint: 'bounce', text: '自分の墓地の「Ｓ・Ｕ」1枚を除外して、相手のモンスター1体を手札に戻す。', can: (g, c) => canExile(g, c) && targ(g, c).length > 0, target: (g, c) => targ(g, c), resolve: (g, c) => { if (exileDust(g, c, 'S')) g.bounce(c.target); } },
   trap: { kind: 'removal', trig: 'attack', text: '相手の攻撃宣言時：自分の墓地の「Ｓ・Ｕ」1枚を除外して、攻撃してきたモンスターを破壊する。', cond: (g, c) => oppAtk(c) && c.ev.attacker.onField && canExile(g, c) && !g.immune(c.ev.attacker), resolve: (g, c) => { if (c.ev.attacker.onField && exileDust(g, c, 'T')) g.destroy(c.ev.attacker, 'effect'); } } });
+
+/* ---- 場から直接除外する役(2026-12-27 新規・No.959): 呪いの札と同じ「自分の召喚体を1体差し出す」形だが、破壊ではなく除外。呪いカテゴリではなく、破壊されたときの効果もない。
+ *      Ｓ・Ｕを差し出せば次の自分のターンに帰還する(実質ただ)。Ｓ・Ｕ以外を差し出すと戻らない(本当に失う)ので、ほかのデッキでは使いにくい。 ---- */
+const ferryList = (g, p, self) => g.p[p].field.filter((m) => m !== self && m.onField && !m.ctrl);
+const ferryPay = (g, p, self, src) => { const l = ferryList(g, p, self); if (!l.length) return false; const t = l.length === 1 ? l[0] : g.pick(p, 'ferry', '除外する自分の召喚体を選択', l, src); if (!t) return false; if (!g.banishMon(t)) return false; g.stat('dmExile', p); return true; };
+def({ id: 'dmferry', name: '彼方への渡し守', atk: 100,
+  monster: { kind: 'draw', hint: 'draw', text: '召喚時：このカード以外の自分の召喚体1体を除外し、カードを1枚引く。(同名1ターン1度)', on: { SUMMON: (g, m, ev) => summoned(g, m, ev) && ferryList(g, m.owner, m).length > 0 && g.p[m.owner].deck.length > 0 }, opt: true, resolve: (g, c) => { if (ferryPay(g, c.player, c.mon, { def: c.def, k: 'M' })) fx.draw(g, c.player); } },
+  magic: { kind: 'bounce', hint: 'bounce', text: '自分の召喚体1体を除外し、相手のモンスター1体を手札に戻す。', can: (g, c) => ferryList(g, c.player, null).length > 0 && targ(g, c).length > 0, target: (g, c) => targ(g, c), resolve: (g, c) => { if (ferryPay(g, c.player, null, { def: c.def, k: 'S' }) && c.target && c.target.onField) g.bounce(c.target); } },
+  trap: { kind: 'negateAttack', trig: 'attack', text: '相手の攻撃宣言時：自分の召喚体1体を除外し、その攻撃を無効にする。', cond: (g, c) => oppAtk(c) && c.ev.attacker.onField && ferryList(g, c.player, null).length > 0, resolve: (g, c) => { if (ferryPay(g, c.player, null, { def: c.def, k: 'T' })) c.ev.negated = true; } } });
 
 /* ---- 打点: デメリットアタッカー ---- */
 def({ id: 'dmraider', name: '星喰らいの縺ｮ縺', atk: 300,

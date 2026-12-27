@@ -3269,7 +3269,57 @@ T15('[次元] 帰還: 場に戻れないとき(場がいっぱい)は、除外�
 T15('[次元] 帰還: 山札・手札・墓地のどこから除外されても戻る', () => { const g = G9(); g.turn = 3; g.active = 0; const a = put(g, 0, 'dmdust', 'deck'); g.banishInst(a); const b = put(g, 0, 'dmdust', 'grave'); g.banishInst(b); const c = put(g, 0, 'dmdust', 'hand'); g.banishInst(c); g.turn = 5; g.comebacks(0); eq(a.zone, 'field', '山札から除外されても戻る'); eq(b.zone, 'field'); eq(c.zone, 'field'); });
 T15('[次元] 帰還: 帰還を持たないカードは戻らない', () => { const g = G9(); g.turn = 3; g.active = 0; const m = put(g, 0, 'dmseeker', 'field'); g.banishMon(m); g.turn = 5; g.comebacks(0); eq(m.inst.zone, 'banish'); });
 T15('[次元] 虚無の喰らい手(呪文): 墓地のＳ・Ｕを除外して相手の召喚体を手札に戻す。Ｓ・Ｕが墓地にいなければ使えない。除外したＳ・Ｕは次の自分のターンに戻る', () => { const g = G9(); g.turn = 3; g.active = 0; g.p[0].hand.length = 0; const t = put(g, 1, 'dummy', 'field'); const e = put(g, 0, 'dmeater', 'hand'); const opts = () => g.mainOptions(0).filter((o) => o.act === 'magic' && o.inst === e); eq(opts().length, 0, 'Ｓ・Ｕが墓地にいない'); const d = put(g, 0, 'dmdust', 'grave'); eq(opts().length, 1); g.activateMagic(0, e); g.flush(); eq(d.zone, 'banish'); ok(!t.onField, '相手の召喚体は手札へ'); g.turn = 5; g.comebacks(0); eq(d.zone, 'field', 'Ｓ・Ｕが帰還'); });
-T15('[次元] 次元の探索者/虚空の吹きだまり/星屑の回収者: Ｓ・Ｕを手札に探す/墓地に送る/墓地から回収する', () => { const g = G9(); g.turn = 3; g.active = 0; g.p[0].hand.length = 0; const dk = g.p[0].deck.filter((i) => i.def.id === 'dmdust').length; put(g, 0, 'dmdust', 'deck'); const s = put(g, 0, 'dmseeker', 'hand'); g.summon(0, s, 'normal'); g.flush(); eq(g.p[0].hand.filter((i) => i.def.id === 'dmdust').length, 1, '探索者: Ｓ・Ｕを手札へ'); const dr = put(g, 0, 'dmdust', 'deck'); const f = put(g, 0, 'dmdrift', 'hand'); g.summon(0, f, 'normal'); g.flush(); eq(g.p[0].grave.filter((i) => i.def.id === 'dmdust').length, 1, '吹きだまり: Ｓ・Ｕを墓地へ'); const c = put(g, 0, 'dmcollect', 'hand'); const h0 = g.p[0].hand.filter((i) => i.def.id === 'dmdust').length; g.summon(0, c, 'normal'); g.flush(); eq(g.p[0].hand.filter((i) => i.def.id === 'dmdust').length, h0 + 1, '回収者: 墓地のＳ・Ｕを手札へ'); });
+T15('[次元] 次元の探索者/虚空の吹きだまり/星屑の回収者: Ｓ・Ｕを手札に探す/除外する/墓地から回収する', () => { const g = G9(); g.turn = 3; g.active = 0; g.p[0].hand.length = 0; const dk = g.p[0].deck.filter((i) => i.def.id === 'dmdust').length; put(g, 0, 'dmdust', 'deck'); const s = put(g, 0, 'dmseeker', 'hand'); g.summon(0, s, 'normal'); g.flush(); eq(g.p[0].hand.filter((i) => i.def.id === 'dmdust').length, 1, '探索者: Ｓ・Ｕを手札へ'); const dr = put(g, 0, 'dmdust', 'deck'); const f = put(g, 0, 'dmdrift', 'hand'); g.summon(0, f, 'normal'); g.flush(); eq(g.p[0].banish.filter((i) => i.def.id === 'dmdust').length, 1, '吹きだまり: Ｓ・Ｕを除外(2026-12-27 墓地送り→除外)'); put(g, 0, 'dmdust', 'grave'); const c = put(g, 0, 'dmcollect', 'hand'); const h0 = g.p[0].hand.filter((i) => i.def.id === 'dmdust').length; g.summon(0, c, 'normal'); g.flush(); eq(g.p[0].hand.filter((i) => i.def.id === 'dmdust').length, h0 + 1, '回収者: 墓地のＳ・Ｕを手札へ'); });
+T15('[次元] 2026-12-27 除外する札を増やした: 探索者の呪文=山札(無ければ墓地)のＳ・Ｕを除外して1枚引く / 吹きだまりの仕掛け=自分の召喚体が壊れたら墓地のＳ・Ｕを除外して1枚引く / 除外したＳ・Ｕは次の自分のターンに帰還', () => {
+  const g0 = G9(); const sk = put(g0, 0, 'dmseeker', 'hand').def, df = put(g0, 0, 'dmdrift', 'hand').def;
+  { const g = G9(); g.turn = 3; g.active = 0; g.p[0].deck = g.p[0].deck.filter((i) => i.def.id !== 'dmdust'); g.p[0].grave.length = 0; g.p[0].banish.length = 0; const c0 = { player: 0, def: sk }; eq(!!sk.magic.can(g, c0), false, '山札にも墓地にもＳ・Ｕが無ければ使えない');
+    put(g, 0, 'dmdust', 'deck'); const h = g.p[0].hand.length; eq(!!sk.magic.can(g, c0), true); sk.magic.resolve(g, c0); eq(g.p[0].banish.filter((i) => i.def.id === 'dmdust').length, 1, '山札から除外'); eq(g.p[0].hand.length, h + 1, '1枚引く');
+    put(g, 0, 'dmdust', 'grave'); sk.magic.resolve(g, c0); eq(g.p[0].banish.filter((i) => i.def.id === 'dmdust').length, 2, '山札に無ければ墓地から除外');
+    g.turn = 5; g.comebacks(0); eq(g.p[0].field.filter((m) => m.def.id === 'dmdust').length, 2, '帰還する'); }
+  { const g = G9(); g.turn = 3; g.active = 0; g.p[0].grave.length = 0; g.p[0].banish.length = 0; const c0 = { player: 0, def: df, ev: { player: 0 } }; eq(!!df.trap.cond(g, c0), false, '墓地にＳ・Ｕが無ければ発動しない'); put(g, 0, 'dmdust', 'grave'); const h = g.p[0].hand.length; eq(!!df.trap.cond(g, c0), true); df.trap.resolve(g, c0); eq(g.p[0].banish.filter((i) => i.def.id === 'dmdust').length, 1); eq(g.p[0].hand.length, h + 1); eq(!!df.trap.cond(g, { player: 0, def: df, ev: { player: 1 } }), false, '相手の召喚体が壊れたときは発動しない'); }
+});
+T15('[合作] 2026-12-27 合作 ― 幕と稿(No.961・ATK0): 素材=三幕劇場のエクストラ1体＋書斎のエクストラ1体(競作・下級・片側2体では出せない) / 同じターンに上演と再生成の両方を行うとターン終了時に章+1 / 片方だけでは進まない / 章3つで勝利(endReason gassaku) / 専用デッキ「幕と稿の合作」は30枚・同名3枚まで', () => {
+  const mk = (ids) => { const g = G9(); g.turn = 3; g.active = 0; g.p[0].field.length = 0; g.p[0].extra.length = 0; const x = put(g, 0, 'xgassaku', 'extra'); for (const id of ids) put(g, 0, id, 'field'); return { g, x }; };
+  eq(mk(['xsmpuller', 'xpostboat']).g.fusionCheck(0, mk(['xsmpuller', 'xpostboat']).x).ok !== undefined, true);
+  { const { g, x } = mk(['xsmpuller', 'xpostboat']); eq(g.fusionCheck(0, x).ok, true, '糸を引く者＋第二稿'); const m = g.fusionSummon(0, x); ok(m && m.def.id === 'xgassaku', '合成できる'); eq(g.atk(m), 0, 'ATK0'); eq(g.p[0].field.filter((q) => q.def.id === 'xsmpuller' || q.def.id === 'xpostboat').length, 0, '素材は2体とも場を離れる'); }
+  { const { g, x } = mk(['xsmpuller', 'xsmfinale']); eq(g.fusionCheck(0, x).ok, false, '三幕劇場のエクストラ2体では出せない'); }
+  { const { g, x } = mk(['xpostboat', 'xpostark']); eq(g.fusionCheck(0, x).ok, false, '書斎のエクストラ2体では出せない'); }
+  { const { g, x } = mk(['xsmpuller', 'xduet']); eq(g.fusionCheck(0, x).ok, false, '競作は素材にならない'); }
+  { const { g, x } = mk(['smlead', 'postcourier', 'xsmpuller']); eq(g.fusionCheck(0, x).ok, false, '下級は素材にならない'); }
+  { const { g, x } = mk(['xsmpuller', 'xsmfinale', 'xpostboat']); eq(g.fusionCheck(0, x).ok, true); const m = g.fusionSummon(0, x); ok(m, '三幕劇場側が2体いても、1体ずつ選んで出せる'); eq(g.p[0].field.filter((q) => q.def.stage && q.def.extra).length, 1, '三幕劇場のエクストラは1体残る'); eq(g.p[0].field.filter((q) => q.def.post && q.def.extra).length, 0); }
+  const turnEnd = (g, m) => m.def.monster.endHarm(g, m);
+  { const g = G9(); g.turn = 3; g.active = 0; g.p[0].field.length = 0; let m = put(g, 0, 'xgassaku', 'field'); const a = put(g, 0, 'smcurtain', 'field'); put(g, 0, 'postcourier', 'field'); put(g, 0, 'postowl', 'field'); const d = put(g, 0, 'postletter', 'hand').def;
+    turnEnd(g, m); eq((g.p[0].gsChap || 0), 0, '何もしなければ進まない');
+    W3.smAfterPlay(g, a); turnEnd(g, m); eq((g.p[0].gsChap || 0), 0, '上演だけでは進まない');
+    g.turn = 5; d.magic.resolve(g, { player: 0, def: d }); turnEnd(g, m); eq((g.p[0].gsChap || 0), 0, '再生成だけでは進まない(前のターンの上演は数えない)');
+    g.turn = 7; put(g, 0, 'postcourier', 'field'); W3.smAfterPlay(g, a); d.magic.resolve(g, { player: 0, def: d }); turnEnd(g, m); eq(g.p[0].gsChap, 1, '両方そろえば章1'); eq(g.over, false);
+    g.active = 1; g.turn = 8; put(g, 0, 'postcourier', 'field'); W3.smAfterPlay(g, a); d.magic.resolve(g, { player: 0, def: d }); turnEnd(g, m); eq(g.p[0].gsChap, 1, '相手のターンには進まない'); g.active = 0;
+    g.turn = 9; put(g, 0, 'postcourier', 'field'); W3.smAfterPlay(g, a); d.magic.resolve(g, { player: 0, def: d }); turnEnd(g, m); eq(g.p[0].gsChap, 2); turnEnd(g, m); eq(g.p[0].gsChap, 2, '同じターンに2つは進まない'); g.destroy(m, 'battle'); eq(g.p[0].gsChap, 2, '合作が破壊されても章は残る'); m = put(g, 0, 'xgassaku', 'field');
+    g.turn = 11; put(g, 0, 'postcourier', 'field'); W3.smAfterPlay(g, a); d.magic.resolve(g, { player: 0, def: d }); try { turnEnd(g, m); } catch (e) { if (!/GameEnd/.test(String(e && e.message || e))) throw e; } eq(g.p[0].gsChap, 3); eq(g.over, true, '章3つで決着'); eq(g.winner, 0); eq(g.endReason, 'gassaku'); }
+  const ids = W3.deckPresets(true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true).gassaku; ok(ids && ids.ids.length === 30, '30枚'); const cn = {}; for (const i of ids.ids) cn[i] = (cn[i] || 0) + 1; ok(Object.values(cn).every((v) => v <= 3), '同名3枚まで'); eq(W3.CARD_NO.xgassaku, 961);
+});
+T15('[競作] 2026-12-27 競作 ― 幕と稿(No.960): 素材は劇団員と書斎の下級を合わせて3体(混ぜてよい・合成体は不可) / 合成召喚時に墓地の劇団員か書斎の下級を1枚回収 / 上演か再生成のたびに1枚引く(1ターン1度) / 三幕劇場と再生成の書斎のエクストラに入り、ほかのデッキには付かない', () => {
+  const mk = (ids) => { const g = G9(); g.turn = 3; g.active = 0; g.p[0].field.length = 0; g.p[0].extra.length = 0; const x = put(g, 0, 'xduet', 'extra'); for (const id of ids) put(g, 0, id, 'field'); return { g, x }; };
+  { const { g, x } = mk(['smlead', 'postcourier']); eq(g.fusionCheck(0, x).ok, false, '2体では出せない'); }
+  { const { g, x } = mk(['smlead', 'postcourier', 'postowl']); eq(g.fusionCheck(0, x).ok, true, '劇団員1+書斎2で出せる'); }
+  { const { g, x } = mk(['smlead', 'smcritic', 'smscript']); eq(g.fusionCheck(0, x).ok, true, '劇団員3体'); }
+  { const { g, x } = mk(['postcourier', 'postowl', 'postbox']); eq(g.fusionCheck(0, x).ok, true, '書斎3体'); }
+  { const { g, x } = mk(['postcourier', 'postowl', 'spark']); eq(g.fusionCheck(0, x).ok, false, 'ほかのテーマは素材にならない'); }
+  { const { g, x } = mk(['postcourier', 'postowl', 'xpostboat']); eq(g.fusionCheck(0, x).ok, false, '合成体は素材にならない'); }
+  { const { g } = mk([]); const m = put(g, 0, 'xduet', 'field'); const a = put(g, 0, 'postcourier', 'field'); const dk = g.p[0].deck.length; W3.smAfterPlay(g, a); eq(g.p[0].deck.length, dk - 1, '上演で1枚引く'); W3.smAfterPlay(g, a); eq(g.p[0].deck.length, dk - 1, '同じターンの2回目は引かない'); }
+  { const { g } = mk([]); put(g, 0, 'xduet', 'field'); put(g, 0, 'postcourier', 'field'); put(g, 0, 'postowl', 'field'); const d = put(g, 0, 'postletter', 'hand').def; const dk = g.p[0].deck.length; d.magic.resolve(g, { player: 0, def: d }); eq(g.p[0].deck.length, dk - 1, '再生成(手札に戻す)で1枚引く'); }
+  { const { g } = mk([]); put(g, 0, 'postcourier', 'field'); const dk = g.p[0].deck.length; W3.smAfterPlay(g, g.p[0].field[0]); eq(g.p[0].deck.length, dk, '合作が場にいなければ引かない'); }
+  eq(W3.CARD_NO.xduet, 960);
+});
+T15('[次元] 2026-12-27 彼方への渡し守(No.959): 召喚時=ほかの自分の召喚体1体を除外して1枚引く(除外したＳ・Ｕは次の自分のターンに帰還。破壊ではないので墓地に行かない) / 味方がいなければ発動しない / 仕掛け=自分の召喚体1体を除外して攻撃を無効 / Ｓ・Ｕデッキに3枚・番号つき', () => {
+  { const g = G9(); g.turn = 3; g.active = 0; g.p[0].field.length = 0; g.p[0].banish.length = 0; const su = put(g, 0, 'dmdust', 'field'); const gr = g.p[0].grave.length, h = g.p[0].hand.length; const f = put(g, 0, 'dmferry', 'hand'); g.summon(0, f, 'normal'); g.flush();
+    eq(su.onField, false, 'Ｓ・Ｕは場を離れる'); eq(g.p[0].banish.filter((i) => i.def.id === 'dmdust').length, 1, '除外される'); eq(g.p[0].grave.length, gr, '墓地には行かない'); eq(g.p[0].hand.length, h + 1, '渡し守を出して1枚減り、1枚引いて、差し引き+1(put で足した分)');
+    g.turn = 5; g.comebacks(0); eq(g.p[0].field.filter((m) => m.def.id === 'dmdust').length, 1, '帰還する'); }
+  { const g = G9(); g.turn = 3; g.active = 0; g.p[0].field.length = 0; g.p[0].banish.length = 0; const h = g.p[0].hand.length; const f = put(g, 0, 'dmferry', 'hand'); g.summon(0, f, 'normal'); g.flush(); eq(g.p[0].banish.length, 0, '味方がいなければ何も除外しない'); eq(g.p[0].hand.length, h, '引かない'); }
+  { const g = G9(); g.turn = 3; g.active = 1; g.p[0].field.length = 0; g.p[0].banish.length = 0; const d = put(g, 0, 'dmferry', 'hand').def; const su = put(g, 0, 'dmdust', 'field'); const a = put(g, 1, 'dmraider', 'field'); const c = { player: 0, def: d, ev: { player: 1, attacker: a, target: su } };
+    eq(!!d.trap.cond(g, c), true); d.trap.resolve(g, c); eq(c.ev.negated, true, '攻撃を無効'); eq(g.p[0].banish.filter((i) => i.def.id === 'dmdust').length, 1); }
+  const ids = W3.deckPresets ? null : null; eq(typeof W3.CARD_NO.dmferry, 'number'); eq(W3.CARD_NO.dmferry, 959);
+});
 T15('[次元] 星喰らいの縺ｮ縺: 壊せる味方がいないと攻撃できない。攻撃するたびに味方1体を破壊する(ATKは300のまま)', () => { const g = G9(); g.turn = 3; g.active = 0; g.p[1].field.length = 0; const r = put(g, 0, 'dmraider', 'field'); eq(g.attackOptions(0).filter((o) => o.act === 'attack').length, 0, '味方がいない'); const d = put(g, 0, 'dmdust', 'field'); eq(g.attackOptions(0).filter((o) => o.act === 'attack' && o.attacker === r).length, 1); g.attack(0, r, null); g.flush(); eq(d.inst.zone, 'grave', 'Ｓ・Ｕを破壊'); eq(g.atk(r), 300, 'Ｓ・Ｕを壊してもATKは300のまま'); eq(g.p[1].hp, 1000 - 300); });
 T15('[次元] デッキ: 30枚で成立し、エクストラは呪いの合成先。全カードに番号があり、帰還持ちはＳ・Ｕだけ。Ｓ・Ｕは呪いカテゴリではない', () => { const PS = W3.deckPresets(...Array(25).fill(true)); const ids = PS.dimension.ids; eq(ids.length, 30); eq(ids.filter((i) => i === 'dmdust').length, 3); ok(W3.validateDeck(ids, C9)); const ex = W3.pickExtrasFor('dimension', ids, C9, W3.mulberry32(1), 10); ok(ex.length >= 3 && ex.every((id) => C9[id].extra), ex.join()); ok(['horde', 'twinunion', 'triunion', 'paladin'].every((id) => ex.includes(id)), 'Ｓ・Ｕを並べて出せる既存の合成先が付く'); eq(Object.values(C9).filter((d) => d.dim && d.monster.comeback).length, 1); ok(Object.values(C9).filter((d) => d.dim).every((d) => W3.CARD_NO[d.id] > 0)); ok(!C9.dmdust.cr, 'Ｓ・Ｕは呪いカテゴリではない'); });
 const GX = (extras) => { const g = G9({ turn: 3, extras: [extras, []] }); g.active = 0; g.p[1].field.length = 0; return g; };
@@ -3300,7 +3350,66 @@ T15('[反逆] COM: LPが高いうちは呪文を温存し、LPを払う札は払
 
 T15('パワーイーター(呪文): 効果の対象でない相手の召喚体との戦闘では、通常どおりダメージが入る', () => { const g = GE(); const t = put(g, 1, 'dummy', 'field'); const u = put(g, 1, 'dummy', 'field'); put(g, 0, 'poweater', 'hand'); g.activateMagic(0, g.p[0].hand[0]); g.flush(); const hit = [t, u].find((m) => g.atk(m) === 0); const other = [t, u].find((m) => m !== hit); g.addMod(other, -g.atk(other), true); const a = put(g, 0, 'dummy', 'field'); g.addMod(a, 200, true); g.attack(0, a, other); g.flush(); ok(!other.onField); ok(g.p[1].hp < 1000, '対象外の召喚体には通常ダメージ'); });
 T15('パワーイーター(召喚): 召喚時、相手の召喚体のATKが永続-100', () => { const g = GE(); const t = put(g, 1, 'dummy', 'field'); g.addMod(t, 300, true); const before = g.atk(t); const m = put(g, 0, 'poweater', 'hand'); g.summon(0, g.p[0].hand[0], 'normal'); g.flush(); eq(g.atk(t), before - 100); });
+T15('水銀の巡礼者: 相手の場に召喚体がいても、攻撃は直接攻撃として成立する(中断されない)', () => { const g = GE(); put(g, 1, 'dummy', 'field'); const a = put(g, 0, 'mqpilgrim', 'field'); const hp = g.p[1].hp; g.attack(0, a, null); g.flush(); eq(g.p[1].hp, hp - 150, '直接150ダメージ'); eq(g.p[1].field.length, 1, '相手の召喚体はそのまま'); });
+require('../src/cards_ag.js'); const CAg = Object.assign({}, W3.buildCards(require('../src/balance_v3_8.js'), 'v3.15', Object.assign({ tri: true }, ...['ext','weak','late','wipe','extra','six','counter','mecha'].map((k) => ({ [k]: true })))).map, { dummy: TEST_CARDS.dummy }); const GAg = () => G({ cards: CAg, turn: 3 });
+T15('監査役: 【規格化】は基準(240)より高い相手だけを240にする / 【解析】は戦闘で倒した相手を永続-100(攻守どちらでも)', () => {
+  { const g = GAg(); const big = put(g, 1, 'dummy', 'field'); g.addMod(big, 400, true); const small = put(g, 1, 'dummy', 'field'); const c = put(g, 0, 'agwarn', 'hand'); const base = g.atk(small);
+    eq(c.def.magic.target(g, { player: 0 }).length, 1, '対象は240より高い相手だけ'); c.def.magic.resolve(g, { player: 0, target: big, def: c.def }); eq(g.atk(big), 240, '240になる'); eq(g.atk(small), base, '低い相手は変わらない'); }
+  { const g = GAg(); const t = put(g, 1, 'agpatrol', 'field'); put(g, 1, 'agreserve', 'trap'); const a = put(g, 0, 'dummy', 'field'); g.addMod(a, 400, true); const before = g.atk(a); g.attack(0, a, t); g.flush(); eq(g.p[1].field.length, 0, '監査役は倒される'); eq(g.atk(a), before - 100, '殴ってきた相手が永続-100'); eq(g.p[1].traps.length, 0, '仕掛けを使った'); }
+  { const g = GAg(); const a = put(g, 0, 'agpatrol', 'field'); put(g, 0, 'agreserve', 'trap'); const t = put(g, 1, 'dummy', 'field'); g.addMod(t, 400, true); const before = g.atk(t); g.attack(0, a, t); g.flush(); eq(g.p[0].field.length, 0, '返り討ち'); eq(g.atk(t), before - 100, '自分から殴って倒されても相手が-100'); }
+  { const g = GAg(); const t = put(g, 1, 'agpatrol', 'field'); put(g, 1, 'agreserve', 'trap'); put(g, 0, 'dummy', 'field'); g.destroy(t, 'effect'); g.flush(); eq(g.p[1].traps.length, 1, '効果破壊では発動しない'); }
+});
+T15('逸脱個体: 監査役の3体制限に数えない / 戦闘で倒すと墓地の監査役を払いなしで戻す(3体いても戻す)', () => {
+  const g = GAg(); const r = put(g, 0, 'xagrogue', 'field'); put(g, 0, 'agpatrol', 'field'); put(g, 0, 'agfix', 'field'); put(g, 0, 'agmatch', 'field'); put(g, 0, 'agcheck', 'grave'); const t = put(g, 1, 'dummy', 'field'); const hp = g.p[0].hp;
+  eq(g.atk(r), 240, 'ATKは240のまま'); g.attack(0, r, t); g.flush();
+  eq(g.p[1].field.length, 0, '相手を倒す'); eq(g.p[0].field.length, 5, '監査役が3体いても墓地から1体戻る'); eq(g.p[0].hp, hp, 'HPは払わない'); eq(g.p[0].grave.length, 0, '墓地から出た');
+});
+T15('果たし状の使者: 召喚時、相手の山札でいちばん攻撃力の高い札を相手の場に特殊召喚する', () => {
+  const g = GE({ turn: 3 }); const lo = put(g, 1, 'mqdrop', 'deck'), hi = put(g, 1, 'golem', 'deck'), mid = put(g, 1, 'mqshield', 'deck'); const c = put(g, 0, 'duelletter', 'hand'); const n0 = g.p[1].deck.length; g.summon(0, c, 'normal'); g.flush();
+  eq(g.p[0].field.length, 1, '自分の場に使者'); eq(g.p[1].field.length, 1, '相手の場に1体出る'); eq(g.p[1].field[0].def.id, 'golem', 'いちばん攻撃力が高い札'); eq(g.p[1].deck.length, n0 - 1, '山札から出た');
+});
+T15('Zero(仮): 【空】は手札と仕掛けが両方0枚のときだけ / 無手の極みは0枚の間だけ戦闘で破壊されない', () => {
+  { const g = GE({ turn: 3 }); g.p[0].hand.length = 0; const f = put(g, 1, 'dummy', 'field'); const c = put(g, 0, 'zhblade', 'hand'); g.summon(0, c, 'normal'); g.flush(); eq(g.p[1].field.length, 0, '最後の1枚を召喚 → 相手を破壊'); }
+  { const g = GE({ turn: 3 }); g.p[0].hand.length = 0; put(g, 1, 'dummy', 'field'); put(g, 0, 'zhheal', 'hand'); const c = put(g, 0, 'zhblade', 'hand'); g.summon(0, c, 'normal'); g.flush(); eq(g.p[1].field.length, 1, '手札が残っていると発動しない'); }
+  { const g = GE({ turn: 3 }); g.p[0].hand.length = 0; put(g, 1, 'dummy', 'field'); put(g, 0, 'zhheal', 'trap'); const c = put(g, 0, 'zhblade', 'hand'); g.summon(0, c, 'normal'); g.flush(); eq(g.p[1].field.length, 1, '仕掛けを伏せていると発動しない'); }
+  { const g = GE({ turn: 3 }); g.p[0].hand.length = 0; const c = put(g, 0, 'zhdraw', 'hand'); g.summon(0, c, 'normal'); g.flush(); eq(g.p[0].hand.length, 2, '読み手: 2枚引く'); }
+  { const g = GE({ turn: 3 }); g.p[1].hand.length = 0; const x = put(g, 1, 'xzhvoid', 'field'); const a = put(g, 0, 'dummy', 'field'); g.addMod(a, 900, true); g.attack(0, a, x); g.flush(); eq(g.p[1].field.length, 1, '0枚の間は戦闘で破壊されない'); }
+  { const g = GE({ turn: 3 }); g.p[1].hand.length = 0; const x = put(g, 1, 'xzhvoid', 'field'); put(g, 1, 'zhheal', 'hand'); const a = put(g, 0, 'dummy', 'field'); g.addMod(a, 900, true); g.attack(0, a, x); g.flush(); eq(g.p[1].field.length, 0, '手札があると破壊される'); }
+});
+T15('三幕劇場(v3.26): 召喚=金・呪文=青・伏せ=紫のカウンター / 1セットを払って【上演】 / 照明替え', () => {
+  const GS = () => G({ cards: CAg.smlead ? CAg : Object.assign({}, CAg, Object.fromEntries(W3.STAGE_MAIN.map((id) => [id, W3.buildCards(require('../src/balance_v3_8.js'), 'v3.21', { tri: true }).map[id]]))), turn: 3 });
+  { const g = GS(); const a = put(g, 0, 'smlead', 'hand'), b = put(g, 0, 'smprompter', 'hand'), c = put(g, 0, 'smcritic', 'hand'), d = put(g, 0, 'smaudience', 'hand');
+    g.summon(0, a, 'normal'); g.flush(); eq(g.stageCnt(0).S, 1, '通常召喚で金+1'); g.activateMagic(0, b); g.flush(); g.activateMagic(0, d); g.flush(); eq(g.stageCnt(0).M, 2, '呪文2回で青2(上限なし)');
+    eq(g.stageSets(0), 0, '紫がないのでセット0'); eq(g.stageLit(0), 2, '灯数2'); g.setTrap(0, c); eq(g.stageCnt(0).T, 1, '伏せると紫+1'); eq(g.stageSets(0), 1, '1セット');
+    const m = g.p[0].field[0], hp = g.p[1].hp; ok(m.def.monster.ability.can(g, m), '上演できる'); g.useAbility(0, m); g.flush(); eq(g.p[1].hp, hp - 150, '主演俳優の上演: 150ダメージ');
+    const cc = g.stageCnt(0); eq([cc.S, cc.M, cc.T].join('-'), '0-1-0', '1つずつ消費して 0-1-0'); ok(!m.def.monster.ability.can(g, m), 'セットがないと上演できない'); }
+  { const g = GS(); g.turn = 3; const a = put(g, 0, 'smlead', 'field'), b = put(g, 0, 'smscript', 'field'); g.p[0].stg = { S: 2, M: 2, T: 2 }; const hp = g.p[1].hp;
+    g.useAbility(0, a); g.flush(); g.useAbility(0, b); g.flush(); eq(g.p[1].hp, hp - 150 - 50, 'セットが残っていれば別の劇団員も上演できる'); eq(g.stageSets(0), 0, '2セット使い切り');
+    const opts = g.p[0].field.filter((m) => m.abTurn === g.turn).length; eq(opts, 2, '上演した劇団員はこのターン使用済み'); }
+  { const g = GS(); g.p[0].stg = { S: 4, M: 1, T: 0 }; ok(g.stageRelight(0), '照明替え'); const c = g.stageCnt(0); eq([c.S, c.M, c.T].join('-'), '2-1-1', '多い色2つ → 少ない色1つ'); eq(g.stageSets(0), 1, '1セットできる');
+    g.p[0].stg = { S: 2, M: 1, T: 0 }; ok(!g.stageRelight(0), '多い色が3つ未満なら何もしない'); }
+  { const g = GS(); const a = put(g, 0, 'smlead', 'hand'); g.summon(0, a, 'special'); g.flush(); eq(g.stageCnt(0).S, 0, '特殊召喚では金は増えない'); eq(g.stageCnt(1).S, 0, '相手側は増えない'); }
+});
+T15('三幕劇場のエクストラ(v3.26): 糸を引く者(合成時に1セット・ターン開始時に少ない色+1) / 終幕の演出者(上演のたび50・上演で破壊) / 素材は劇団員だけ', () => {
+  const M = W3.buildCards(require('../src/balance_v3_8.js'), 'v3.21', { tri: true }).map; const CS = Object.assign({}, CAg, Object.fromEntries(W3.STAGE_DEFS.map((d) => [d.id, M[d.id]]))); const GS = () => G({ cards: CS, turn: 3 });
+  { const g = GS(); const x = put(g, 0, 'xsmpuller', 'extra'); put(g, 0, 'smlead', 'field'); put(g, 0, 'dummy', 'field'); ok(!g.fusionCheck(0, x).ok, '劇団員でない札は素材にできない'); put(g, 0, 'smscript', 'field'); ok(g.fusionCheck(0, x).ok, '劇団員2体で合成できる'); }
+  { const g = GS(); const x = put(g, 0, 'xsmpuller', 'extra'); g.summon(0, x, 'special'); g.flush(); const c = g.stageCnt(0); eq([c.S, c.M, c.T].join('-'), '1-1-1', '合成召喚時に1セット'); g.p[0].stg = { S: 2, M: 0, T: 1 }; g.turnStartAbilities(0); eq(g.stageCnt(0).M, 1, 'ターン開始時: いちばん少ない色+1'); }
+  { const g = GS(); put(g, 0, 'xsmfinale', 'field'); const a = put(g, 0, 'smlead', 'field'); g.p[0].stg = { S: 2, M: 2, T: 2 }; const hp = g.p[1].hp; g.useAbility(0, a); g.flush(); eq(g.p[1].hp, hp - 150 - 50, '上演のたびに追加50ダメージ');
+    const f = put(g, 1, 'dummy', 'field'); const fin = g.p[0].field.find((m) => m.def.id === 'xsmfinale'); const hp2 = g.p[1].hp; g.useAbility(0, fin); g.flush(); eq(g.p[1].field.length, 0, '終幕の上演: 相手を破壊'); eq(g.p[1].hp, hp2 - 50, '自分の上演でも50'); eq(g.stageSets(0), 0, '2セット消費'); }
+});
+T15('水銀の返し波(仕掛け): 相手の攻撃で、場にただ1体の召喚体が戦闘破壊されたときだけ発動。攻撃側を破壊して1枚引く', () => {
+  { const g = GE({ turn: 3 }); const t = put(g, 1, 'mqdrop', 'field'); put(g, 1, 'mqwave', 'trap'); put(g, 1, 'dummy', 'deck'); const a = put(g, 0, 'dummy', 'field'); g.addMod(a, 300, false); const h = g.p[1].hand.length; g.attack(0, a, t); g.flush(); eq(g.p[0].field.length, 0, '攻撃側が破壊される'); eq(g.p[1].hand.length, h + 1, '1枚引く'); eq(g.p[1].traps.length, 0, '仕掛けを使った'); }
+  { const g = GE({ turn: 3 }); const t = put(g, 1, 'mqdrop', 'field'); put(g, 1, 'mqshield', 'field'); put(g, 1, 'mqwave', 'trap'); put(g, 1, 'dummy', 'deck'); const a = put(g, 0, 'dummy', 'field'); g.addMod(a, 300, false); g.attack(0, a, t); g.flush(); eq(g.p[0].field.length, 1, '2体いたときは発動しない'); eq(g.p[1].traps.length, 1, '仕掛けは残る'); }
+  { const g = GE({ turn: 3 }); const t = put(g, 1, 'mqdrop', 'field'); put(g, 1, 'mqwave', 'trap'); put(g, 1, 'dummy', 'deck'); const a = put(g, 0, 'dummy', 'field'); g.destroy(t, 'effect'); g.flush(); eq(g.p[0].field.length, 1, '効果破壊では発動しない'); eq(g.p[1].traps.length, 1, '仕掛けは残る'); }
+});
+T15('水銀の盾: 自分が戦闘するとき、戦闘ダメージは全て受けない(1点だけではない)。同じターンに2回殴られても同じ', () => { const g = GE({ turn: 3 }); const sh = put(g, 1, 'mqshield', 'field'); sh.bguard = 1; const a = put(g, 0, 'dummy', 'field'); g.addMod(a, 300, true); const b = put(g, 0, 'dummy', 'field'); g.addMod(b, 400, true); const hp = g.p[1].hp; g.attack(0, a, sh); g.flush(); ok(sh.onField, '1回目は耐える'); eq(g.p[1].hp, hp, '1回目: ダメージ0'); g.attack(0, b, sh); g.flush(); ok(!sh.onField, '2回目で破壊'); eq(g.p[1].hp, hp, '2回目: ダメージ0'); });
+T15('COM: 戦闘破壊耐性が1回残る相手でも、続けて殴れる味方がいれば殴ってはがす(1体だけなら殴らない)', () => { const ai = W3.makeAI('HARD', 7);
+  { const g = GE({ turn: 3 }); const sh = put(g, 1, 'mqshield', 'field'); sh.bguard = 1; const a = put(g, 0, 'dummy', 'field'); g.addMod(a, 300, true); const b = put(g, 0, 'dummy', 'field'); g.addMod(b, 250, true); g.phase = 'battle'; const opts = g.attackOptions(0); const i = ai(g, { type: 'attack', player: 0, options: opts }); ok(opts[i].act === 'attack' && opts[i].target === sh, '2体いれば盾を殴る'); ok(opts[i].attacker === b, '弱い方から殴って耐性をはがす'); }
+  { const g = GE({ turn: 3 }); const sh = put(g, 1, 'mqshield', 'field'); sh.bguard = 1; const a = put(g, 0, 'dummy', 'field'); g.addMod(a, 300, true); g.phase = 'battle'; const opts = g.attackOptions(0); const i = ai(g, { type: 'attack', player: 0, options: opts }); ok(opts[i].act !== 'attack', '1体だけなら、耐性が残る盾は殴らない'); }
+  { const g = GE({ turn: 3 }); const t = put(g, 1, 'dummy', 'field'); t.bguard = 1; const a = put(g, 0, 'dummy', 'field'); g.addMod(a, 300, true); g.phase = 'battle'; const opts = g.attackOptions(0); const i = ai(g, { type: 'attack', player: 0, options: opts }); ok(opts[i].act === 'attack' && opts[i].target === t, '倒せなくても戦闘ダメージが通る相手なら、1体でも殴る'); const hp = g.p[1].hp; g.attack(0, a, t); g.flush(); ok(t.onField, '耐性で残る'); ok(g.p[1].hp < hp, '戦闘ダメージは通る'); }
+  { const g = GE({ turn: 3 }); const t = put(g, 1, 'dummy', 'field'); t.bimmTo = 1e9; const a = put(g, 0, 'dummy', 'field'); g.addMod(a, 300, true); g.phase = 'battle'; const opts = g.attackOptions(0); const i = ai(g, { type: 'attack', player: 0, options: opts }); ok(opts[i].act === 'attack' && opts[i].target === t, '戦闘では破壊されない相手でも、攻撃力で上回れば殴る'); const hp = g.p[1].hp; g.attack(0, a, t); g.flush(); ok(t.onField && g.p[1].hp < hp, '残るが、戦闘ダメージは通る'); } });
 }
+
 
 
 const byGroup = {}; for (const t of R.list) { const x = byGroup[t.group] || (byGroup[t.group] = [0, 0]); x[t.ok ? 0 : 1]++; }

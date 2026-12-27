@@ -91,7 +91,7 @@ ex({ id: 'xfaai', name: '飛来するAI' }, { n: 3, allMat: true },
 ex({ id: 'xfatwin', name: '喰らい合う双核' }, { n: 2 },
   { kind: 'static', double: true, text: '【合成: ATK0のモンスターちょうど2体】\nATKは「素材の数×100」(200)。\nこのカードは1ターンに2回攻撃できる(2回目のダメージは半分)。' });
 ex({ id: 'xfasignal', name: '星を渡る信号' }, { n: 2, allMat: true },
-  { kind: 'draw', text: `【合成: ATK0のモンスター2体以上(${ALL})】\nATKは「素材の数×100」。\n合成召喚時：「素材の数－1」枚カードを引く(最大2枚)。`, on: { SUMMON: (g, m, ev) => onEx(g, m, ev) && zN(m) > 1 }, resolve: (g, c) => { const k = Math.min(2, zN(c.mon || c.src || {}) - 1, g.p[c.player].deck.length - 1); if (k > 0) g.draw(c.player, k); } });
+  { kind: 'draw', text: `【合成: ATK0のモンスター2体以上(${ALL})】\nATKは「素材の数×100」。\n合成召喚時：カードを1枚引く。`, on: { SUMMON: (g, m, ev) => onEx(g, m, ev) && zN(m) > 1 }, resolve: (g, c) => { const k = Math.min(1, zN(c.mon || c.src || {}) - 1, g.p[c.player].deck.length - 1); /* 2026-12-27: 最大2枚 → 1枚(3体素材で2枚引けるのが強かった) */ if (k > 0) g.draw(c.player, k); } });
 ex({ id: 'xfacity', name: '取り込まれた都市' }, { n: 3, allMat: true },
   { kind: 'removal', hint: 'kill', text: `【合成: ATK0のモンスター3体以上(${ALL})】\nATKは「素材の数×100」。\n合成召喚時：相手の、ATKがこのカード以下のモンスター1体を破壊する。`, on: { SUMMON: (g, m, ev) => onEx(g, m, ev) && g.p[1 - m.owner].field.some((x) => g.atk(x) <= g.atk(m)) }, resolve: (g, c) => { const me = c.mon; const lim = me && me.onField ? g.atk(me) : 0; const t = pickFoe(g, c, 'M', '破壊する対象', (x) => g.atk(x) <= lim); if (t) g.destroy(t, 'effect'); } });
 ex({ id: 'xfanext', name: '次の星へ' }, { n: 4, allMat: true },

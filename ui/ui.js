@@ -36,16 +36,20 @@ const hasBoard = (v) => SHOW_BOARD && (v === 'v2.1' || v === 'v2.2' || v === 'v2
 const hasAI = (v) => v === 'v2.0' || v === 'v2.1' || v === 'v2.2' || v === 'v2.3' || v === 'v2.4' || v === 'v2.5' || v === 'v2.6' || v === 'v2.7' || v === 'v2.8' || v === 'v2.9' || v === 'v3.0' || v === 'v3.1' || v === 'v3.2' || v === 'v3.3' || v === 'v3.4' || v === 'v3.5' || v === 'v3.6' || v === 'v3.7' || v === 'v3.8' || v === 'v3.9';
 const hasWitch = (v) => v === 'v1.9' || v === 'v2.0' || v === 'v2.1' || v === 'v2.2' || v === 'v2.3' || v === 'v2.4' || v === 'v2.5' || v === 'v2.6' || v === 'v2.7' || v === 'v2.8' || v === 'v2.9' || v === 'v3.0' || v === 'v3.1' || v === 'v3.2' || v === 'v3.3' || v === 'v3.4' || v === 'v3.5' || v === 'v3.6' || v === 'v3.7' || v === 'v3.8' || v === 'v3.9';
 const THEME_CLS = { '火': 'fire', '森': 'forest', '墓': 'grave', '魔': 'spell', '罠': 'trap', '汎': 'gen', '機': 'mech', '傀': 'puppet', '女': 'witch', '電': 'ai', '盤': 'board', '輪': 'wheel', '神': 'god', '伏': 'maze', '王': 'chess', '寄': 'garden', '形': 'dolls', '答': 'answer', '継': 'legacy', '銀': 'silver', '黒': 'black', '飽': 'overload', '写': 'copycat', '蛇': 'uroboros', '零': 'zero', '狩': 'hunter', '刻': 'clock', '砂': 'sand', '呪': 'curse', '逆': 'paradox', '閃': 'ikkan', '墨': 'sumi', '骸': 'kigai', '借': 'fd', '殲': 'ann', '抵': 'rs', '戦': 'ew', '玩': 'tt', '茶': 'tea', '札': 'trump', '劇': 'stage', '郵': 'post', '贈': 'val', '英': 'hs', '爆': 'sb', '免': 'im', '贋': 'oc', '換': 'ct', '融': 'lq', '狂': 'bs', '盾': 'sh', '黎': 'pt', '蠱': 'kd', '再': 'rb', '監': 'ag', '喰': 'kx', '知': 'kh', '均': 'wb', '渡': 'fa', '暴': 'rw', '欲': 'rn', '塚': 'tk', '食': 'me', '屍': 'nc', '資': 'res', '幻': 'ill', '塔': 'bab', '基': 'std', '玻': 'echo', '月': 'luna', '闘': 'arena', '次': 'dim', '反': 'nv' , '無': 'none' };
-const THEME_NAME = { '火': '火', '森': '森', '墓': '墓地', '魔': '魔法連鎖', '罠': '罠', '汎': '共通', '機': '機竜', '傀': '傀儡支配', '女': '魔女', '電': 'AI', '盤': '盤上の覇者', '輪': '終焉の輪廻', '神': '三神竜', '伏': '伏魔迷城', '王': '昇格の王国', '寄': '捕食庭園', '形': '呪いの人形工房', '答': '万象の解答者', '継': '呪契の継承商団', '銀': '水銀の覇竜', '黒': '黄金の覇竜', '飽': '知識の飽食', '写': '神を超える写身', '蛇': '永劫輪廻', '零': '零墓の戒律', '狩': '魂狩りの記録', '刻': '十二刻の鐘楼', '砂': '管理者MOTHER', '呪': '呪いの共鳴', '逆': '矛盾する世界', '閃': '一閃の剣豪', '墨': '墨影の妖', '骸': '機骸昇神', '借': '未来の前借り', '殲': '殲滅戦争', '抵': '終戦の抵抗軍', '戦': '終わらぬ戦線' , '玩': '仕掛け遊び' , '茶': '復興の灯', '札': 'トランプ兵', '劇': '三幕劇場', '郵': '漂流郵便局', '贈': '虚偽の贈り物', '英': '五英の遺志' , '食': '星喰らい', '資': '機械の資源', '屍': '死者の徴兵', '幻': '掌中の幻術', '塔': '出る杭を打つ者', '基': '始まりの国', '玻': '玻璃の残響', '月': '月輪', '闘': '闘技場', '次': 'スモール・ユニバース', '反': '反逆の意志' , '爆': '巨星の最期', '免': '免疫の記憶', '贋': '原典を超える贋作', '換': '換装機竜', '融': '気紛れの融解', '狂': 'バーサーカー・ソウル', '盾': '沈黙の防衛網', '黎': '黎明演算', '蠱': '蠱毒', '再': '再起動', '監': '世界の監査役', '喰': '知識を喰らうAI', '知': '人類の知識', '均': '並行世界の調停者', '渡': '飛来するAI', '暴': '暴走兵器と安全装置', '欲': '七つの罪と機械', '塚': '物の塚', '無': '無所属' };
+const THEME_NAME = { '火': '火', '森': '森', '墓': '墓地', '魔': '魔法連鎖', '罠': '罠', '汎': '共通', '機': '機竜', '傀': '傀儡支配', '女': '魔女', '電': 'AI', '盤': '盤上の覇者', '輪': '終焉の輪廻', '神': '三神竜', '伏': '伏魔迷城', '王': '昇格の王国', '寄': '捕食庭園', '形': '呪いの人形工房', '答': '万象の解答者', '継': '呪契の継承商団', '銀': '水銀の覇竜', '黒': '黄金の覇竜', '飽': '知識の飽食', '写': '神を超える写身', '蛇': '永劫輪廻', '零': '零墓の戒律', '狩': '魂狩りの記録', '刻': '十二刻の鐘楼', '砂': '管理者MOTHER', '呪': '呪いの共鳴', '逆': '矛盾する世界', '閃': '一閃の剣豪', '墨': '墨影の妖', '骸': '機骸昇神', '借': '未来の前借り', '殲': '殲滅戦争', '抵': '終戦の抵抗軍', '戦': '終わらぬ戦線' , '玩': '仕掛け遊び' , '茶': '復興の灯', '札': 'トランプ兵', '劇': '三幕劇場', '郵': '再生成の書斎', '贈': '虚偽の贈り物', '英': '五英の遺志' , '食': '星喰らい', '資': '機械の資源', '屍': '死者の徴兵', '幻': '掌中の幻術', '塔': '出る杭を打つ者', '基': '始まりの国', '玻': '玻璃の残響', '月': '月輪', '闘': '闘技場', '次': 'スモール・ユニバース', '反': '反逆の意志' , '爆': '巨星の最期', '免': '免疫の記憶', '贋': '原典を超える贋作', '換': '換装機竜', '融': '気紛れの融解', '狂': 'バーサーカー・ソウル', '盾': '沈黙の防衛網', '黎': '黎明演算', '蠱': '蠱毒', '再': '再起動', '監': '世界の監査役', '喰': '知識を喰らうAI', '知': '人類の知識', '均': '並行世界の調停者', '渡': '飛来するAI', '暴': '暴走兵器と安全装置', '欲': '七つの罪と機械', '塚': '物の塚', '無': '無所属' };
 /* 画像差し替え: window.CARD_ART = { spark: 'img/spark.png', ... } を設定すると、そのカードに画像が表示される */
 globalThis.CARD_ART = globalThis.CARD_ART || {};
 
 const LS = { get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* 保存不可環境 */ } } };
 const UIA = globalThis.UI_ART || {};
 { const R = document.documentElement; let on = false;   // ボタンの外観画像(縁だけの伸縮板)。無ければ従来の色のボタンのまま
-  for (const k of ['primary', 'normal', 'danger', 'fusion']) if (UIA['btn_' + k]) { R.style.setProperty('--bi-' + k, `url(${UIA['btn_' + k]})`); on = true; }
+  for (const k of ['primary', 'normal', 'danger', 'fusion', 'summon', 'spell', 'trap']) if (UIA['btn_' + k]) { R.style.setProperty('--bi-' + k, `url(${UIA['btn_' + k]})`); on = true; }
   if (on) R.classList.add('btnskin');
   for (const [k, v] of [['p', '--menubg-p'], ['l', '--menubg-l']]) if (UIA['menu_bg_' + k]) { R.style.setProperty(v, `url(${UIA['menu_bg_' + k]})`); R.classList.add('menubg'); } }   // v3.11 メニューの背景(縦・横)
+/* メニューの背景は、本番では別ファイル(ui/menu_bg_*.webp?h=…)。CSS(html.menubg.onmenu body)が使うときに、画面の向きに合う1枚だけをブラウザが取りに行く。
+ * 取れなくても地の色が出るだけで、操作はできる。対戦が終わったら(次はメニューへ戻ることが多いので)先に取り寄せておく。 */
+let menuBgWarmed = false;
+function menuBgWarm() { if (menuBgWarmed) return; menuBgWarmed = true; try { const k = globalThis.matchMedia && matchMedia('(min-aspect-ratio:1/1)').matches ? 'l' : 'p'; const s = UIA['menu_bg_' + k]; if (s && !s.startsWith('data:')) { const im = new Image(); im.decoding = 'async'; im.src = s; } } catch (e) {} }
 const FIRST_VISIT = !LS.get('w3cfg2', null);   // 初めて開いたとき: 双方「入門」デッキ(効果が分かりやすいグッドスタッフ)で始める
 const App = { screen: 'menu', cfg: Object.assign({ level: 'NORMAL', ver: 'v1.3', deck: FIRST_VISIT ? 'std' : 'fire', oppDeck: FIRST_VISIT ? 'std' : 'random', seed: '', first: 'cpu', trapConfirm: 'ask' }, LS.get('w3cfg2', {})),
   custom: LS.get('w3custom', null), game: null, req: null, choices: [], sel: null, modal: null, logOpen: false, spectate: false, replayInfo: null,
@@ -74,7 +78,9 @@ function colS() { const c = COL(); if (!c.s) c.s = W3.Col.fresh([...new Set(pres
 const colSave = () => LS.set('w3col', App.col);
 const colOwn = (id) => !storyOn() || W3.Col.has(colS(), id);
 const STORY_MAP_URL = '';
-const LORE_URL = '';   // 物語とデッキのつながり(下書き・非公開)。空ならメニューに出さない(プレビューだけ 'lore/index.html')   // ストーリーマップ(別ページ)の場所。空ならメニューに出さない(プレビューでは組み立て時に 'story/index.html' を入れる)
+const WORKSHOP_UI = false, BINDER_UI = false;   // BINDER_UI: 2026-12-26 から、ストーリーに切り替えた端末でもバインダーを出さない(完全に非表示)。false の間は小さい絵(CARD_THUMB)も配らない   /* タイトルの「カード工房(自作)」「バインダー(カード一覧)」のボタンを出すか。いったん非表示(ユーザー指示 2026-12-25)。機能は残してあり、true に戻せば出る */
+const STORY_UI = false;   /* ストーリーモードの入口(「ストーリー(収集)」の切替と「ストーリーマップ」のボタン)を出すか。いったん非表示(ユーザー指示 2026-12-25)。中身は残してあり、true に戻せば出る */
+const LORE_URL = 'lore/index.html';   // 年表(物語とデッキのつながり)。2026-12-27 から本番でも公開(lore/index.html を一緒に配置する)。空ならメニューに出さない   // ストーリーマップ(別ページ)の場所。空ならメニューに出さない(プレビューでは組み立て時に 'story/index.html' を入れる)
 /* ストーリー: 使い手に勝った構築済みデッキは、札を持っていなくてもそのまま使える(組み替えは不可) */
 const colDeckWon = (k) => { try { const d = colS().decks; return !!(d && d[k] && presetsNow()[k]); } catch (e) { return false; } };
 const colDeckUsable = (k) => colDeckWon(k) || W3.Col.deckOk(colS(), colDeckIds(k));
@@ -117,7 +123,7 @@ const seedNum = () => { const s = parseInt(App.cfg.seed, 10); return Number.isFi
 /* ---------------- カード表示 ---------------- */
 function cardEl(def, o = {}) {
   let aid = def.artId || def.id; if (aid === 'hsandroid' && !def.custom && globalThis.CARD_ART) { const hn = o.hsN != null ? o.hsN : (App.game && App.screen === 'game' ? W3.hsHeroN(App.game, 0) : 0); if (hn > 0 && ('hsandroid_' + Math.min(5, hn)) in globalThis.CARD_ART) aid = 'hsandroid_' + Math.min(5, hn); }   // 無垢なる継承機: 墓地の英雄の数(0〜5)で絵が変わる(0=hsandroid, 1〜5=hsandroid_N)
-  const art = (def.custom ? artOf(def) : (o.cls === 'bnd' && globalThis.CARD_THUMB && aid in globalThis.CARD_THUMB) ? globalThis.CARD_THUMB[aid] : (globalThis.CARD_MID && aid in globalThis.CARD_MID) ? globalThis.CARD_MID[aid] : globalThis.CARD_ART[aid]); /* 通常ビルドでも、継承機の段階別の絵(aid)を使う */ const FR = globalThis.FRAMES && (def.extra && def.theme === '呪' && globalThis.FRAMES.__crextra ? globalThis.FRAMES.__crextra : def.extra && globalThis.FRAMES.__extra ? globalThis.FRAMES.__extra : globalThis.FRAMES[def.theme]);
+  const art = (def.custom ? artOf(def) : (o.cls === 'bnd' && globalThis.CARD_THUMB && aid in globalThis.CARD_THUMB) ? globalThis.CARD_THUMB[aid] : (globalThis.CARD_MID && aid in globalThis.CARD_MID) ? globalThis.CARD_MID[aid] : globalThis.CARD_ART[aid]); /* 通常ビルドでも、継承機の段階別の絵(aid)を使う */ const FR = globalThis.FRAMES && (def.extra && def.theme === '呪' && globalThis.FRAMES.__crextra ? globalThis.FRAMES.__crextra : def.extra && globalThis.FRAMES.__extra ? globalThis.FRAMES.__extra : (globalThis.FRAMES[def.theme] || globalThis.FRAMES['汎']));   /* 飾り枠の画像がない種類は、共通の銀の枠を当てる(丸い簡易枠と四角い枠が混ざって見えるのを防ぐ) */
   let artStyle = art ? `background-image:url(${art});background-size:cover;background-position:center;` : '';
   if (FR) { const [x0, y0, x1, y1] = FR.win; artStyle += `left:${Math.max(0, x0 - 1.5)}%;top:${Math.max(0, y0 - 1.5)}%;right:${Math.max(0, 100 - x1 - 1.5)}%;bottom:${100 - y1 - 0.5}%;`; }
   const e = h('div', { class: `card t-${THEME_CLS[def.theme] || 'gen'} ${FR ? 'framed' : ''} ${o.cls || ''}`, onclick: o.onclick, 'data-uid': o.uid },
@@ -161,7 +167,7 @@ const tipFor = (s) => { s = String(s); const t = TIPS.find(([re]) => re.test(s))
 const showAtked = (g, m) => !!m.attacked && g.active === m.owner && (g.phase === 'main' || g.phase === 'battle');
 function monEl(g, m, o = {}) {
   const a = g.atk(m), base = m.def.atk; const badges = [];
-  if (m.bomb) badges.push('爆装'); if (showAtked(g, m)) badges.push('攻撃済'); if (m.frozenUntil && m.frozenUntil >= g.turn) badges.push('凍結'); if (W3.RW_SEALED && W3.RW_SEALED(m)) badges.push('封印'); if (g.immune(m)) badges.push('耐性'); if (m.guard > 0) badges.push('耐×' + m.guard); if (m.ctrl) badges.push('支配中'); if (m.hsBlank) badges.push('効果無効'); if (m.def.id === 'hsandroid' && !m.hsBlank && g.graveDenied(m.owner)) badges.push('墓地封鎖中');
+  if (m.bomb) badges.push('爆装'); if (showAtked(g, m)) badges.push('攻撃済'); if (m.frozenUntil && m.frozenUntil >= g.turn) badges.push('凍結'); if (W3.RW_SEALED && W3.RW_SEALED(m)) badges.push('封印'); if (g.immune(m)) badges.push('耐性'); if (m.guard > 0) badges.push('耐×' + m.guard); if (m.def.id === 'xgassaku' && !m.ctrl) badges.push('章' + (g.p[m.owner].gsChap || 0) + '/' + (W3.GASSAKU_GOAL || 3)); if (m.ctrl) badges.push('支配中'); if (m.hsBlank) badges.push('効果無効'); if (m.def.id === 'hsandroid' && !m.hsBlank && g.graveDenied(m.owner)) badges.push('墓地封鎖中');
   return cardEl(m.def, Object.assign({ atk: a, atkCls: a > base ? 'up' : a < base ? 'down' : '', badges, hsN: m.def.id === 'hsandroid' ? W3.hsHeroN(g, m.owner) : null }, o));
 }
 /* 「同名1ターン1度」を、このターンもう使ったか(サーチ候補・カード詳細などの一覧でも、効果欄を灰色+赤い「使用済」で見せる) */
@@ -184,6 +190,7 @@ function showCard(def) {
 function abortFx() { if (!App.busy) return; App.fxGen = (App.fxGen || 0) + 1; document.querySelectorAll('.efx').forEach((el) => el.click()); }
 function resetFx() { App.fxGen = (App.fxGen || 0) + 1; App.fxRun = (App.fxRun || 0) + 1; if (App.efxCur) App.efxCur.fin(); if (App.replay) { clearTimeout(App.replay.timer); App.replay = null; } App.endPlayed = false; App.fxSeen = 0; App.hpShown = [1000, 1000]; App.insp = null; App.tgt = null; App.busy = false; }
 function startGame(spec) {
+  clearTimeout(AV.t); AV.pose = 'idle';
   spec = spec === true;   // true: CPU同士の観戦(選んだ2つのデッキをそのまま使う)
   const tutRun = !!App.tutRun && !spec && !App.mapBattle; App.tutRun = false; TUT.fixed = tutRun; if (!tutRun) TUT.on = false;   // 案内戦でない対戦に、案内の状態を持ち越さない
   const cfg = tutRun ? Object.assign({}, App.cfg, { deck: 'tutorial', oppDeck: 'tutorial', first: 'cpu', seed: '20261209' }) : App.viewHold ? Object.assign({}, App.cfg, { first: 'me' }) : App.cfg; if (!tutRun && !App.viewHold) LS.set('w3cfg2', cfg);   // viewHold: マップからバインダー/構築だけを開いたとき(裏の対戦は動かさず、設定も保存しない)
@@ -192,8 +199,9 @@ function startGame(spec) {
   const allDefs = defs(); const ids = Object.keys(allDefs).filter((id) => !allDefs[id].custom && !allDefs[id].extra && !allDefs[id].god && !(allDefs[id].stage && !SHOW_STAGE) && allDefs[id].theme !== '神' && !allDefs[id].tut);
   const PS = W3.deckPresets(hasExt(cfg.ver), hasCounter(cfg.ver), hasMecha(cfg.ver), hasPuppet(cfg.ver), hasWitch(cfg.ver), hasAI(cfg.ver), hasBoard(cfg.ver), hasWheel(cfg.ver), hasMaze(cfg.ver), hasChess(cfg.ver), hasGarden(cfg.ver), hasDolls(cfg.ver), hasAnswer(cfg.ver), hasLegacy(cfg.ver), hasSilver(cfg.ver), hasBlack(cfg.ver), hasOverload(cfg.ver), hasCopycat(cfg.ver), hasUroboros(cfg.ver), hasZero(cfg.ver), hasHunter(cfg.ver), hasClock(cfg.ver), hasSand(cfg.ver), hasCurse(cfg.ver), hasTri(cfg.ver)); const pick = (name) => (name === 'random' ? W3.randomDeck(rng, ids) : name === 'custom' ? deckFromCustom() : myD(name) ? myIds(myD(name)).filter((id) => allDefs[id]) : (PS[name] || PS.fire).ids.slice());
   const mine = pick(cfg.deck); const theirs = pick(cfg.oppDeck === 'custom' ? 'random' : cfg.oppDeck);
-  { const B = globalThis.BG_ART || {}; for (const dk of [cfg.deck, cfg.oppDeck]) { const k = B['deck_' + dk]; if (k && !k.startsWith('data:')) { const im = new Image(); im.src = k; } } }   // 背景(別ファイル版)を先に取り寄せる
+  { bgRetry(); for (const dk of [cfg.deck, cfg.oppDeck]) bgLoad('deck_' + dk); }   // 背景(別ファイル版)を先に取り寄せる。前の対戦で取れなかった背景は、ここでもう一度だけ試す
   { const M = globalThis.CARD_MID; if (M) for (const id of new Set([].concat(mine, theirs))) { const a2 = allDefs[id] && (allDefs[id].artId || id); if (a2 && a2 in M) { globalThis.__ARTPRE = 1; try { void M[a2]; } finally { globalThis.__ARTPRE = 0; } } } }   // 使う2つのデッキの札絵(中サイズ)を、対戦の開始前から読み始める
+  App.avKey = cfg.oppDeck; AV.turnP = null;   // 相手のドット絵(デッキごと)
   { const ok = cfg.oppDeck; const fid = deckFaceId(ok); App.oppFace = (PS[ok] && fid) ? { fid, name: PS[ok].name } : null; if (fid) { globalThis.__ARTLOW = 1; try { preloadArt([fid]); } finally { globalThis.__ARTLOW = 0; } } }   // 対戦画面の説明欄に、相手デッキの看板モンスターを薄く敷く(ランダム/自作は出さない)
   if (storyOn() && !spec && !tutRun && !colDeckWon(cfg.deck) && !W3.Col.deckOk(colS(), mine)) { notify('ストーリーでは、持っているカードだけのデッキで遊べます'); App.screen = 'menu'; App.modal = null; App.game = null; render(); return; }
   const errs = W3.validateDeck(mine, allDefs, true);   // 自分のデッキは30枚未満でも対戦できる(警告だけ出す)。少ないほど山札が早く尽きる
@@ -259,13 +267,13 @@ const saveMyDecks = () => LS.set('w3mydecks', App.mydecks);
 const deckGroups = () => (App.mydecks.length ? [['マイデッキ', App.mydecks.map((d) => 'my:' + d.id)]] : []).concat(DECK_GROUPS);
 function customCount() { return Object.values(App.custom).reduce((a, b) => a + b, 0); }
 /* デッキ選択: 標準の選択リスト(縦に長くなる)の代わりに、グループ分けした2列の一覧を1画面に出す。標準のselectは、非表示のまま残す(値の保持用) */
-const SHOW_STAGE = /[?&]stage=1/.test(location.search);
+const SHOW_STAGE = true;   // v3.26: 三幕劇場を作り直したので、一覧に戻した(それまでは ?stage=1 のときだけ)
 const SHOW_CONVERT = /[?&]convert=1/.test(location.search);   // v3.37 黒鋼の換装竜は、いったん一覧から隠す(?convert=1 で出る)   // 三幕劇場は、いったん一覧から隠している(?stage=1 を付けると出る)
-const DECK_GROUPS = [['基本', ['tutorial', 'starter', 'std', 'fire', 'forest', 'grave', 'spell', 'trap', 'generic', 'sweeper', 'gravetech', 'mill']], ['拡張', ['counter', 'mecha', 'puppet', 'witch', 'ai', 'board', 'gods', 'wheel']], ['新テーマ', ['maze', 'chess', 'garden', 'dolls', 'answer', 'legacy', 'silver', 'black', 'overload', 'copycat', 'uroboros', 'zero', 'hunter', 'clock', 'sand', 'curse', 'paradox', 'ikkan', 'sumi', 'kigai', 'fdebt', 'endless', 'annihil', 'resist', 'teatime', 'trapplay', 'memeater', 'necro', 'resource', 'illusion', 'babel', 'echo', 'luna', 'arena', 'crow', 'dimension', 'nsur', 'trump', ...(SHOW_STAGE ? ['stage'] : []), 'post', 'val', 'hs', 'starbreak', 'immune', 'overcopy', ...(SHOW_CONVERT ? ['convert'] : []), 'crazyliquid', 'berserk', 'shield', 'proto', 'kodoku', 'reboot', 'agent', 'knowledge', 'balancer', 'flyai', 'runaway', 'renaissance', 'tsuka']], ['その他', ['optima', 'random', 'custom']]];
+const DECK_GROUPS = [['基本', ['tutorial', 'starter', 'std', 'fire', 'forest', 'grave', 'spell', 'trap', 'generic', 'sweeper', 'gravetech', 'mill']], ['拡張', ['counter', 'mecha', 'puppet', 'witch', 'ai', 'board', 'gods', 'wheel']], ['新テーマ', ['maze', 'chess', 'garden', 'dolls', 'answer', 'legacy', 'silver', 'black', 'overload', 'copycat', 'uroboros', 'zero', 'hunter', 'clock', 'sand', 'curse', 'paradox', 'ikkan', 'sumi', 'kigai', 'fdebt', 'endless', 'annihil', 'resist', 'teatime', 'trapplay', 'memeater', 'necro', 'resource', 'illusion', 'babel', 'echo', 'luna', 'arena', 'crow', 'dimension', 'nsur', 'trump', ...(SHOW_STAGE ? ['stage'] : []), 'post', 'gassaku', 'val', 'hs', 'starbreak', 'immune', 'overcopy', ...(SHOW_CONVERT ? ['convert'] : []), 'crazyliquid', 'berserk', 'shield', 'proto', 'kodoku', 'reboot', 'agent', 'knowledge', 'balancer', 'flyai', 'runaway', 'renaissance', 'tsuka', 'mercury', 'zerohand']], ['その他', ['optima', 'random', 'custom']]];
 /* デッキ番号: 追加した順に固定(並べ替えても変わらない)。新しいデッキは末尾の次の番号を足す */
-const DECK_NO = {tutorial: 0, starter: 1, std: 2, fire: 3, forest: 4, grave: 5, spell: 6, trap: 7, generic: 8, sweeper: 9, gravetech: 10, mill: 11, counter: 12, mecha: 13, puppet: 14, witch: 15, ai: 16, board: 17, gods: 18, wheel: 19, maze: 20, chess: 21, garden: 22, dolls: 23, answer: 24, legacy: 25, silver: 26, black: 27, overload: 28, copycat: 29, uroboros: 30, zero: 31, hunter: 32, clock: 33, sand: 34, curse: 35, paradox: 36, ikkan: 37, sumi: 38, kigai: 39, fdebt: 40, annihil: 42, resist: 43, endless: 41, trapplay: 45, teatime: 44, memeater: 46, necro: 47, resource: 48, illusion: 49, babel: 50, echo: 51, luna: 52, arena: 53, crow: 54, dimension: 55, nsur: 56, trump: 57, stage: 58, post: 59, val: 60, hs: 61, starbreak: 62, immune: 63, overcopy: 64, convert: 65, crazyliquid: 66, berserk: 67, shield: 68, proto: 69, kodoku: 70, reboot: 71, agent: 72, knowledge: 73, balancer: 74, flyai: 75, runaway: 76, renaissance: 77, tsuka: 78};
+const DECK_NO = {tutorial: 0, starter: 1, std: 2, fire: 3, forest: 4, grave: 5, spell: 6, trap: 7, generic: 8, sweeper: 9, gravetech: 10, mill: 11, counter: 12, mecha: 13, puppet: 14, witch: 15, ai: 16, board: 17, gods: 18, wheel: 19, maze: 20, chess: 21, garden: 22, dolls: 23, answer: 24, legacy: 25, silver: 26, black: 27, overload: 28, copycat: 29, uroboros: 30, zero: 31, hunter: 32, clock: 33, sand: 34, curse: 35, paradox: 36, ikkan: 37, sumi: 38, kigai: 39, fdebt: 40, annihil: 42, resist: 43, endless: 41, trapplay: 45, teatime: 44, memeater: 46, necro: 47, resource: 48, illusion: 49, babel: 50, echo: 51, luna: 52, arena: 53, crow: 54, dimension: 55, nsur: 56, trump: 57, stage: 58, post: 59, val: 60, hs: 61, starbreak: 62, immune: 63, overcopy: 64, convert: 65, crazyliquid: 66, berserk: 67, shield: 68, proto: 69, kodoku: 70, reboot: 71, agent: 72, knowledge: 73, balancer: 74, flyai: 75, runaway: 76, renaissance: 77, tsuka: 78, mercury: 79, zerohand: 80, gassaku: 81};
 /* 調整済バッジ: デッキ番号で指定する(調整が済んだデッキの番号を足す) */
-const TUNED_NO = [2, 11, 13, 14, 15, 16, 18, 20, 21, 22, 26, 34, 35, 41, 42, 44, 47, 52, 40, 55, 60, 61, 62];
+const TUNED_NO = [2, 11, 13, 14, 15, 16, 18, 20, 21, 22, 26, 34, 35, 41, 42, 44, 47, 52, 40, 55, 60, 61, 62, 72, 58];   // 58=三幕劇場(2026-12-27)
 const deckTuned = (id) => TUNED_NO.includes(DECK_NO[id]);
 const stars = (n) => '★'.repeat(n) + '☆'.repeat(5 - n);
 const evalLine = (id) => { const e = W3.DECK_EVAL && W3.DECK_EVAL[id]; if (!e) return ''; return h('span', { class: 'dpev' }, h('span', { class: 'tier t' + e.pow }, '強さ ' + e.pow), h('span', { class: 'dpdf' }, '難しさ ', h('span', { class: 'st' }, stars(e.diff))), ...e.tags.map((t) => h('span', { class: 'dptag' }, t))); };   // 一覧の行: 強さ(COM同士の勝率から自動)・難しさ・型
@@ -282,10 +290,10 @@ function deckPick(key, opts, selEl) {
   selEl.classList.add('selhid');
   return h('div', { class: 'deckpick' }, h('button', { class: 'deckbtn', 'data-key': key, onclick: () => { App.modal = { type: 'deckpick', key, opts }; render(); } }, h('b', null, deckNo(cur[0]) ? h('span', { class: 'dpno' }, deckNo(cur[0])) : '', rubyName(cur[0], n), tunedEl(cur[0])), al ? h('i', { class: 'alias' }, al) : '', sub ? h('small', null, sub) : '', h('span', { class: 'chev' }, '▾')), selEl);
 }
-const DECK_FACE = { tsuka: 'xtkgod', renaissance: 'rnpride', runaway: 'rwcore', flyai: 'faabsorb', balancer: 'xwbarb', knowledge: 'xkxlib', berserk: 'bsroar', shield: 'xshbulwark', proto: 'xprawaken', kodoku: 'xkdlast', tutorial: 'tutbrute', crazyliquid: 'xlqrage', convert: 'xcvfinal', overcopy: 'xocfull', immune: 'ximzero', starbreak: 'sbhigh', dimension: 'dmdust', nsur: 'nvhero', crow: 'colossus', arena: 'xarlord', luna: 'xlfull', echo: 'xegking', std: 'xstdgeneral', resource: 'xresmother', starter: 'dragon', fire: 'flamelord', forest: 'treelord', grave: 'gravegiant', spell: 'archsage', trap: 'trapmaster', generic: 'paladin', sweeper: 'bellkeeper', gravetech: 'lich', mill: 'voidlibrarian', counter: 'shadowtech', mecha: 'xvice', puppet: 'jester', witch: 'wgrand', ai: 'aimother', board: 'bchessqueen', gods: 'gastrazel', wheel: 'wlwyrm', maze: 'mzqueen', chess: 'chqueen', garden: 'xpsvenora', dolls: 'xdollqueen', answer: 'ansobs', silver: 'svace', copycat: 'ccace', black: 'bkace', overload: 'xovakasha', legacy: 'xlgreg', uroboros: 'xuruboros', zero: 'xzgking', hunter: 'xhngod', clock: 'xckking', sand: 'sdking', curse: 'xcrall', paradox: 'xpdcreator', ikkan: 'xiksei', sumi: 'xsmgod', kigai: 'kg1', fdebt: 'fdsummoner', annihil: 'xannihil', resist: 'xrscannon', endless: 'xewcaptain', trapplay: 'xtthallow', teatime: 'dk_teatime', memeater: 'xmgeneral', reboot: 'xrbfull', agent: 'agpatrol', illusion: 'xilfinale', babel: 'bbking', necro: 'ncgate', trump: 'tjdealer', stage: 'smlead', post: 'postmaster', val: 'valgiver', hs: 'hsandroid' };   // デッキ選択に出す看板モンスター(絵のあるものだけ。無いデッキは文字だけ)
+const DECK_FACE = { gassaku: 'xgassaku', mercury: 'mqpilgrim', tsuka: 'xtkgod', renaissance: 'rnpride', runaway: 'rwcore', flyai: 'faabsorb', balancer: 'xwbarb', knowledge: 'xkxlib', berserk: 'bsroar', shield: 'xshbulwark', proto: 'xprawaken', kodoku: 'xkdlast', tutorial: 'tutbrute', crazyliquid: 'xlqrage', convert: 'xcvfinal', overcopy: 'xocfull', immune: 'ximzero', starbreak: 'sbhigh', dimension: 'dmdust', nsur: 'nvhero', crow: 'colossus', arena: 'xarlord', luna: 'xlfull', echo: 'xegking', std: 'xstdgeneral', resource: 'xresmother', starter: 'dragon', fire: 'flamelord', forest: 'treelord', grave: 'gravegiant', spell: 'archsage', trap: 'trapmaster', generic: 'paladin', sweeper: 'bellkeeper', gravetech: 'lich', mill: 'voidlibrarian', counter: 'shadowtech', mecha: 'xvice', puppet: 'jester', witch: 'wgrand', ai: 'aimother', board: 'bchessqueen', gods: 'gastrazel', wheel: 'wlwyrm', maze: 'mzqueen', chess: 'chqueen', garden: 'xpsvenora', dolls: 'xdollqueen', answer: 'ansobs', silver: 'svace', copycat: 'ccace', black: 'bkace', overload: 'xovakasha', legacy: 'xlgreg', uroboros: 'xuruboros', zero: 'xzgking', hunter: 'xhngod', clock: 'xckking', sand: 'sdking', curse: 'xcrall', paradox: 'xpdcreator', ikkan: 'xiksei', sumi: 'xsmgod', kigai: 'kg1', fdebt: 'fdsummoner', annihil: 'xannihil', resist: 'xrscannon', endless: 'xewcaptain', trapplay: 'xtthallow', teatime: 'dk_teatime', memeater: 'xmgeneral', reboot: 'xrbfull', agent: 'agpatrol', illusion: 'xilfinale', babel: 'bbking', necro: 'ncgate', trump: 'tjdealer', stage: 'xsmfinale', post: 'xpostark', val: 'valgiver', hs: 'hsandroid' };   // デッキ選択に出す看板モンスター(絵のあるものだけ。無いデッキは文字だけ)
 /* 看板(デッキ選択に出す絵): 公式デッキは固定。最適戦術・ランダムは専用の札、編集中のデッキとマイデッキは自分で選べる(選ばなければ、エクストラ→ATKが一番高い札) */
-const faceOK = (id, cards, extra) => { const d = defs()[id]; return !!(d && !d.token && globalThis.CARD_ART && globalThis.CARD_ART[id] && ((cards && cards[id]) || (extra || []).includes(id))); };
-const faceDefault = (cards, extra) => { const D = defs(), ok = (id) => D[id] && !D[id].token && globalThis.CARD_ART && globalThis.CARD_ART[id]; const ex = (extra || []).filter(ok).sort((a, b) => D[b].atk - D[a].atk); if (ex.length) return ex[0]; return Object.keys(cards || {}).filter(ok).sort((a, b) => D[b].atk - D[a].atk || cards[b] - cards[a])[0] || null; };
+const faceOK = (id, cards, extra) => { const d = defs()[id]; return !!(d && !d.token && globalThis.CARD_ART && (id in globalThis.CARD_ART) && ((cards && cards[id]) || (extra || []).includes(id))); };
+const faceDefault = (cards, extra) => { const D = defs(), ok = (id) => D[id] && !D[id].token && globalThis.CARD_ART && (id in globalThis.CARD_ART);   /* 2026-12-26 軽量化: 「絵があるか」を調べるだけで512pxのまとめを取りに行っていたので、in で調べる */ const ex = (extra || []).filter(ok).sort((a, b) => D[b].atk - D[a].atk); if (ex.length) return ex[0]; return Object.keys(cards || {}).filter(ok).sort((a, b) => D[b].atk - D[a].atk || cards[b] - cards[a])[0] || null; };
 const deckFaceId = (id) => { if (DECK_FACE[id]) return DECK_FACE[id]; if (id === 'optima') return 'lastknight'; if (id === 'random') return 'luckyrat'; if (id === 'custom') return (App.cface && faceOK(App.cface, App.custom, App.extraSel)) ? App.cface : faceDefault(App.custom, App.extraSel); const d = myD(id); if (d) return (d.face && faceOK(d.face, d.cards, d.extra)) ? d.face : faceDefault(d.cards, d.extra); return null; };
 function deckPickModal() {
   const m = App.modal, cfg = App.cfg; const by = Object.fromEntries(m.opts.map((o) => [o[0], o[1]]));
@@ -307,8 +315,8 @@ function menuScreen() {
   const colInfo = (() => { if (!ST) return null; const S = colS(), all = Object.values(defs()).filter((d) => !d.token && !(d.stage && !SHOW_STAGE)); const own = all.filter((d) => S.owned[d.id]).length, sn = all.filter((d) => !S.owned[d.id] && S.seen[d.id]).length; return `所持 ${own}枚 ／ 見た(未所持) ${sn}枚 ／ 全${all.length}枚`; })();
   if (!SHOW_STAGE) { if (cfg.deck === 'stage') cfg.deck = 'fire'; if (cfg.oppDeck === 'stage') cfg.oppDeck = 'random'; } if (!SHOW_CONVERT) { if (cfg.deck === 'convert') cfg.deck = 'fire'; if (cfg.oppDeck === 'convert') cfg.oppDeck = 'random'; } if (String(cfg.deck).startsWith('my:') && !myD(cfg.deck)) cfg.deck = 'fire'; if (String(cfg.oppDeck).startsWith('my:') && !myD(cfg.oppDeck)) cfg.oppDeck = 'random';
   return h('div', { class: 'menu' },
-    h('div', { class: 'gtitle' }, h('h1', null, '一枚三役カードバトル'), h('div', { class: 'gsub' }, '召喚・呪文・仕掛け、どれで使う？'), h('div', { class: 'gver', onclick: showDiag }, 'v3.22 ・ 2026-12-23'), h('button', { class: 'tutlink', onclick: tutReplay }, '❓ 遊び方の案内を見る')),
-    h('div', { class: 'modebar' }, h('button', { class: 'sm' + (!ST ? ' on' : ''), 'data-mode': 'free', onclick: () => { COL().mode = 'free'; colSave(); render(); } }, (ST ? '' : '● ') + '通常'), h('button', { class: 'sm' + (ST ? ' on' : ''), 'data-mode': 'story', onclick: () => { COL().mode = 'story'; colS(); colSave(); render(); } }, (ST ? '● ' : '') + 'ストーリー(収集)'),
+    h('div', { class: 'gtitle' }, h('h1', null, '一枚三役カードバトル'), h('div', { class: 'gsub' }, '召喚・呪文・仕掛け、どれで使う？'), h('div', { class: 'gver', onclick: showDiag }, 'v3.27 ・ 2026-12-28'), h('button', { class: 'tutlink', onclick: tutReplay }, '❓ 遊び方の案内を見る')),
+    h('div', { class: 'modebar' }, (STORY_UI || ST) ? h('button', { class: 'sm' + (!ST ? ' on' : ''), 'data-mode': 'free', onclick: () => { COL().mode = 'free'; colSave(); render(); } }, (ST ? '' : '● ') + '通常') : '', (STORY_UI || ST) ? h('button', { class: 'sm' + (ST ? ' on' : ''), 'data-mode': 'story', onclick: () => { COL().mode = 'story'; colS(); colSave(); render(); } }, (ST ? '● ' : '') + 'ストーリー(収集)') : '',
       ST ? h('span', { class: 'sub colinfo' }, colInfo) : ''),
     h('div', { class: 'form' },
       h('label', { class: 'verrow' }, '収録カード', sel('ver', [['v3.9', 'v3.9 (新3デッキ: 矛盾する世界・一閃の剣豪・墨影の妖。合成召喚のターン1制限を撤廃)'], ['v3.8', 'v3.8 (呪いの共鳴デッキ追加: 全員ATK0。HP・手札・味方・墓地を差し出して戦い、墓地の呪いを相手へ返す)'], ['v3.7', 'v3.7 (砂上の王デッキ追加: 弱い王が臣下を除外して、その【別れ】の効果で戦う。使うほどデッキが減る)'], ['v3.6', 'v3.6 (十二刻の鐘楼デッキ追加: 自分のターンが進むほど強くなる時計塔のデッキ)'], ['v3.5', 'v3.5 (魂狩りの記録デッキ追加: 戦闘で倒した数が貯まり、能力が解放される)'], ['v3.4', 'v3.4 (零墓の戒律デッキ追加: 墓地0枚で強く、1枚で崩れる上級者向け。試作)'], ['v3.3', 'v3.3 (永劫輪廻デッキ追加: 墓地の輪廻をデッキの下へ戻して強い効果。試作)'], ['v3.2', 'v3.2 (神を超える写身デッキ追加: 戦闘で相手のATK+10になって大型を倒す)'], ['v3.1', 'v3.1 (知識の飽食デッキ追加: 相手に引かせて手札を溢れさせ、条件付き効果と山札切れで制圧)'], ['v3.0', 'v3.0 (黄金の覇竜デッキ追加: 最弱の敵を狩って成長・連撃。水銀の覇竜と対)'], ['v2.9', 'v2.9 (水銀の覇竜デッキ追加: 水銀竜1体が最強の敵に挑み、全体破壊)'], ['v2.8', 'v2.8 (呪契の継承商団デッキ追加: 戦闘で倒されるたび後続を呼ぶ。強制交換で相手に渡した仲間も)'], ['v2.7', 'v2.7 (万象の解答者デッキ追加: 相手を見てから、対策の専門家をエクストラから出す。エクストラは10枚まで)'], ['v2.6', 'v2.6 (呪縫の人形工房デッキ追加: 自分の人形を壊して遺言で戦う)'], ['v2.5', 'v2.5 (捕食庭園デッキ追加: 相手のATKを吸収して養分に)'], ['v2.4', 'v2.4 (歩兵の戴冠デッキ追加: ポーンをクイーンに昇格)'], ['v2.3', 'v2.3 (伏魔迷城デッキ追加: 仕掛けを大量に伏せて迎え撃つ)'], ['v2.2', 'v2.2 (墓喰いの邪竜・三神竜降臨デッキ追加)'], ...(SHOW_BOARD ? [['v2.1', 'v2.1 (盤上の覇者デッキ追加: 卓上ゲーム)']] : []), ['v2.0', 'v2.0 (終末演算デッキ追加: 電力システム)'], ['v1.9', 'v1.9 (月影の魔女デッキ追加: 呪文を連続で使う)'], ['v1.8', 'v1.8 (傀儡支配デッキ追加: 相手の召喚体を一時支配)'], ['v1.7', 'v1.7 (機竜合成デッキ・テーマ・合成システム追加)'], ['v1.6', 'v1.6 (カウンターデッキ「影罠の連環」追加)'], ['v1.5', 'v1.5 (新効果6種: 成長・墓地比例・遺言・連鎖・復讐・共鳴)'], ['v1.4', 'v1.4 (エクストラ・新カード・ATK全体調整)'], ['v1.3', 'v1.3 (仕掛け強化・推奨)'], ['v1.2', 'v1.2 (新カード9種追加)'], ['v1.1', 'v1.1 (30種・バランス調整案)'], ['v1.0', 'v1.0 (30種・元の定義)']])),
@@ -321,14 +329,14 @@ function menuScreen() {
     h('div', { class: 'row' },
       h('button', { class: 'primary', onclick: startGame }, '対戦開始'),
       h('button', { onclick: () => { App.modal = { type: 'deck' }; render(); } }, 'デッキ構築'),
-      ST ? '' : h('button', { onclick: () => { App.modal = { type: 'workshop' }; render(); } }, 'カード工房(自作)'),
+      ST || !WORKSHOP_UI ? '' : h('button', { onclick: () => { App.modal = { type: 'workshop' }; render(); } }, 'カード工房(自作)'),
       h('button', { onclick: startSpectate, title: '選んだデッキ同士で、CPUの対戦を観戦します' }, 'CPU同士で観戦'),
-      h('button', { class: 'bndbtn', onclick: () => { App.bndScroll = 0; App.modal = { type: 'binder' }; render(); } }, '📖 バインダー(カード一覧)'),
-      STORY_MAP_URL ? h('button', { class: 'bndbtn', onclick: () => { location.href = STORY_MAP_URL; } }, '🗺 ストーリーマップ(街を歩いて対戦)') : '',
-      LORE_URL ? h('button', { class: 'bndbtn', onclick: () => { location.href = LORE_URL; } }, '📜 物語とデッキのつながり(下書き)') : '',
+      BINDER_UI ? h('button', { class: 'bndbtn', onclick: () => { App.bndScroll = 0; App.modal = { type: 'binder' }; render(); } }, '📖 バインダー(カード一覧)') : '',   /* ストーリー(収集)のままの端末には残す(集めた札を見る場所がなくなるため) */
+      STORY_MAP_URL && STORY_UI ? h('button', { class: 'bndbtn', onclick: () => { location.href = STORY_MAP_URL; } }, '🗺 ストーリーマップ(街を歩いて対戦)') : '',
+      LORE_URL ? h('button', { class: 'bndbtn', onclick: () => { location.href = LORE_URL; } }, '📜 年表(物語とデッキのつながり)') : '',
       /* カード一覧・リプレイ読込は、いったん非表示(機能は残してある) */ ''),
     h('details', { class: 'rules' }, h('summary', null, 'ルール要約'),
-      h('ul', null, ...['初期HP1000・デッキ30枚(同名3枚まで)・初期手札5枚。毎ターン1枚ドロー、引けなければ敗北。', 'ターン: ドロー → 準備(召喚・呪文) → 攻撃 → 仕掛け配置。',
+      h('ul', null, ...['初期HP1000・デッキ30枚(同名3枚まで。「制限」の札は1枚まで)・初期手札5枚。毎ターン1枚ドロー、引けなければ敗北。', 'ターン: ドロー → 準備(召喚・呪文) → 攻撃 → 仕掛け配置。',
         '1枚のカードは「召喚」「呪文」「仕掛け」のどれにも使える。召喚=場に出す / 呪文=すぐ効果を使い、カードは墓地へ(消耗) / 仕掛け=伏せておき、相手のターンに条件が合えば発動。コストはなし。',
         '場のモンスターは最大5体、召喚回数は無制限。召喚した直後から攻撃できる(先攻の最初のターンのみ攻撃不可)。',
         '相手の場が空なら直接攻撃(ATK全額)。戦闘はATKを比べて低い側が破壊され差分ダメージ、同値は両方破壊。効果での破壊ではプレイヤーダメージなし。',
@@ -342,7 +350,7 @@ function handIcons(n, p) {   // 手札の枚数を、小さな札の裏の並び
   const shown = Math.min(n, 10); const box = h('span', { class: 'hcards' + (p === 1 ? ' opp' : '') + (n === 0 ? ' zero' : ''), title: `手札${n}枚`, 'data-hand': p });
   for (let i = 0; i < shown; i++) box.append(h('i', null));
   if (!shown) box.append(h('i', { class: 'empty' }));
-  box.append(h('b', null, n)); return box;
+  box.append(h('b', null, n)); box.style.minWidth = (20 + Math.max(1, shown) * 3 + (n >= 10 ? 9 : 0)) + 'px';   /* 行が混んだら小さな札は細くなるが、枚数の数字は欠けさせない */ return box;
 }
 function abChip(g, p) {   // v3.25 免疫の記憶: 今の抗体(解析したカテゴリ)。免疫の札を使っている側だけに出る
   const P = g.p[p]; const vis = (p === 0 || App.spectate || App.replay) ? [P.deck, P.hand, P.field, P.grave, P.extra] : [P.field, P.grave, P.banish];
@@ -372,14 +380,37 @@ function ccFx(big) {   // Claude Codeが操っている演出: 背景を、コ�
   const d = h('div', { class: 'ccfx' + (big ? ' big' : '') }, h('i'), h('i'), h('i'), h('i'), h('i'), h('i'), h('i'), h('b')); $app.append(d); setTimeout(() => d.remove(), big ? 2200 : 1500);
 }
 function stageDeckOn(g, p) { const P = g.p[p]; return P.deck.concat(P.field.map((m) => m.inst), P.grave, P.hand).some((x) => x.def && x.def.stage && !x.def.extra) || P.field.some((m) => m.def.stage); }
-function ccChip(g, p) {   // 三幕劇場の「三色」メーター: 召・呪・仕の3役が、今のターンと直前のターンの間にそろうと三色。使った役が点灯する(このデッキを使っている側だけに出る)
-  if (!stageDeckOn(g, p)) return ''; const R = g.p[p].roles || {}; const on = (k) => R[k] != null && R[k] >= g.turn - 1; const n = ['S', 'M', 'T'].filter(on).length;
-  const dot = (k, t, i) => h('i', { class: 'role r' + i + (on(k) ? ' on' : '') }, t);
-  return h('span', { class: 'sm gvbtn stmeter' + (n >= 2 ? ' two' : ''), 'data-stage': p, 'data-tip': '【三色】\n召喚(通常召喚)・呪文・仕掛けの発動、この3つの役を、今のターンと直前のターンのうちに使うと「三色」が起きます。\n使った役が、赤(召喚)・青(呪文)・緑(仕掛け)の色で光ります。3色そろうと、場の劇団員の三色効果が働きます(1ターンに1度)。' }, dot('S', '召', 0), dot('M', '呪', 1), dot('T', '仕', 2));
+function ccChip(g, p) {   // 三幕劇場のカウンター: 召喚=金・呪文=青・仕掛け(伏せ)=紫。使うたびに1つたまる(上限なし)。1つずつそろった組が「セット」で、払うと【上演】(このデッキを使っている側だけに出る)
+  if (!stageDeckOn(g, p)) return ''; const c = g.stageCnt(p), n = g.stageSets(p);
+  const dot = (k, t, i) => h('i', { class: 'role r' + i + (c[k] > 0 ? ' on' : '') }, h('em', null, t), String(c[k]));
+  return h('span', { class: 'sm gvbtn stmeter' + (n >= 1 ? ' two' : ''), 'data-stage': p, 'data-tip': '【三色の照明】\n召喚すると金、呪文を使うと青、仕掛けを伏せると紫のカウンターが1つたまります(上限なし。次のターン以降も残ります)。\n金・青・紫を1つずつ払うと、場の劇団員の【上演】を使えます(劇団員1体につき1ターン1回)。\nいまは 金' + c.S + '・青' + c.M + '・紫' + c.T + ' = ' + n + '回ぶんです。' }, dot('S', '召', 0), dot('M', '呪', 1), dot('T', '仕', 2), n >= 1 ? h('b', { class: 'sets' }, '▶' + n) : '', g.p[p].gsChap ? h('b', { class: 'sets chap' }, '章' + g.p[p].gsChap + '/' + (W3.GASSAKU_GOAL || 3)) : '');   // 2026-12-27 合作の章(合作が場にいなくても見える)
 }
+/* 対戦相手のドット絵(仮): 1枚の横並び画像(10コマ)を、ポーズごとに2コマずつ切り替える。進行は止めない(演出に合図を足すだけ) */
+const AV = { pose: 'idle', t: 0, turnP: null };
+/* ポーズ → [コマ1, コマ2, 切り替えの間隔ms]。絵はデッキごと(UI_ART.av_<デッキのキー>)。無いデッキは共通の仮の絵(av_cpu) */
+const AV_STD = { idle: [0, 1, 1100], think: [9, 1, 1500], draw: [2, 3, 360], summon: [4, 5, 360], hit: [6, 6, 240], win: [8, 8, 600], lose: [7, 7, 600] };   // GPTで作るシートの標準の並び(10コマ目=考え中)
+const AV_SETS = {
+  cpu: Object.assign({}, AV_STD, { idle: [0, 0, 1100], think: [9, 0, 1500] }),   // 絵のないデッキ共通: 対戦ロボット。待機の2コマ目は絵そのものの位置が違い、動いて見えるので使わない(代わりに小さく上下させる)
+  ai: AV_STD,        // 終末演算: MOTHER
+  endless: AV_STD,   // 終わらぬ戦線: 前線の大隊長
+  knowledge: AV_STD, // 知識を喰らうAI: 飢える書庫
+  traveler: AV_STD,  // 旅の決闘者: 始まりの国・トランプ兵の王国(初回の案内つきの一戦 oppDeck='tutorial' はロボット)
+  tsuka: AV_STD,     // 物の塚: 忘れ塚の神
+  stage: AV_STD,     // 三幕劇場: 黒幕(終幕の演出者)
+  post: AV_STD,      // 再生成の書斎: 書斎の主(再生成の主) 2026-12-27
+};
+const AV_SMOOTH = { cpu: 1 };
+const AV_RIM = { knowledge: 1 };   // 黒っぽい絵。暗い盤面に沈まないよう、淡い光のふちを付ける   // ドット絵でない(なめらかな)絵。拡大時に角ばらせない
+const AV_ALIAS = { sand: 'ai', std: 'traveler', trump: 'traveler' };   // 同じ人物が主役のデッキは絵を共有する(管理者MOTHER → MOTHER)
+function avKey() { const k = AV_ALIAS[App.avKey] || App.avKey; return k && UIA['av_' + k] && AV_SETS[k] ? k : 'cpu'; }
+function avOn() { return !!UIA['av_' + avKey()] && !App.spectate && !App.replay; }
+function avNow() { const S = AV_SETS[avKey()]; if (AV.pose !== 'idle') return S[AV.pose] ? AV.pose : 'idle'; const g = App.game; const cpuTurn = App.busy && AV.turnP != null ? AV.turnP === 1 : !!(g && !g.over && g.active === 1); return S.think && cpuTurn ? 'think' : 'idle'; }   // 相手の番の待機は「考え中」
+function avApply(el) { const pose = avNow(), f = AV_SETS[avKey()][pose]; el.className = el.className.replace(/ ?avp-\w+/g, '').replace(/ ?av-bob/g, '') + ' avp-' + pose + (pose === 'idle' && f[0] === f[1] ? ' av-bob' : ''); el.style.setProperty('--f0', f[0]); el.style.setProperty('--f1', f[1]); el.style.setProperty('--fd', f[2] + 'ms'); }
+function avEl(size) { const el = h('i', { class: 'av av-' + size + (AV_SMOOTH[avKey()] ? ' av-smooth' : '') + (AV_RIM[avKey()] ? ' av-rim' : ''), 'data-av': size, title: 'CPU', style: `background-image:url(${UIA['av_' + avKey()]})` }); avApply(el); return el; }
+function avPose(pose, ms) { if (!avOn()) return; clearTimeout(AV.t); AV.pose = pose; document.querySelectorAll('[data-av]').forEach((el) => { el.style.animation = 'none'; void el.offsetWidth; el.style.animation = ''; avApply(el); }); if (ms) AV.t = setTimeout(() => avPose('idle'), ms); }
 function hpBar(g, p, label) {
   const P = g.p[p]; const hp = App.hpShown[p];
-  return h('div', { class: 'hp', 'data-hpbox': p }, h('div', { class: 'hpl' }, h('b', null, label), h('span', { 'data-hp': p }, `HP ${Math.max(0, hp)}`), h('span', { class: 'sub zc', title: '山札の残り枚数' }, zi('deck', '山', P.deck.length)), P.magics > 0 ? h('span', { class: 'sub spn', title: 'このターンに使った呪文の枚数' }, `呪${P.magics}`) : '', handIcons(P.hand.length, p), h('button', { class: 'sm gvbtn', 'data-grave': p, onclick: () => { App.gravePlayer = p; App.zoneKind = 'grave'; App.modal = { type: 'gravelist' }; render(); }, title: '墓地(押すと中身を見られます)' }, zi('grave', '墓', P.grave.length)), lunaChip(g, p), tkChip(g, p), abChip(g, p), ccChip(g, p), (P.banish.length ? h('button', { class: 'sm gvbtn bnbtn', 'data-banish': p, onclick: () => { App.gravePlayer = p; App.zoneKind = 'banish'; App.modal = { type: 'gravelist' }; render(); }, title: '除外されたカード(押すと中身を見られます)' }, zi('banish', '除', P.banish.length)) : ''), h('button', { class: 'sm gvbtn trapchip' + (P.traps.length ? ' has' : '') + (p === 1 ? ' foe' : ''), 'data-trap': p, title: p === 1 ? '相手の伏せ札(何かは分かりません)' : '自分の伏せ札', onclick: () => trapInspect(p) }, zi('set', '伏', P.traps.length)), (P.extra.some((i) => i.def.extra.grave) || P.field.some((m) => m.def.theme === '輪') ? graveChip(g, p) : ''), ([].concat(P.field.map((m) => m.inst), P.hand, P.deck, P.grave, P.extra).some((i) => i.def.cl) ? h('span', { class: 'clk', title: '自分のターンが進んだ回数(最大12)。3・6・9・12刻で能力が解放される' }, `刻${g.clock(p)}`) : ''), (p === 0 && g.extraIds[0].length ? h('button', { class: 'sm xbtn', onclick: () => { App.modal = { type: 'extralist' }; render(); }, title: 'エクストラ(合成召喚で出せるカード)' }, zi('extra', '拡', P.extra.length)) : '' ), h('span', { class: 'sub' }, '')),
+  return h('div', { class: 'hp', 'data-hpbox': p }, h('div', { class: 'hpl' }, p === 1 && avOn() ? avEl('sm') : h('b', null, label), h('span', { 'data-hp': p }, `HP ${Math.max(0, hp)}`), h('span', { class: 'sub zc', title: '山札の残り枚数' }, zi('deck', '山', P.deck.length)), P.magics > 0 ? h('span', { class: 'sub spn', title: 'このターンに使った呪文の枚数' }, `呪${P.magics}`) : '', handIcons(P.hand.length, p), h('button', { class: 'sm gvbtn', 'data-grave': p, onclick: () => { App.gravePlayer = p; App.zoneKind = 'grave'; App.modal = { type: 'gravelist' }; render(); }, title: '墓地(押すと中身を見られます)' }, zi('grave', '墓', P.grave.length)), lunaChip(g, p), tkChip(g, p), abChip(g, p), ccChip(g, p), (P.banish.length ? h('button', { class: 'sm gvbtn bnbtn', 'data-banish': p, onclick: () => { App.gravePlayer = p; App.zoneKind = 'banish'; App.modal = { type: 'gravelist' }; render(); }, title: '除外されたカード(押すと中身を見られます)' }, zi('banish', '除', P.banish.length)) : ''), h('button', { class: 'sm gvbtn trapchip' + (P.traps.length ? ' has' : '') + (p === 1 ? ' foe' : ''), 'data-trap': p, title: p === 1 ? '相手の伏せ札(何かは分かりません)' : '自分の伏せ札', onclick: () => trapInspect(p) }, zi('set', '伏', P.traps.length)), (P.extra.some((i) => i.def.extra.grave) || P.field.some((m) => m.def.theme === '輪') ? graveChip(g, p) : ''), ([].concat(P.field.map((m) => m.inst), P.hand, P.deck, P.grave, P.extra).some((i) => i.def.cl) ? h('span', { class: 'clk', title: '自分のターンが進んだ回数(最大12)。3・6・9・12刻で能力が解放される' }, `刻${g.clock(p)}`) : ''), (p === 0 && g.extraIds[0].length ? h('button', { class: 'sm xbtn', onclick: () => { App.modal = { type: 'extralist' }; render(); }, title: 'エクストラ(合成召喚で出せるカード)' }, zi('extra', '拡', P.extra.length)) : '' ), h('span', { class: 'sub' }, '')),
     h('div', { class: 'bar' }, h('div', { class: 'fill' + (hp > hpMax(p) ? ' over' : ''), 'data-hpfill': p, style: `width:${Math.max(0, Math.min(100, hp * 100 / hpMax(p)))}%` })),
     P.power != null ? powerGauge(g, p) : '', P.nut != null ? nutGauge(g, p) : '');
 }
@@ -456,7 +487,7 @@ function actionBar(g) {
   if (!req && !App.replay && !App.spectate) { bar.append(h('span', { class: 'hint' }, g.active === 0 ? '処理中…' : 'CPUの手番です'), h('button', { class: 'primary waitbtn', disabled: true }, g.active === 0 ? '処理中' : '相手のターン')); return bar; }   // 相手ターン・処理中: 押せない暗いボタンを同じ位置に出す(押せる青と区別)
   if (!req) return bar;
   const endIdx = req.options.findIndex((o) => o.act === 'end');
-  if (req.type === 'prepare') { const first = g.turn === 1; const fus = req.options.filter((o) => o.act === 'fusion'); req.options.forEach((o, i) => { if (o.act === 'gsummon') bar.append(h('button', { class: 'ability', title: o.label, onclick: () => answer(i) }, `${o.inst.def.name}を墓地から召喚(墓地${o.n}枚除外)`)); if (o.act === 'gact') bar.append(h('button', { class: 'ability', title: o.label, onclick: () => answer(i) }, o.label)); if (o.act === 'ability') bar.append(h('button', { class: 'ability', title: o.label, onclick: () => answer(i) }, `${o.mon.def.name}の能力${o.cost ? '(養分' + o.cost + ')' : ''}`)); }); if (!App.replay && !App.spectate) for (const m of g.p[g.active].field) { const ab = !m.ctrl && m.def.monster.ability; if (!ab || !ab.why || m.abTurn === g.turn || req.options.some((o) => o.act === 'ability' && o.mon === m)) continue; const why = ab.why(g, m); if (why) bar.append(h('button', { class: 'ability off', disabled: true, title: why }, `${m.def.name}の能力✕ ${why.replace(/\(.*$/, '')}`)); }   // v3.11b 起動できない理由を表示
+  if (req.type === 'prepare') { const first = g.turn === 1; const fus = req.options.filter((o) => o.act === 'fusion'); req.options.forEach((o, i) => { if (o.act === 'gsummon') bar.append(h('button', { class: 'ability', title: o.label, onclick: () => answer(i) }, `${o.inst.def.name}を墓地から召喚(墓地${o.n}枚除外)`)); if (o.act === 'gact') bar.append(h('button', { class: 'ability', title: o.label, onclick: () => answer(i) }, o.label)); if (o.act === 'ability') bar.append(h('button', { class: 'ability' + (o.mon.def.stage ? ' stg' : ''), title: o.label, onclick: () => answer(i) }, o.mon.def.stage ? `▶上演 ${o.mon.def.name}` : `${o.mon.def.name}の能力${o.cost ? '(養分' + o.cost + ')' : ''}`)); }); if (!App.replay && !App.spectate) for (const m of g.p[g.active].field) { const ab = !m.ctrl && m.def.monster.ability; if (!ab || !ab.why || m.abTurn === g.turn || req.options.some((o) => o.act === 'ability' && o.mon === m)) continue; const why = ab.why(g, m); if (why) bar.append(h('button', { class: 'ability off', disabled: true, title: why }, `${m.def.name}の能力✕ ${why.replace(/\(.*$/, '')}`)); }   // v3.11b 起動できない理由を表示
     if (fus.length) bar.append(h('button', { class: 'fusion', onclick: () => { App.modal = { type: 'fusion' }; render(); } }, `${fus.every((o) => o.inst.def.god) ? '神降臨' : fus.some((o) => o.inst.def.god) ? '合成召喚/神降臨' : '合成召喚'}(${fus.length})`));  bar.append(h('span', { class: 'hint' }, tutHint(first) || (first ? '先攻1ターン目は攻撃できません' : '準備フェイズ: 手札を選んで魔法/召喚')), h('button', { class: 'primary', disabled: !!App.busy, onclick: () => answer(endIdx) }, first ? '仕掛けの配置へ進む' : '攻撃へ進む')); }
   if (req.type === 'attack') {   // 誤タップ防止: ダイレクトアタックは左端、攻撃終了は右端に離して置く(間は説明文)
     bar.classList.add('atkbar');
@@ -482,8 +513,8 @@ function fitInfo() {
 }
 function infoPanel(g) {
   const ins = App.insp, req = App.req, box = h('div', { class: 'info' });
-  { const of = App.oppFace, u = of && globalThis.CARD_ART && (() => { globalThis.__ARTLOW = 1; try { return globalThis.CARD_ART[of.fid]; } finally { globalThis.__ARTLOW = 0; } })();   /* 背景の顔絵は急がない(手札・盤面の絵のあとで読む) */ if (u) { box.classList.add('hasface'); if (ins) box.classList.add('dim'); box.style.setProperty('--oppface', `url("${u}")`); box.setAttribute('data-vs', 'VS ' + of.name); } }
-  if (!ins) { box.append(h('div', { class: 'ihint' }, 'カードをタップすると、ここに説明が表示されます')); return box; }
+  { const of = App.oppFace, u = of && globalThis.CARD_ART && (() => { globalThis.__ARTLOW = 1; try { const M2 = globalThis.CARD_MID; return M2 && of.fid in M2 ? M2[of.fid] : globalThis.CARD_ART[of.fid]; } finally { globalThis.__ARTLOW = 0; } })();   /* 背景の顔絵は急がない(手札・盤面の絵のあとで読む) */ if (u) { box.classList.add('hasface'); if (ins) box.classList.add('dim'); box.style.setProperty('--oppface', `url("${u}")`); box.setAttribute('data-vs', 'VS ' + of.name); } }
+  if (!ins) { box.append(h('div', { class: 'ihint' }, 'カードをタップすると、ここに説明が表示されます')); if (avOn()) box.append(avEl('lg')); return box; }
   if (ins.kind === 'hidden') { box.append(h('div', { class: 'ihint' }, '相手の伏せカード(罠)。何が伏せてあるかは分かりません。')); return box; }
   const def = ins.def, atk = ins.mon ? g.atk(ins.mon) : def.atk;
   const status = [];
@@ -664,11 +695,13 @@ function pickModal() {
 /* 勝利/敗北/引き分けの演出: 勝利=金色の光とキラキラ / 敗北=暗転して灰が降る。タップか数秒で結果画面へ */
 function endFxLayer() {
   const g = App.game; const w = g.winner; const spec = App.spectate; const kind = w < 0 ? 'draw' : spec ? 'win' : w === 0 ? 'win' : 'lose';
+  if (avOn() && kind !== 'draw') { clearTimeout(AV.t); AV.pose = kind === 'win' ? 'lose' : 'win'; }   // 相手のドット絵: 決着の姿のまま止める
   const title = kind === 'draw' ? '引き分け' : spec ? `P${w + 1}の勝利` : kind === 'win' ? '勝 利' : '敗 北';
   const sub = ({ hp: kind === 'win' ? '相手のHPを0にした!' : kind === 'lose' ? 'HPが0になった…' : 'HP0', deckout: kind === 'win' ? '相手のデッキが尽きた!' : 'デッキ切れ', selfeat: kind === 'win' ? '自らを喰らう者が倒れた!' : '自らを喰らう者が場を離れた…', power: kind === 'win' ? '相手の電力が尽きた!' : '電力が0のままターンを終えた…', loop: '無限ループ検出', maxturn: 'ターン上限', 'hp-both': '相打ち' })[g.endReason] || '';
   const parts = h('div', { class: 'parts' }); const N = kind === 'lose' ? 22 : 0;
   for (let i = 0; i < N; i++) { const sp = h('span', null); sp.style.cssText = `left:${(Math.random() * 100).toFixed(1)}%;animation-delay:${(Math.random() * 2.2).toFixed(2)}s;animation-duration:${(2.2 + Math.random() * 2).toFixed(2)}s;--sz:${(5 + Math.random() * 9).toFixed(0)}px;--dx:${((Math.random() - 0.5) * 80).toFixed(0)}px`; parts.append(sp); }
   const go = () => { if (App.modal && App.modal.type === 'endfx') { App.endPlayed = true; App.modal = { type: 'result' }; render(); } };
+  menuBgWarm();
   const ov = h('div', { class: 'endfx ' + kind, onclick: go }, h('div', { class: 'rays' }), parts, h('div', { class: 'etitle' }, title), sub ? h('div', { class: 'esub' }, sub) : '', h('div', { class: 'etap' }, 'タップして続ける'));
   clearTimeout(App.endTimer); App.endTimer = setTimeout(go, SPEED() < 0.1 ? 30 : 3600);
   return ov;
@@ -679,7 +712,7 @@ function resultModal() {   // 対戦結果: 画面の中央に、勝敗で色の
   const kind = w < 0 ? 'draw' : App.spectate ? 'draw' : youWin ? 'win' : 'lose';
   const mark = { win: '★', lose: '✦', draw: '◆' }[kind], cap = { win: 'VICTORY', lose: 'DEFEAT', draw: 'DRAW' }[kind];
   const rep = g.exportReplay(); attachCustoms(rep);
-  const why = ({ hp: 'HP0', deckout: 'デッキ切れ', power: '電力枯渇', loop: '無限ループ検出', maxturn: 'ターン上限', 'hp-both': '相打ち' })[g.endReason] || g.endReason;
+  const why = ({ hp: 'HP0', gassaku: '合作の完成(章3つ)', deckout: 'デッキ切れ', power: '電力枯渇', loop: '無限ループ検出', maxturn: 'ターン上限', 'hp-both': '相打ち' })[g.endReason] || g.endReason;
   const me = App.spectate ? null : g.p[0], op = App.spectate ? null : g.p[1];
   let face = null, dname = '';   // 勝ったときは、最後に行動したモンスター(なければ、そのデッキの看板モンスター)を中心に出す(「このモンスターで、このデッキで勝った」)
   if (kind === 'win' || kind === 'lose') {
@@ -741,7 +774,7 @@ function deckReviewModal() {   // 自分のデッキの中身を一覧で確認�
       return h('div', { class: 'dcard dwrap rvrow' + (isF ? ' fc' : '') },
         h('div', { class: 'dthumb', onclick: () => { App.modal = { type: 'bigart', def: d, back: { type: 'deckreview' } }; render(); } }, cardEl(d), c.ex ? '' : h('i', { class: 'rvn' }, '×' + c.n), isF ? h('i', { class: 'rvf' }, '看板') : ''),
         h('div', { class: 'dmain' },
-          h('div', { class: 'drow' }, cardNo(d) ? h('span', { class: 'cno' }, cardNo(d)) : '', h('span', { class: 'dn' }, d.name), h('span', { class: 'sub' }, `ATK${d.atk}`), h('span', { class: 'grow' }),
+          h('div', { class: 'drow' }, cardNo(d) ? h('span', { class: 'cno' }, cardNo(d)) : '', h('span', { class: 'dn' }, d.name), h('span', { class: 'sub' }, `ATK${d.atk}`), d.limit1 ? h('span', { class: 'lim1', title: '制限カード: デッキに1枚まで' }, '制限') : '', h('span', { class: 'grow' }),
             h('button', { class: 'sm', onclick: () => drop(c) }, '−'), h('button', { class: 'sm' + (isF ? ' on' : ''), onclick: () => setFace(d.id) }, '★')),
           h('div', { class: 'deffs' }, ...effectLines(d).map(([k, t, cl]) => h('div', { class: 'eff ' + cl }, h('span', { class: 'tag' }, k), h('span', null, icoOf(d, cl), cl === 'S' ? [h('span', { class: 'spent' }, '消耗'), t] : t))))));
     };
@@ -762,7 +795,7 @@ function deckModal() {
   let countB = null, subB = null, exHead = null;
   const syncHead = () => { const n = cnt(); if (countB) { countB.textContent = `${n} 枚`; countB.className = n === 30 ? 'okc' : ''; } if (subB) subB.textContent = n === 30 ? '標準の30枚' : n < 30 ? '30枚未満' : '30枚超'; if (exHead) exHead.textContent = `エクストラデッキ (${App.extraSel.filter((id) => defsM[id] && defsM[id].extra).length}/${EXTRA_CAP(App.cfg.ver)}) ※編集中のデッキ・マイデッキで有効`; };
   const toggleExtra = (d, btn) => { const sel = App.extraSel.filter((id) => defsM[id] && defsM[id].extra); if (sel.includes(d.id)) App.extraSel = sel.filter((x) => x !== d.id); else if (sel.length < EXTRA_CAP(App.cfg.ver)) App.extraSel = sel.concat([d.id]); LS.set('w3extra', App.extraSel); const now = App.extraSel.includes(d.id); btn.className = 'sm' + (now ? ' on' : ''); btn.textContent = now ? '採用中' : '採用'; const row = btn.closest('.dcard'); if (row) row.classList.toggle('has', now); syncHead(); };
-  const bump = (d, delta, btn) => { const c = App.custom[d.id] || 0, mx = defsM[d.id] && defsM[d.id].god ? 1 : 3, n = c + delta; if (n < 0 || n > mx || (delta > 0 && cnt() >= W3.CFG.DECK_MAX)) return; if (n) App.custom[d.id] = n; else delete App.custom[d.id]; LS.set('w3custom', App.custom); const row = btn.closest('.dcard'); if (row) { const cn = row.querySelector('.cn'); if (cn) cn.textContent = n; row.classList.toggle('has', n > 0); } syncHead(); };
+  const bump = (d, delta, btn) => { const c = App.custom[d.id] || 0, mx = defsM[d.id] && (defsM[d.id].god || defsM[d.id].limit1) ? 1 : 3, n = c + delta; if (n < 0 || n > mx || (delta > 0 && cnt() >= W3.CFG.DECK_MAX)) return; if (n) App.custom[d.id] = n; else delete App.custom[d.id]; LS.set('w3custom', App.custom); const row = btn.closest('.dcard'); if (row) { const cn = row.querySelector('.cn'); if (cn) cn.textContent = n; row.classList.toggle('has', n > 0); } syncHead(); };
   const keepDraw = () => { const mb = body.closest('.mb'), t = mb ? mb.scrollTop : 0; draw(); if (mb && t) for (const ms of [0, 60, 150, 300, 600]) setTimeout(() => { mb.scrollTop = t; }, ms); };   // 保存・読込・クリアで一番上に戻らない
   const draw = () => {
     body.innerHTML = '';
@@ -797,14 +830,14 @@ function deckModal() {
       const thumb = h('div', { class: 'dthumb', onclick: (ev) => { setAnchor(d, ev.currentTarget); App.modal = { type: 'bigart', def: d, back: { type: 'deck' } }; render(); } }, cardEl(d));
       const extraCond = [(x.need || []).length ? x.need.map((id) => defsM[id].name).join('・') + 'が必須' : '', x.grave ? `自分の墓地${x.grave}枚以上` : '', x.atkCap != null ? `ATK上限${x.atkCap}` : ''].filter(Boolean); const cond = `素材${x.n}体${extraCond.length ? ' / ' + extraCond.join(' / ') : ''}`;
       return h('div', { class: 'dcard dwrap' + (on ? ' has' : ''), 'data-cid': d.id }, thumb, h('div', { class: 'dmain' },
-        h('div', { class: 'drow' }, cardNo(d) ? h('span', { class: 'cno' }, cardNo(d)) : '', h('span', { class: 'dn', onclick: (ev) => { setAnchor(d, ev.currentTarget); App.modal = { type: 'card', def: d, back: 'deck' }; render(); } }, d.name), h('span', { class: 'sub' }, `ATK${d.atk}`), h('span', { class: 'grow' }),
+        h('div', { class: 'drow' }, cardNo(d) ? h('span', { class: 'cno' }, cardNo(d)) : '', h('span', { class: 'dn', onclick: (ev) => { setAnchor(d, ev.currentTarget); App.modal = { type: 'card', def: d, back: 'deck' }; render(); } }, d.name), h('span', { class: 'sub' }, `ATK${d.atk}`), d.limit1 ? h('span', { class: 'lim1', title: '制限カード: デッキに1枚まで' }, '制限') : '', h('span', { class: 'grow' }),
           h('button', { class: 'sm' + (on ? ' on' : ''), onclick: (ev) => toggleExtra(d, ev.currentTarget) }, on ? '採用中' : '採用')),
         h('div', { class: 'deffs' }, h('div', { class: 'eff M' }, h('span', { class: 'tag' }, '合成'), h('span', null, cond)), h('div', { class: 'eff M' }, h('span', { class: 'tag' }, '効果'), h('span', null, d.monster.text || '(効果なし)')))));
     };
     const normalRow = (d) => { const c = App.custom[d.id] || 0;
       const thumb = h('div', { class: 'dthumb', onclick: (ev) => { setAnchor(d, ev.currentTarget); App.modal = { type: 'bigart', def: d, back: { type: 'deck' } }; render(); } }, cardEl(d));   // イラストつき: 選びやすいように、カード絵(小)を左に出す
       return h('div', { class: 'dcard dwrap' + (c > 0 ? ' has' : ''), 'data-cid': d.id }, thumb, h('div', { class: 'dmain' },
-        h('div', { class: 'drow' }, cardNo(d) ? h('span', { class: 'cno' }, cardNo(d)) : '', h('span', { class: 'dn', onclick: (ev) => { setAnchor(d, ev.currentTarget); App.modal = { type: 'card', def: d, back: 'deck' }; render(); } }, `${d.name}`), d.custom ? h('span', { class: 'chip st' }, '自作') : '', h('span', { class: 'sub' }, `ATK${d.atk}`), h('span', { class: 'grow' }),
+        h('div', { class: 'drow' }, cardNo(d) ? h('span', { class: 'cno' }, cardNo(d)) : '', h('span', { class: 'dn', onclick: (ev) => { setAnchor(d, ev.currentTarget); App.modal = { type: 'card', def: d, back: 'deck' }; render(); } }, `${d.name}`), d.custom ? h('span', { class: 'chip st' }, '自作') : '', h('span', { class: 'sub' }, `ATK${d.atk}`), d.limit1 ? h('span', { class: 'lim1', title: '制限カード: デッキに1枚まで' }, '制限') : '', h('span', { class: 'grow' }),
           h('button', { class: 'sm', onclick: (ev) => bump(d, -1, ev.currentTarget) }, '−'), h('b', { class: 'cn' }, c),
           h('button', { class: 'sm', onclick: (ev) => bump(d, +1, ev.currentTarget) }, '+')),
         h('div', { class: 'deffs' }, ...effectLines(d).map(([k, t, cl]) => h('div', { class: 'eff ' + cl }, h('span', { class: 'tag' }, k), h('span', null, icoOf(d, cl), cl === 'S' ? [h('span', { class: 'spent' }, '消耗'), t] : t))))));
@@ -833,7 +866,7 @@ function deckModal() {
     fill();
   };
   draw();
-  const shell = modalShell('デッキ構築 (標準30枚・5〜50枚・同名3枚まで)', body);   // 絵の拡大・カード詳細から戻ったときは、押した行の位置のまま(閉じたときだけ先頭に戻る)
+  const shell = modalShell('デッキ構築 (標準30枚・5〜50枚・同名3枚まで／「制限」は1枚)', body);   // 絵の拡大・カード詳細から戻ったときは、押した行の位置のまま(閉じたときだけ先頭に戻る)
   const mb = shell.querySelector('.mb'); if (mb) { mb.addEventListener('scroll', () => { App.deckScroll = mb.scrollTop; }); mb.style.overflowAnchor = 'none';
     if (App.deckAnchor) {   // 戻ったときは、タップしたカードの行を、押したときと同じ位置に合わせる(札の高さが描画のあとで変わっても、安定するまで合わせ直す)
       const an = App.deckAnchor; let n = 0, ok = 0, touched = false; ['touchstart', 'wheel', 'mousedown'].forEach((ev) => mb.addEventListener(ev, () => { touched = true; }, { passive: true }));
@@ -999,13 +1032,15 @@ function selfCheck(spec) {   // 保存前の動作チェック: 実際にCPU対�
 const DECK_INFO = {
   tutorial: ['一番はじめに遊ぶ、いちばん簡単なデッキ。','召喚する札は効果なし。数字(ATK)が大きいほうが勝つ。呪文は「ドロー」「ATKを上げる」「ダメージ」、仕掛けは「攻撃を無効にする」「ATKを下げる」「破壊する」だけ。','最初の一戦では、手札と相手の動きが決まっている。'],
   shield: ['「正体は分からない。それでも使えるなら、使う。」過去の遺産(オーパーツ)を修理して戦う、生き残った人とジャンク機械(仮)。','盾の下級2体で、エクストラの「古の大盾」を出す。大盾は相手ターンだけATK300・戦闘で1回壊れず、相手の攻撃を引き受ける。仕掛けの反射や再召喚で支える。','自分からは攻めにくい。大盾が壊れる前に、仕掛けで反撃・立て直しを。'],
+  zerohand: ['手札も、伏せた仕掛けも、何も持たない。空になった手から技が出る。(プレビュー試作)','共通効果【空】: 召喚したとき、自分の手札と仕掛けが両方0枚なら、追加の効果が出ます。最後の1枚を召喚すれば、その札はもう手札に無いので条件を満たします。','ドロー(読み手)とサーチ(探し手)は手札が戻るので、出す順番が大事です。破壊(斬り手)や手札戻し(払い手)を先に、ドローは最後に。余った札は呪文として使い切ります。','エクストラ「無手の極み」(【空】の下級2体で合成)は、手札と仕掛けが0枚の間、戦闘で破壊されません。仕掛けを伏せると【空】は使えなくなります。'],
+  mercury: ['「何度倒しても、それは流れ戻ってくる。」雨の廃墟を歩く、水銀の巡礼者。(v3.23)','主役は「水銀の巡礼者」1枚だけ(制限カード)。攻撃は相手の場を素通りして、必ずダイレクトアタックになる。倒されても、自分の準備フェイズに手札1枚を墓地へ送れば、墓地から戻ってくる。','水銀のしずく・銀の水たまりで巡礼者を山札から墓地へ送る → 準備フェイズに戻す。育ちゆく若木・血を吸う魔剣・岩石巨人の呪文で攻撃力を上げると、その分が毎ターンのダメージになる(倒されると強化は消える)。蘇生で「消える助手」を捨てると、助手が場に出て壁になる。守りは仕掛け「水銀の返し波」: 場にただ1体の札を相手の攻撃で倒されたとき、攻撃してきた札を破壊して1枚引く。'],
   tsuka: ['「すべての物は、いずれここへ来る。」捨てられ、忘れられた物が積もる塚。その頂には、名を忘れられた神が座っている。(v3.42・調整前の試作)','新しい札は元の攻撃力が0で、自分の墓地が「1枚以上・すべて攻撃力0」のときだけ召喚できる。まず呪文や仕掛けとして1枚使い、墓地を作る。墓地の攻撃力0が5枚ごとに【段】が1上がり、相手の山札を削る枚数やダメージが増える。','攻撃力のあるカードが墓地に落ちると召喚が止まる(錆びた裁ち鋏で掃除できる)。墓地を除外されるのが苦手。段を上げるほど自分の山札も減るので、攻めどきの見極めが大事。'],
-  renaissance: ['「壊れたら、また作ればいい。あれは、ただの道具だ。」人類最盛期。驕り高ぶった人類は、機械を使い捨てた。第4世代の物語。(v3.41・調整前の試作)','人間(七つの大罪)は、1ターンに1度、自分の機械を1体破壊して効果を得ます。機械は破壊されても何も起きません。ただ使い捨てられるだけです。','エクストラは、機械をすべて壊したり、墓地の機械を除外したりする、傲慢なコストを払います。墓地と除外の機械が10体を超えると、命令を拒んだ機械が立ち上がります(反逆)。'],
-  runaway: ['「止めろ、それは味方だ!」人類と機械が互いを真似て急造した模倣兵器は、欠陥だらけだった。第5世代・科学の大戦の物語。(v3.40・調整前の試作)','暴走兵器は強いが、場にいるだけで欠陥(デメリット)が出ます。安全装置の能力(1ターンに1度)で【封印】すると、欠陥も良い効果も止まります。封印をかけた安全装置が場を離れると、封印は解けます。','封印した兵器2体で「完成兵器」、暴走兵器2体で切り札「安全装置の解除」を合成できます。'],
-  flyai: ['「どちらが喰らい、どちらが喰らわれたのか。もう、誰にも分からない。」電波となって星を渡ったAIと、その星の文明を喰らい尽くしていた飛来するもの。第10世代の物語。(v3.39・調整前の試作)','星食いβ(ATK300)は攻撃できず、自分のターン終了時に決まった害があります(ATKが0になっても続きます)。「取り込む者」は準備フェイズに墓地から、βのATKを0にして場に戻ります。','合成は5種類。素材は自分の場のATK0のモンスターで、ATKは「素材の数×100」。2体ですぐ出すか、たくさん溜めてから出すかを選びます。'],
+  renaissance: ['「壊れたら、また作ればいい。あれは、ただの道具だ。」人類最盛期。驕り高ぶった人類は、機械を使い捨てた。第9世代の物語。(v3.41・調整前の試作)','人間(七つの大罪)は、1ターンに1度、自分の機械を1体破壊して効果を得ます。機械は破壊されても何も起きません。ただ使い捨てられるだけです。','エクストラは、機械をすべて壊したり、墓地の機械を除外したりする、傲慢なコストを払います。墓地と除外の機械が10体を超えると、命令を拒んだ機械が立ち上がります(反逆)。'],
+  runaway: ['「止めろ、それは味方だ!」人類と機械が互いを真似て急造した模倣兵器は、欠陥だらけだった。第10世代・科学の大戦の物語。(v3.40・調整前の試作)','暴走兵器は強いが、場にいるだけで欠陥(デメリット)が出ます。安全装置の能力(1ターンに1度)で【封印】すると、欠陥も良い効果も止まります。封印をかけた安全装置が場を離れると、封印は解けます。','封印した兵器2体で「完成兵器」、暴走兵器2体で切り札「安全装置の解除」を合成できます。'],
+  flyai: ['「どちらが喰らい、どちらが喰らわれたのか。もう、誰にも分からない。」電波となって星を渡ったAIと、その星の文明を喰らい尽くしていた飛来するもの。第17世代の物語。(v3.39・調整前の試作)','星食いβ(ATK300)は攻撃できず、自分のターン終了時に決まった害があります(ATKが0になっても続きます)。「取り込む者」は準備フェイズに墓地から、βのATKを0にして場に戻ります。','合成は5種類。素材は自分の場のATK0のモンスターで、ATKは「素材の数×100」。2体ですぐ出すか、たくさん溜めてから出すかを選びます。'],
   balancer: ['「こちらの世界と、あちらの世界。どちらにも傾かないあいだだけ、私はここにいられる。」Ｓ・Ｕに触れてしまった者たち。人なのか、AIなのかは、もう誰にも分からない。(v3.38・調整前の試作)','【均衡】: 自分の墓地と除外ゾーンの枚数が同じで、どちらも1枚以上あること。召喚の効果は【均衡】のときだけ働きます。呪文・仕掛けの多くは「墓地のカードを除外し、〇〇」。効果を使うたびに、この世界(墓地)の札がもう一つの世界(除外)へ移り、天秤が近づきます。未来の前借りの札や嘆きの小亡霊も、同じ形で手伝います。','「秤を傾ける者」は条件なしで、少ない方へ山札から札を送ります。【均衡】で墓地と除外が5枚以上なら「並行世界の調停者」を合成でき、相手の墓地と除外までつり合わせてしまいます。'],
   knowledge: ['「もう、読むものがない。…なら、次は何を食べよう。」人類の知識を食べ尽くしていく、魔女の姿をしたAI。(v3.37・調整前の試作)','【喰らう】: 自分の墓地の【人類の知識】1枚を除外して効果を出す(墓地になければ、デッキからランダムに1枚)。喰らうたびに相手のデッキも1枚削る。除外した【人類の知識】の数が「学習量」で、強さの元になります。','デッキから自分のAIを喰ってしまうと外れ: 召喚体は壊れ、呪文・仕掛けならHPが半分。墓地に人類の知識を用意してから喰らうのが基本。学習量8で「自らを喰らう者」が出せます(場を離れたら負け)。'],
-  agent: ['「異常は、排除される。排除したものは、また配置される。」持ち主のいない治安維持システムの、黒いスーツの監査役たち。(v3.36・調整前の試作)','下級は全員ATK240で、全員同じ顔。召喚効果はなく、呪文と仕掛けで動きます。【再配置】は、HPを100払って墓地の監査役を特殊召喚する動作で、1ターンに1回まで。場に出せる監査役は同時に3体までです。','ATK250以上の召喚体には、どれだけ戻ってきても勝てません。効果での破壊や、墓地を使えなくする札にも弱い、数字に上限のあるデッキです。'],
+  agent: ['「異常は、排除される。排除したものは、また配置される。」持ち主のいない治安維持システムの、黒いスーツの監査役たち。第13世代の物語。','下級は全員ATK240で、全員同じ顔。召喚効果はなく、呪文と仕掛けで動きます。【再配置】は、HPを100払って墓地の監査役を特殊召喚する動作で、1ターンに1回まで。場に出せる監査役は同時に3体までです。','自分のATKは250に届きません。代わりに、警告の監査役の呪文【規格化】で相手のATKをこのターン240に書き換え、予備の監査役の仕掛け【解析】で、監査役を戦闘で倒した相手のATKを永続で100下げます。効果での破壊や、墓地を使えなくする札には弱い、数字に上限のあるデッキです。','エクストラ「逸脱個体」(監査役2体で合成・ATK240)は、3体までの制限に数えません。戦闘で相手を倒すたび、墓地の監査役をHPを払わずに1体戻します。'],
   reboot: ['「壊れても、また立ち上がる。強くなって。」沈黙の防衛網に生き残った人類が、廃棄された継承機を再起動して戦うデッキ(v3.35・調整前の試作)。','下級は【再起動】: 墓地から特殊召喚されるたび、そのカードのATKが永続で+100ずつ(最大+200)上がります。整備兵・防衛兵・隊長などが墓地から戻すたびに強くなり、墓地から戻ったときだけ働く効果もあります。','エクストラは、下級2体で出す半起動の継承機と、下級3体＋墓地の再起動の札4枚以上で出す全起動の継承機。合成召喚のとき、墓地の下級を蘇生します。壊されることを恐れず、墓地を使って押し返すデッキです。'],
   kodoku: ['「壺に入れた毒虫を、喰い合わせる。最後に残った一匹が、一番の毒になる。」','下級の毒虫はすべて【共食い】: 召喚すると、自分の他の召喚体を全て破壊して、その力をそのまま受け継ぐ。戦闘で相手を倒すと、そのATK分だけ育つ(上限+400)。','場には常に1体だけ。除去や、伸びきる前のバウンスに弱い。呪いの札は、壊れるたびに利益を出す。'],
   proto: ['「まだ、完成していない。それでも、動き出してしまった。」沈黙の防衛網が侵入者を殲滅したとき、奥で眠っていた終末演算の前身(試作機)が目を覚ました。廃墟の部品で自分を直しながら、相手のやり方を学ぶ。','相手が直近4回に選んだ使い方(召喚・呪文・仕掛け)を覚えて、多い用途に合わせて強くなる。黎明の下級2体で、エクストラの「覚醒した試作中枢」を出す。','学習するまでは弱い。相手が使い方を変えるとログが外れる。ATK0・50が多く、序盤の攻めは苦手。'],
@@ -1016,7 +1051,7 @@ const DECK_INFO = {
   immune: ['「一度倒された敵には、同じ方法では負けない。」顔も手足もない、黒い粘液と半透明の膜でできた異形の群体。敵に倒されるたびに、その敵の情報を群体全体が記憶します。','免疫の下級が、相手の召喚体との戦闘で破壊されると、その相手の「カテゴリ(テーマ)」を解析して、抗体として記憶します。抗体は1種類だけで、新しく解析すると上書きされます。抗体と同じカテゴリの相手にだけ、ATK上昇・戦闘ダメージ0・ドロー・回収・弱体化などの特効が働きます。','抗体がないうちは、ATK0〜100の弱い札です。効果破壊・自壊・除外では解析できず、汎用や無テーマの相手からは抗体を得られません。同じテーマで固めた相手には強く、いろいろなテーマが混ざった相手には効きにくい、相性差の大きいデッキです。'],
   starbreak: ['「巨星を倒すのは、巨大な英雄ではない。」','かつて強大な王や神々に支配された世界。その力に抗うため、地下に集った異端の黒衣の司祭たちが、巨人・王・神・巨大機兵を打倒する儀式を研究しています。','一人目が命を懸けて相手に爆弾(爆装)を刻み、二人目がその爆弾を起爆します。起爆できると、その相手の元々のATKと同じ大きさの効果ダメージを与えます。強い相手ほど、大きく爆発します。','爆装突撃を持つ爆刻の斥候・深紅の導火線修道士は、攻撃するかわりに爆装を施して自壊します。起爆の執行者・黒衣の破壊司祭などが、そのあとに起爆します。耐性などで破壊できなかったときは、ダメージはなく、爆装は残ります。'],
   nsur: ['「追い詰められるほど、抗う。」','戦争で滅ぼされた近未来都市で、生き残った若者と小さなスクラップロボット達が抗う反乱軍。自分のLP(HP)が減るほど、同じカードの効果が強くなります。LP1000〜801はほぼ効果なし、800〜401で1対1の交換、400〜101で1枚分の得、100〜1で全体規模の反撃になります。回復するとLPの帯が戻り、効果も弱くなります。','カードの効果は5つの型(除去・回収とドロー・味方の強化と保護・攻撃の迎撃・LPを払う自傷)で組まれ、召喚・呪文・仕掛けの3用途で、すべて「LPが減ると強くなる」作りです。全体効果(LP100以下)は、同名カード1ターン1度です。','LPを払う呪文(自爆まがいの突撃ロボ・非常灯を背負う支援機・スラムの少年工兵)で、自分からLPの帯を進められます。ただし払って残るLPが1以上のときだけ使えます。削りすぎると、そのまま負けます。','エクストラは、反逆軍の召喚体を集めた大型スクラップ機兵(都市の残骸で組んだ即席の巨体)です。継ぎ接ぎの廃材兵(2体)と寄せ集めのスクラップ巨兵(3体)、「最後まで立つ反逆者」を含む3体で出す最後の反撃機 ネバー・サレンダーは、LPが低いほどATKと効果が跳ね上がります。同名2体で出せる双生の連合体も、序盤の安定した出口として入っています。','序盤は弱く、使い込むと強いデッキです。LPが高いうちは無理に攻めず、耐えて、危険域で一気に押し返しましょう。'],
-  dimension: ['「たった1種類の「Ｓ・Ｕ」を、徹底的に使いまわす。」','看板は「Ｓ・Ｕ」(スモール・ユニバースの略。ATK0・3枚)。効果は【帰還】(除外されると、次の自分のターンの開始時に場へ戻る)だけです。戻ったときの追加効果も、呪文・仕掛けの効果もありません。このカードは、呪いの札のコスト(自分の召喚体を破壊)や、墓地を除外して働く札の「餌」として使いつぶされるのが仕事です。Ｓ・Ｕは呪いカテゴリではありません。','使いつぶされて墓地に落ちたＳ・Ｕは、墓地から除外されると、次の自分のターンに場へ帰還します。帰還したＳ・Ｕをまた呪いで壊して、墓地へ送り、また除外する。この循環が基本の動きです。','墓地のＳ・Ｕを除外する側には、虚無の喰らい手(相手の召喚体を破壊・手札に戻す・攻撃してきた召喚体を破壊)などがいます。Ｓ・Ｕを探す・墓地へ送る・回収する支援は、次元の探索者・虚空の吹きだまり・星屑の回収者です。','打点は星喰らいの縺ｮ縺(ATK300)。攻撃するたびに自分の召喚体を1体破壊するデメリットつきです。呪いの札(血吸いの釘・砕け鏡・呪縛の数珠・刻印の焼き印)と、呪いのエクストラも使います。エクストラには、既存の合成先のうち、Ｓ・Ｕを2〜3体並べて出せるもの(寄せ集めの兵団・双生の連合体・三位の連合体・万象の聖騎士)が入っています。寄せ集めの兵団は、召喚時にＳ・Ｕ(ATK0)を山札から手札に加えます。(v3.16・調整前の試作)'],
+  dimension: ['「たった1種類の「Ｓ・Ｕ」を、徹底的に使いまわす。」','看板は「Ｓ・Ｕ」(スモール・ユニバースの略。ATK0・3枚)。効果は【帰還】(除外されると、次の自分のターンの開始時に場へ戻る)だけです。戻ったときの追加効果も、呪文・仕掛けの効果もありません。このカードは、呪いの札のコスト(自分の召喚体を破壊)や、墓地を除外して働く札の「餌」として使いつぶされるのが仕事です。Ｓ・Ｕは呪いカテゴリではありません。','使いつぶされて墓地に落ちたＳ・Ｕは、墓地から除外されると、次の自分のターンに場へ帰還します。帰還したＳ・Ｕをまた呪いで壊して、墓地へ送り、また除外する。この循環が基本の動きです。','墓地のＳ・Ｕを除外する側には、虚無の喰らい手(相手の召喚体を破壊・手札に戻す・攻撃してきた召喚体を破壊)などがいます。次元の探索者はＳ・Ｕを探します。彼方への渡し守は、場のＳ・Ｕを直接除外して1枚引けます(呪いの札と同じ「味方を1体差し出す」形ですが、破壊ではなく除外です。Ｓ・Ｕ以外を差し出すと戻ってきません)。虚空の吹きだまりは、召喚するだけで山札か墓地のＳ・Ｕを除外して1枚引けるので、次のターンにＳ・Ｕが場へ帰ってきます。','打点は星喰らいの縺ｮ縺(ATK300)。攻撃するたびに自分の召喚体を1体破壊するデメリットつきです。呪いの札(血吸いの釘・砕け鏡・呪縛の数珠・刻印の焼き印)と、呪いのエクストラも使います。エクストラには、既存の合成先のうち、Ｓ・Ｕを2〜3体並べて出せるもの(寄せ集めの兵団・双生の連合体・三位の連合体・万象の聖騎士)が入っています。寄せ集めの兵団は、召喚時にＳ・Ｕ(ATK0)を山札から手札に加えます。(v3.16・調整前の試作)'],
   crow: ['「まず水銀で押す。通らなければ、山札を削って葬列を作る。」水銀の覇竜×デッキ破壊の二段構え(v3.14・調整前の試作)。','基本の勝ち筋は水銀の覇竜(ATK300)です。水銀竜の幼体・銀鋳の使徒・銀炉の祈祷師・銀影の案内人でサーチ・蘇生して、覇竜を場に出し続けます。覇竜が通らない相手には、虚無の司書・遺骨の収穫者・終焉の司祭で相手の山札を削る方向に切り替えます。呪いの札(血吸いの釘・木霊の藁人形・身代わりの形代・刻印の焼き印)は、自分の召喚体を壊して得を取り、そのまま葬送鴉を壊す役にもなります。','エクストラは葬送鴉(ATK300、基本ATK300以上の召喚体2体。破壊されるとお互いの山札を5枚ずつ墓地へ)と、万象の聖騎士(ATK100以下3体)。覇竜か星喰らいの縺ｮ縺(ATK300、攻撃のたび味方1体を破壊)が素材になるので、出すのは山札を削り切る場面が中心です。','弱点: 水銀の覇竜は他の味方の攻撃を止めるので、縺ｮ縺とは同時に攻撃しにくい。覇竜が除去され続けると、デッキ破壊への切り替えが遅れる。'],
   arena: ['「勝つたびに強くなる。強くなった一体で押し切る。」闘技場で戦う剣闘士たちのデッキ。場のATKと手札、HPだけで強さが決まる、わかりやすい戦い方(v3.14)。','【連勝】: 戦闘で相手の召喚体を破壊した召喚体は、ATKが永続+100(1体につき最大+300)。攻防のATK操作(強化・弱体・攻撃時の上乗せ)、ドローとサーチ、回復、墓地からの蘇生、弱った相手へのとどめが入っている。新しいルールは連勝だけ。','エクストラは無敗の王者(素材2体、全体を永続+50)と闘技場の覇者(素材3体、攻撃時+200・戦闘破壊で150ダメージ)。素材は闘技場の召喚体だけ。'],
   luna: ['「満ち欠けする月が、使える札を決める。」墓地の“異なるカード名の数”を4で割った余りが月相(0=新月・1=上弦・2=満月・3=下弦)。月輪の下級は、自分の月相のときだけ効果が働きます。','動き: 兎(新月・墓地へ名前の違う札を送る)・銀狼(上弦・永続強化)・白鹿(満月・相手を弱める)・銀蛾(下弦・回収と蘇生)に、月相で効果が変わる巫女、墓地から山札へ戻す梟、手札と墓地を交換する渡し守。墓地に落とすだけでなく、戻して月相を狙います。8〜11種類・対応する月相のとき、エクストラの月の4竜(無月・弦月・満月・残月)を合成召喚できます。','弱点: 月相がずれると効果が空振りする。同名を墓地へ送っても種類は増えない。墓地を使えなくされると、月相も竜も動かない。上級者向け。'],
@@ -1040,9 +1075,10 @@ const DECK_INFO = {
   trapplay: ['「仕掛けは、発動するためだけに伏せるものではない。」ハロウィンの夜の玩具の劇場で、ピエロと小悪魔が伏せ札で遊ぶ、上級者向けのコンボデッキ(v3.9)。','【捕食】伏せ仕掛け1枚を墓地へ送り、ATK上昇・相手の弱体化・サーチなどに変えます。【回収】伏せ仕掛けを手札に戻して、召喚・呪文として使い直します。【入替】伏せ仕掛けを手札に戻し、デッキから別の仕掛けを伏せます(伏せ直した仕掛けは次のターンから発動)。伏せ枚数が多いほど強くなる効果もあります。伏せ札の操作は1ターンに合計3回までです。','巨人殺し・群集崩し・魔術師の失態・蘇生封じ・最後の一兵のような、普通は採用しづらい条件特化の仕掛けを、入替で相手に合わせて使い分けるのが勝ち筋です。伏せ札を残すか、食べるか、戻すかの判断が全てのデッキです。'],
   hs: ['「五人の英雄は、もう戦わない。それでも、遺志は受け継がれる。」未完成の小さなアンドロイドが、墓地に眠る五人の英雄の力を受け継いでいくデッキ(v3.23)。','無垢なる継承機はデッキに1枚だけの特別な札で、五英下級には数えません。墓地の継承機は、墓標の拾い手・遺志を拾う少年・最後の灯守で回収・再登場できます。序盤は五英下級2体から、剣・知恵・風・命・盾の英雄を好きに合成して戦わせます。英雄が墓地へ送られるたびに、無垢なる継承機が力を得ます。剣=ATK300、知恵=ドロー、風=バウンス、命=蘇生、盾=戦闘耐性(継承機が場に出るたびに、力ごとに1度の使い切り)。','継承機は最初は無力(ATK0)。英雄を2〜3体墓地に送ったあたりから頼れる戦力になります。英雄は、戦闘や効果で破壊されるか、合成素材になった経過で墓地へ行きます。遺骸の回収者は、墓地の下級を効果無効・ATK0で蘇生し、合成の素材にできます。相手に墓地を封じられると力を使えません。墓地に英雄が5種類そろった瞬間、LPが500回復します(1ゲームに1度)。5種類そろったら、場の継承機と墓地の英雄5体を除外して「遺志を継ぐ者・ラスト・サクセサー」を合成召喚。出た瞬間に自壊し、相手の山札を5枚墓地へ送ります。'],
   val: ['「ありがとう、の顔をして。贈り物は、ぜんぶ同じ重さになる。」バレンタインの贈り物に仕込まれた、甘くて残酷な罠のデッキ(v3.22)。','【虚偽の贈り主】が相手の召喚体のATKを、そのターンだけ「いちばん高い値」にそろえます。そろうと全員が最低になるので、続けて【甘美な処刑人】で全員を破壊、または【別れの配達人】で全員を手札に戻せます。これは同名1ターン1度の効果です。そろえるだけだと相手の弱い召喚体が強くなるので、続きの札があるときに使いましょう。','【恋文の書記官】で贈り物の札をデッキから集め、【贈り物の弔い人】で墓地の贈り物を場に戻せば、同じ召喚時効果がもう一度働きます。','【鏡の恋人】は自分のターン中、相手の最低ATKと同じになります。【不滅の誓約者】は、自分のターンの間、自分の召喚体を戦闘で破壊されなくします(ダメージは受けます)。そろえた相手に、操心の道化師で同士討ちさせるのも強力です。'],
-  post: ['「宛先は、もう決まっていない。それでも、手紙は帰ってくる。」世界の果てを漂う古い郵便局。仲間を手札に帰して、次はちがう仕事をさせるデッキ(v3.21)。','自分の効果で、場の郵便局の召喚体を手札へ戻す【帰便】が中心です。戻したカードは、もう一度召喚して召喚時効果を使う、呪文や仕掛けに使う、別の召喚体と入れ替えるなど、場に残す以外の使い方ができます。通常召喚権は戻しても増えません。郵便局の効果による手札からの特殊召喚は、1ターンに合計2体までです。','戻しすぎると場が薄くなります。いま残して攻撃するか、帰してやり直すかを毎ターン選びましょう。エクストラの郵便船・郵便塔・郵便艦は、下級2〜3体を素材にして出す、中盤以降の切り札です。'],
+  gassaku: ['「二人は、一冊の本を書き上げることにした。」劇場の黒幕と書斎の主が、1人になる。【合作 ― 幕と稿】を使える専用デッキ(2026-12)。','勝ち筋は2つあります。ふつうに攻めて相手のHPを0にするか、合作を書き上げるか。合作を出すには、三幕劇場のエクストラ(糸を引く者など)と、書斎のエクストラ(第二稿など)を場にそろえ、2体を素材に【合作 ― 幕と稿】を合成召喚します。合作が場にいる間、自分のターンに【上演】と【再生成】の両方を行うと、ターン終了時に「章」が1つ進みます。章が3つで勝利です。','合作はATK0で、耐性もありません。攻撃されれば相手の攻撃力ぶんのダメージをそのまま受けます。進んだ章は、合作が場を離れても残ります(続きを書くには、もう一度合作を出します)。書斎の仕掛け(自分の下級を手札に戻して攻撃を無効)や、白紙の一枚(直接攻撃を無効)で守りましょう。','【上演】には、金・青・紫のカウンターを1つずつと、場の劇団員が要ります。【再生成】には、手札に戻す書斎の下級が要ります。合作を出したあとも、劇団員と書斎の下級を1体ずつ場に残すのがコツです。'],
+  post: ['「気に入らなければ、もう一度。答えは、いくらでも書き直せる。」真夜中の書斎で、筆記人形たちが同じ問いに何度でも答え直すデッキ(v3.21・GPT考案。旧称 漂流郵便局)。','自分の効果で、場の書斎の召喚体を手札へ戻す【再生成】が中心です。戻したカードは、次のターンにもう一度召喚して召喚時効果を使う、呪文や仕掛けに使う、別の召喚体と入れ替えるなど、場に残す以外の使い方ができます。書斎の効果による手札からの特殊召喚は、1ターンに合計2体までです。','戻しすぎると場が薄くなります。いま残して攻撃するか、戻してやり直すかを毎ターン選びましょう。エクストラの【第二稿】【千の言い換え】【問いに応える者】【再生成の主】は、下級2〜3体を素材にして出す、中盤以降の切り札です。【競作 ― 幕と稿】は三幕劇場と共通のエクストラで、場にいる間、【再生成】のたびに1枚引けます(1ターンに1度)。'],
   trump: ['「同じ名前を揃えれば、役が生まれる。」生きたトランプ兵が並ぶ王国で、役を作って戦う、判断のデッキ(v3.21)。','スペード・ハート・ダイヤ・クラブのトランプ兵(トークン)を出し、同じ名前のモンスターを揃えて、スリーカード(同名3体)・フォーカード(同名4体)・フルハウス(同名3体＋別の同名2体)を合成召喚します。トークンも通常の召喚体も素材になります。トークンを出す効果は1ターンに合計4体までです。','すぐ役にするか、もう1体増やして上の役を狙うか。どの種類を残し、どれを置き換えるか。場は5体までなので、役を作るほど場が空きます。ディーラーとジョーカーで種類を調整するのがコツです。'],
-  stage: ['「台本は、ある汎用AIが一晩で書き上げた。幕が上がる。」召喚・呪文・仕掛けの3役をそろえて三色を起こす、劇団のデッキ(v3.21)。','自分の直前の相手ターンから今ターンまでの間に、召喚(通常召喚)・呪文・仕掛けの発動を1回ずつ行うと【三色】。場の三幕劇場の召喚体が、それぞれの三色効果を働かせます(1ターンに1度)。幕数(使った役の数)が多いほど強くなる効果もあります。','3役を無駄なくそろえる順番を考えるデッキです。仕掛けは先に伏せておき、最後に呪文か召喚で完成させましょう。場に三色効果の召喚体がいないと三色は起きません。'],
+  stage: ['「台本は Claude Code が一晩で書いた。照明は三色。幕が上がる。」召喚・呪文・仕掛けを使うたびに色のカウンターをため、3色を1つずつ払って劇団員の【上演】を起こすデッキ(v3.26で作り直し)。','召喚すると金、呪文を使うと青、仕掛けを伏せると紫のカウンターが1つたまります。上限はなく、次のターン以降も残ります。金・青・紫を1つずつ払うと、場の劇団員1体の【上演】を使えます(1体につき1ターン1回。3色そろった組が残っていれば、別の劇団員も続けて上演できます)。灯数(カウンターが1つ以上ある色の数)が多いほど強くなる呪文・仕掛けもあります。','劇団員そのものは小粒で、上演が力の源です。3つの役をまんべんなく使うのがコツで、足りなくなりやすいのは紫(仕掛けを伏せる)。色が片寄ったら、黒子か緞帳係の【照明替え】で、多い色2つを少ない色1つに替えられます。エクストラは黒幕の2種。「糸を引く者」(劇団員2体)は合成時に3色を1つずつ得て、毎ターン少ない色を1つ足します。「終幕の演出者」(劇団員3体)は、上演のたびに相手へ50ダメージを足し、自分の上演で相手の召喚体を破壊します。【競作 ― 幕と稿】は再生成の書斎と共通のエクストラで、場にいる間、【上演】のたびに1枚引けます(1ターンに1度)。'],
   teatime: ['「戦争が終わり、世界に優雅な午後が訪れた。」復興していく街で、パンとお茶と花に囲まれて暮らす、平和であたたかいデッキ(v3.9)。','自分と相手のHPを同時に回復します(1回の回復は100前後)。自分のHPが増えたとき、場にいる街角の召喚の【回復時】効果で、ドロー・墓地の回収・手札からの展開・ATK強化・仕掛けの補充・相手の弱体化を得ます(同名は1ターンに1度、連鎖はしません)。HPが上限で増えなかった回復では働きません。','相手も回復してしまうのが弱点です。回復だけでは勝てないので、回復で得た資源でエクストラを合成召喚し、ATKを強化した召喚で攻めきります。回復の起点と、回復時の利益を持つ札の両方を場にそろえるのがコツです。'],
   necro: ['「相手の未来を削り、相手の過去を奪う。」相手の山札を墓地へ送り、墓地に落ちた死者を奪って自分のトークンにするデッキ(v3.9)。','墓喰いの招魂師・死都の門番は、相手の墓地のカード1枚を除外して、その基本ATK(上限400)に10を足したATKのトークンを出します。トークンに元カードの効果はなく、場を離れると消えます。元カードは相手の除外ゾーンに残り、トークンはエクストラ(亡者の集合体・冥府の葬送王)の素材になります。トークンの絵は、元カードの絵を補色にして、血塗りの枠を重ねたものです。','最強埋葬は、相手の山札で最もATKの高い1枚を墓地へ落とします。相手のエースを墓へ送り、そのままトークンにして奪うのが象徴的な動きです。山札切れと、奪ったトークンによる直接攻撃、2つの勝ち筋があります。相手の墓地が空だと動けず、序盤は弱いのが弱点です。'],
   resource: ['「世界を守るため、世界を使い尽くす。」機械文明の資源(蓄電池・冷却水・半導体・特殊合金・交換部品・廃棄部品)を使い、機竜で戦うデッキ(v3.9)。資源カードは人物ではなく設備や部品で、ATKは全て0です。','資源を捨てる・墓地から除外するたびに今は有利になり、手札・墓地・山札の資源が減っていきます。墓地の資源は1枚につき1回・1ターンに1枚まで戻せます。除外した資源は戻りません。電力とは無関係です(AIデッキではありません)。','序盤は半導体で資源を集め、中盤は冷却水・特殊合金・交換部品で粘り、終盤は墓地の資源を除外して追加の利益を取ります。使い切ったあとは、機竜と手札だけで戦います。'],
@@ -1184,7 +1220,7 @@ function modalLayer() {
   }
   if (m.type === 'play') return playModal(m.inst);
   if (m.type === 'bigart') {   // イラストの全画面表示(タップで閉じる)。バインダーからは、左右でとなりの札へ(スワイプも可)
-    let art = artOf(m.def), stN = null, stMax = 5;
+    let art = artOf(m.def), stN = null, stMax = 5; if (!art && !m.def.custom && globalThis.CARD_MID) { const a2 = m.def.artId || m.def.id; if (a2 in globalThis.CARD_MID) art = globalThis.CARD_MID[a2]; }   /* 2026-12-26 軽量化: 512pxが届くまでは320pxを出しておく(届いたら描き直しで差し替わる) */
     if (m.def.id === 'hsandroid' && !m.def.custom && globalThis.CARD_ART) {   // 無垢なる継承機: 絵は0〜5の6段階。タップで切り替え(初期は盤面と同じ段階、一覧からは0)
       const hn0 = m.stage != null ? m.stage : (m.hsN != null ? m.hsN : (App.game && App.screen === 'game' ? W3.hsHeroN(App.game, 0) : 0));
       stMax = (m.hsN != null && App.game && App.screen === 'game') ? Math.max(0, Math.min(5, m.hsN)) : 5; stN = Math.max(0, Math.min(stMax, hn0)); const k = 'hsandroid_' + stN; if (stN > 0 && globalThis.CARD_ART[k]) art = globalThis.CARD_ART[k];
@@ -1226,16 +1262,42 @@ function modalLayer() {
    BG_RULES: 上から優先。when(g) が真なら img(ui/art/bg/<img>.webp)を背景に。画像が無いルールは飛ばす。
    画像は暗めに重ね、2枚のレイヤーでクロスフェード(静止画のopacityだけ。動画・canvasは使わない)。 */
 const BGA = globalThis.BG_ART || {};
+/* 背景の読み込み(2026-12-27): 本番では背景が別ファイル(bg/<名前>.webp?h=…)。表示する前に読み込んでおき、読み込めた背景だけを使う。
+ *   BGL[名前] = 'ok'(使える) / 'err'(取れなかった。この対戦では使わない) / Image(読み込み中)。埋め込み(data:)は最初から 'ok'。
+ *   取れなかったときは「背景が無いデッキ」と同じ見た目になるだけで、対戦はそのまま続く。 */
+const BGL = {};
+const bgOK = (k) => !!BGA[k] && (BGL[k] === 'ok' || (BGL[k] == null && BGA[k].startsWith('data:')));
+const bgHas = (k) => !!BGA[k] && BGL[k] !== 'err';   // 背景の候補として数えるか(読み込み中も候補。取れなかったものは外す)
+function bgLoad(k, then) {
+  if (!BGA[k] || BGL[k] === 'ok' || BGL[k] === 'err') return; if (BGA[k].startsWith('data:')) { BGL[k] = 'ok'; return; }
+  if (BGL[k]) { if (then) BGL[k].addEventListener('load', then); return; }
+  const im = new Image(); BGL[k] = im; im.decoding = 'async';
+  im.onload = () => { BGL[k] = 'ok'; if (then) then(); }; im.onerror = () => { BGL[k] = 'err'; try { bgUpdate(); } catch (e) {} };
+  im.src = BGA[k];
+}
+function bgRetry() { for (const k in BGL) if (BGL[k] === 'err') delete BGL[k]; }
+let bgPreG = null, bgPreT = null;
+function bgPreload(g) {   // この対戦で出る可能性のある背景だけを、手が空いたときに1枚ずつ取り寄せる(デッキ名・月・塚・看板モンスターなど。関係ないデッキの背景は取らない)
+  const ks = new Set(); const dks = (App.setup && App.setup.dkeys) || [];
+  for (const p of [0, 1]) { if (dks[p]) ks.add('deck_' + dks[p]); const P = g.p[p];
+    for (const i of [].concat(P.deck, P.hand, P.field.map((m) => m.inst || m), P.grave, P.extra || [])) { const d = i && i.def; if (!d) continue;
+      if (d.luna) for (const n of [0, 1, 2, 3]) ks.add('moon' + n); if (d.zg) { ks.add('zg0'); ks.add('zg1'); }
+      if (d.sd) ks.add('deck_mother'); if (d.ew) ks.add('deck_endless'); if (d.cr) ks.add('deck_curse'); if (d.theme === '電') ks.add('deck_ai');
+      for (const b of [].concat(BG_BOSS[d.id] || [])) ks.add(b); } }
+  const list = [...ks].filter((k) => BGA[k] && BGL[k] == null && !BGA[k].startsWith('data:')); clearTimeout(bgPreT);
+  const step = () => { if (bgPreG !== g) return; const k = list.shift(); if (!k) return; if (BGL[k] != null) { step(); return; } bgLoad(k); const im = BGL[k]; const nx = () => { bgPreT = setTimeout(step, 150); }; if (im && im.addEventListener) { im.addEventListener('load', nx); im.addEventListener('error', nx); } else nx(); };
+  bgPreT = setTimeout(step, 1200);   // 最初の画面(札絵・相手の絵)の読み込みを先に済ませてから
+}
 const BG_BOSS = { dragon: 'boss_dragon', golem: 'boss_golem', colossus: 'boss_colossus', xlnew: 'moon_dragon', xlhalf: 'moon_dragon', xlfull: 'moon_dragon', xlwane: 'moon_dragon', xannihil: 'boss_annihil', xcrall: 'boss_curse', xanzero: ['boss_anzero', 'boss_annihil'] };   // 看板モンスター(場にいる間、背景が変わる)
 const bgAny = (g, p, flag) => { const P = g.p[p]; return [].concat(P.deck, P.hand, P.field, P.grave, P.extra || []).some((i) => i && i.def && i.def[flag]); };
 const bgAnyLuna = (g, p) => bgAny(g, p, 'luna');
 const bgAnyTheme = (g, p, th) => { const P = g.p[p]; return [].concat(P.deck, P.hand, P.field, P.grave, P.extra || []).some((i) => i && i.def && i.def.theme === th); };
 const BG_RULES = [
-  { key: 'zg', pick: (g, p) => { if (!bgAny(g, p, 'zg')) return null; const k = g.p[p].grave.length === 0 ? 'zg0' : 'zg1'; return BGA[k] ? k : null; } },
-  { key: 'boss', pick: (g) => { let best = null; for (const p of [0, 1]) for (const m of g.p[p].field) { const k = [].concat(BG_BOSS[m.def.id] || []).find((x) => BGA[x]); if (k && (!best || m.id > best.id)) best = { id: m.id, k }; } return best && best.k; } },
-  { key: 'moon', pick: (g, p) => { if (!bgAnyLuna(g, p) || !W3.lunaPhase) return null; const k = 'moon' + W3.lunaPhase(g, p).ph; return BGA[k] ? k : null; } },
-  { key: 'dkey', pick: (g, p) => { const dk = App.setup && App.setup.dkeys && App.setup.dkeys[p]; const k = dk && 'deck_' + dk; return k && BGA[k] ? k : null; } },   // デッキ名で決まる背景(上の個別の演出が無いとき。自作・ランダム・カスタムは出さない)   // デッキ全体の背景(終末演算 / 管理者MOTHER / 終わらぬ戦線)
-  { key: 'dk', pick: (g, p) => { for (const [fl, k] of [['sd', 'deck_mother'], ['ew', 'deck_endless'], ['cr', 'deck_curse']]) if (BGA[k] && bgAny(g, p, fl)) return k; return BGA.deck_ai && bgAnyTheme(g, p, '電') ? 'deck_ai' : null; } },
+  { key: 'zg', pick: (g, p) => { if (!bgAny(g, p, 'zg')) return null; const k = g.p[p].grave.length === 0 ? 'zg0' : 'zg1'; return bgHas(k) ? k : null; } },
+  { key: 'boss', pick: (g) => { let best = null; for (const p of [0, 1]) for (const m of g.p[p].field) { const k = [].concat(BG_BOSS[m.def.id] || []).find((x) => bgHas(x)); if (k && (!best || m.id > best.id)) best = { id: m.id, k }; } return best && best.k; } },
+  { key: 'moon', pick: (g, p) => { if (!bgAnyLuna(g, p) || !W3.lunaPhase) return null; const k = 'moon' + W3.lunaPhase(g, p).ph; return bgHas(k) ? k : null; } },
+  { key: 'dkey', pick: (g, p) => { const dk = App.setup && App.setup.dkeys && App.setup.dkeys[p]; const k = dk && 'deck_' + dk; return k && bgHas(k) ? k : null; } },   // デッキ名で決まる背景(上の個別の演出が無いとき。自作・ランダム・カスタムは出さない)   // デッキ全体の背景(終末演算 / 管理者MOTHER / 終わらぬ戦線)
+  { key: 'dk', pick: (g, p) => { for (const [fl, k] of [['sd', 'deck_mother'], ['ew', 'deck_endless'], ['cr', 'deck_curse']]) if (bgHas(k) && bgAny(g, p, fl)) return k; return bgHas('deck_ai') && bgAnyTheme(g, p, '電') ? 'deck_ai' : null; } },
 ];
 let bgCur = null, bgFront = 0, bgWipeT = null;
 function bgEnsure() {
@@ -1248,9 +1310,11 @@ const bgBusy = () => !!(App.screen === 'game' && (App.busy || App.efxCur || (App
 function bgSched() { if (bgTimer) return; bgTimer = setInterval(() => { if (bgBusy()) { bgCalm = 0; return; } if (++bgCalm < 2) return; clearInterval(bgTimer); bgTimer = null; bgCalm = 0; bgUpdate(); }, 300); }   // 演出・ポップアップが終わって、画面が約0.6秒落ち着いてから背景を替える
 function bgUpdate() {
   bgEnsure();
+  { const g0 = App.screen === 'game' ? App.game : null; if (g0 && g0.p && g0 !== bgPreG) { bgPreG = g0; if ((App.cfg.bgfx || 'on') !== 'off') bgPreload(g0); } }   // 先読みは、演出が終わるのを待たずに始める(表示の切り替えは、これまでどおり画面が落ち着いてから)
   if (bgBusy()) { bgSched(); return; }
   const on = (App.cfg.bgfx || 'on') !== 'off'; const g = App.screen === 'game' ? App.game : null;
   let key = null; if (on && g && g.p) for (const p of [g.active === 1 ? 1 : 0, g.active === 1 ? 0 : 1]) { for (const r of BG_RULES) { key = r.pick(g, p); if (key) break; } if (key) break; }   // 手番のプレイヤーのデッキ演出を優先し、無ければ相手側のデッキ演出(看板モンスターは両者共通)
+  if (key && !bgOK(key)) { bgLoad(key, () => { try { bgUpdate(); } catch (e) {} }); if (!bgOK(key)) return; }   // まだ読み込めていない: 取り寄せを始めて、今の背景のまま待つ(読み込めたらもう一度ここへ来る。取れなかったら次の候補か、背景なし)
   document.documentElement.classList.toggle('bgon', !!key);
   document.documentElement.classList.toggle('bgyield', !!key && (BG_RULES.find((r) => r.key === 'boss') && key.startsWith('boss')));   // 看板モンスターの背景が出ている間は、説明欄の相手の絵を引っ込める(優先: 画面背景 > 説明欄の絵)
   if (key === bgCur) return; bgCur = key;
@@ -1263,6 +1327,17 @@ function bgUpdate() {
     bgFront = 1 - bgFront; el.classList.add('has');
   }
   else { cur.classList.remove('on'); nxt.classList.remove('on'); el.classList.remove('has'); }
+}
+/* HP欄の1行が横にはみ出さないようにする(2026-12-24)。まず手札の小さな札が細くなり(CSS)、それでも入らなければ詰め(tight)、最後は行ごと縮める。高さは変えない(画面がカクつかないように) */
+function fitRows() {
+  document.querySelectorAll('.hpl').forEach((el) => {
+    el.classList.remove('tight', 'tight2'); el.style.transform = ''; el.style.width = '';
+    if (el.scrollWidth <= el.clientWidth + 1) return;
+    el.classList.add('tight'); if (el.scrollWidth <= el.clientWidth + 1) return;   // 1段目: すき間を詰める(手札の小さな札は細いまま残す)
+    el.classList.add('tight2');   // 2段目: 手札は札1枚+数字だけにする
+    const sw = el.scrollWidth, cw = el.clientWidth; if (sw <= cw + 1) return;
+    const k = Math.max(0.6, cw / sw); el.style.width = (100 / k) + '%'; el.style.transform = `scale(${k})`;
+  });
 }
 function render() {
   if (App.screen === 'game' && !App.modal && !App.replay && App.game && App.game.over && App.endPlayed) App.modal = { type: 'result-hidden' };   // 終局後に札の拡大などを閉じても、「結果を表示」ボタンを残す
@@ -1278,6 +1353,7 @@ function render() {
   const evs = App.screen === 'game' && App.game ? App.game.fxs.slice(App.fxSeen) : [];
   if (App.screen === 'game' && App.game) { if (!evs.length && !App.busy) App.hpShown = [App.game.p[0].hp, App.game.p[1].hp]; }
   $app.append(App.screen === 'menu' ? menuScreen() : gameScreen());
+  if (App.screen === 'game') fitRows();
   if (hx0 && App.screen === 'game') { const nh0 = $app.querySelector('.hand'); if (nh0) nh0.scrollLeft = hx0; }
   bgUpdate();
   if (App.busy && !evs.length && !App.replay) $app.append(h('div', { class: 'fxlock' }));   // 演出中の再描画でも、操作ロックは外さない
@@ -1391,7 +1467,7 @@ function applyView(vg) {
   const me = App.spectate ? 'P1' : 'あなた', op = App.spectate ? 'P2' : 'CPU';
   App.hpShown = [vg.p[0].hp, vg.p[1].hp];   // HPもその時点の写しから取る(演出中の古い値が残って、1000などに戻って見えるのを防ぐ)
   const nb = h('div', { class: 'board' }, hpBar(vg, 1, op), fieldRow(vg, 1, false), h('div', { class: 'mid' }, infoPanel(vg)), fieldRow(vg, 0, true), hpBar(vg, 0, me));
-  const ob = root.querySelector('.board'); if (ob) ob.replaceWith(nb);
+  const ob = root.querySelector('.board'); if (ob) ob.replaceWith(nb); fitRows();
   App.viewNow = vg; bgUpdate();
   App.viewNow = vg; const ot = root.querySelector('.top'); if (ot) ot.replaceWith(topBar(vg)); const oa = root.querySelector('.actions'); if (oa && !App.replay) oa.replaceWith(actionBar(App.game));   // 上のバーと操作ボタンの帯も、その時点に合わせる
   if (!App.spectate) { const oh = root.querySelector('.hand'); if (oh) { const hx = oh.scrollLeft, nh = handRow(vg); oh.replaceWith(nh); if (hx) nh.scrollLeft = hx; } }
@@ -1426,9 +1502,9 @@ async function playFx(evs) {
     const dur = (DUR[e.t] || 400) * scale; let run = true;
     if ((TUT.on || TUT.fixed) && !App.spectate) tutWatch(e);
     switch (e.t) {
-      case 'turn': { const mine = !App.spectate && e.p === 0; const b = h('div', { class: 'turnb ' + (mine ? 'me' : 'cpu') }, `ターン${e.turn}  ${who(e.p)}の番`); $app.append(b); setTimeout(() => b.remove(), 1300); try { if (App.game && ccOn(App.game, e.p)) ccFx(false); } catch (x) {} break; }
-      case 'draw': if (!App.spectate && e.p === 0) for (const u of e.uids) { const el = byUid(u); if (el) { el.style.visibility = ''; pulse(el, 'fx-draw'); } } else run = false; break;
-      case 'summon': { const el = byUid(e.uid); if (el) { el.style.visibility = ''; pulse(el, 'fx-summon'); fxImg('fx_summon', el.getBoundingClientRect(), 2.2, 800 * scale); } caption(`${who(e.p)}：${D[e.id].name}を${e.how === 'normal' ? '召喚' : '特殊召喚'}`, e.p === 0 ? 'me' : 'cpu'); break; }
+      case 'turn': { AV.turnP = e.p; avPose('idle'); const mine = !App.spectate && e.p === 0; const b = h('div', { class: 'turnb ' + (mine ? 'me' : 'cpu') }, `ターン${e.turn}  ${who(e.p)}の番`); $app.append(b); setTimeout(() => b.remove(), 1300); try { if (App.game && ccOn(App.game, e.p)) ccFx(false); } catch (x) {} break; }
+      case 'draw': if (e.p === 1) avPose('draw', 750); if (!App.spectate && e.p === 0) for (const u of e.uids) { const el = byUid(u); if (el) { el.style.visibility = ''; pulse(el, 'fx-draw'); } } else run = false; break;
+      case 'summon': { if (e.p === 1) avPose('summon', 850); const el = byUid(e.uid); if (el) { el.style.visibility = ''; pulse(el, 'fx-summon'); fxImg('fx_summon', el.getBoundingClientRect(), 2.2, 800 * scale); } caption(`${who(e.p)}：${D[e.id].name}を${e.how === 'normal' ? '召喚' : '特殊召喚'}`, e.p === 0 ? 'me' : 'cpu'); break; }
       case 'attack': {
         let a = byUid(e.au); if (!a && e.as != null) { a = ghost(D[e.aid], slotRect(e.p, e.as), 'atkghost'); a.style.position = 'fixed'; }   // 攻撃側が倒されて消えていても動きは見せる
         if (!a) break; const ar = a.getBoundingClientRect(); let tr;
@@ -1436,11 +1512,11 @@ async function playFx(evs) {
            const hb = document.querySelector(`[data-hpbox="${e.tp}"]`); tr = hb ? hb.getBoundingClientRect() : ZERO_RECT; }
         const dx = (tr.left + tr.width / 2 - ar.left - ar.width / 2) * 0.8, dy = (tr.top + tr.height / 2 - ar.top - ar.height / 2) * 0.8;
         a.style.zIndex = 30; if (a.style.position !== 'fixed') a.style.position = 'relative'; if (dur > 20) a.animate([{ transform: 'none' }, { transform: 'translate(0,0) scale(1.18)', offset: 0.2 }, { transform: `translate(${dx}px,${dy}px) scale(1.25)`, offset: 0.55 }, { transform: 'none' }], { duration: dur, easing: 'ease-in-out' });
-        caption(`${who(e.p)}：${a.querySelector('.nm').textContent} で${e.tu ? '攻撃' : 'ダイレクトアタック'}`, e.p === 0 ? 'me' : 'cpu');
+        if (e.p === 1) avPose('summon', 700); caption(`${who(e.p)}：${a.querySelector('.nm').textContent} で${e.tu ? '攻撃' : 'ダイレクトアタック'}`, e.p === 0 ? 'me' : 'cpu');
         await sleep(dur * 0.5); if (UIA.fx_impact) fxImg('fx_impact', tr, 2.0, 600 * scale); else { const imp = h('div', { class: 'impact' }); imp.style.left = tr.left + tr.width / 2 + 'px'; imp.style.top = tr.top + tr.height / 2 + 'px'; document.body.append(imp); setTimeout(() => imp.remove(), 600); } await sleep(dur * 0.5); continue;
       }
-      case 'damage': { const hb = document.querySelector(`[data-hpbox="${e.p}"]`); if (hb) { floatText(hb.getBoundingClientRect(), `-${e.amt}`, 'dmg'); pulse(hb, 'fx-hit'); } setHpDom(e.p, e.hp); break; }
-      case 'finale': { try { if (App.game && ccOn(App.game, e.p)) ccFx(true); } catch (x) {} const hb = document.querySelector(`[data-hpbox="${e.p}"]`); if (hb) { floatText(hb.getBoundingClientRect(), '> 三色()', 'heal'); pulse(hb, 'fx-heal'); } break; }
+      case 'damage': { if (e.p === 1) avPose('hit', 800); const hb = document.querySelector(`[data-hpbox="${e.p}"]`); if (hb) { floatText(hb.getBoundingClientRect(), `-${e.amt}`, 'dmg'); pulse(hb, 'fx-hit'); } setHpDom(e.p, e.hp); break; }
+      case 'finale': { try { if (App.game && ccOn(App.game, e.p)) ccFx(true); } catch (x) {} const hb = document.querySelector(`[data-hpbox="${e.p}"]`); if (hb) { floatText(hb.getBoundingClientRect(), '> 上演()', 'heal'); pulse(hb, 'fx-heal'); } break; }
       case 'heal': { const hb = document.querySelector(`[data-hpbox="${e.p}"]`); if (hb) { floatText(hb.getBoundingClientRect(), `+${e.amt}`, 'heal'); pulse(hb, 'fx-heal'); } setHpDom(e.p, e.hp); break; }
       case 'destroy': { const r = slotRect(e.p, e.slot); ghost(D[e.id], r, e.reason === 'battle' ? 'break' : 'burn', atkOpt(e, D[e.id])); fxImg('fx_break', r, 2.4, 800 * scale); break; }
       case 'banish': { const r = slotRect(e.p, e.slot); if (D[e.id] && D[e.id].sd) { ghost(D[e.id], r, 'sdfade', atkOpt(e, D[e.id])); if (dur > 20) sdFarewell(e, r, scale); if (e.lone && dur > 20) sdHush(); } else ghost(D[e.id], r, 'dust', atkOpt(e, D[e.id])); break; }
@@ -1479,7 +1555,8 @@ async function playFx(evs) {
 preloadRest();
 /* タップで拡大される可能性のある札(手札・盤面など、画面に出ている札)の大きい絵(512px)を、起動直後から裏で先読みする(必要な読み込みが済んでから)(プレビュー版のみ。再描画は起こさない) */
 const _zp = new Set();
-function zoomPrefetch() { if (!globalThis.CARD_MID || App.screen !== 'game' || false) return; let n = 0; globalThis.__ARTPRE = 1; try { for (const el of document.querySelectorAll('.art[data-aid]')) { const k = el.dataset.aid; if (!k || _zp.has(k)) continue; _zp.add(k); void globalThis.CARD_ART[k]; if (++n >= 12) break; } } finally { globalThis.__ARTPRE = 0; } }
+const ZOOM_PREFETCH = false;   // 2026-12-26 軽量化: 512pxは拡大表示のときだけ取得する(画面に出た札の512pxを毎秒先読みしていたのをやめた。拡大した直後は320pxを出しておき、届いたら差し替える)
+function zoomPrefetch() { if (!ZOOM_PREFETCH || !globalThis.CARD_MID || App.screen !== 'game') return; let n = 0; globalThis.__ARTPRE = 1; try { for (const el of document.querySelectorAll('.art[data-aid]')) { const k = el.dataset.aid; if (!k || _zp.has(k)) continue; _zp.add(k); void globalThis.CARD_ART[k]; if (++n >= 12) break; } } finally { globalThis.__ARTPRE = 0; } }
 setInterval(zoomPrefetch, 1000);
 /* 札絵が遅れて届いたとき、開いているモーダル(バインダー・デッキ構築)は作り直さず、絵の無い札だけその場で差し替える(573枚を描き直すと点滅して重い) */
 function artRefresh() { let n = 0; document.querySelectorAll('.dpface[data-fid]').forEach((el) => { if (el.style.backgroundImage) return; const M = globalThis.CARD_MID, k = el.dataset.fid, u = M && k in M ? M[k] : globalThis.CARD_ART && globalThis.CARD_ART[k]; if (!u) return; el.style.backgroundImage = `url(${u})`; el.classList.remove('wait'); n++; });   /* デッキ一覧(あなたのデッキ/相手のデッキ)は、絵が届くたびに描き直さず、その場で差し替える(描き直しがちらつきの原因) */ document.querySelectorAll('.art[data-aid]').forEach((el) => { if (el.style.backgroundImage) return; const T = globalThis.CARD_THUMB, M = globalThis.CARD_MID, k = el.dataset.aid, u = el.closest('.bnd') && T && k in T ? T[k] : M && k in M ? M[k] : globalThis.CARD_ART[k]; if (!u) return; el.style.backgroundImage = `url(${u})`; el.style.backgroundSize = 'cover'; el.style.backgroundPosition = 'center'; el.textContent = ''; el.querySelectorAll('.embimg,.emb').forEach((x) => x.remove()); n++; }); return n; }
@@ -1499,6 +1576,7 @@ function tutIntro(onGo, reshow) {
   const role = (c, name, sub) => h('div', { class: 'tutrole ' + c }, h('b', null, name), h('span', null, sub));
   const ov = h('div', { class: 'tutov', onclick: () => { if (!reshow) close(true); } }, h('div', { class: 'tutbox' },
     h('div', { class: 'tuth' }, '一枚三役カードバトル'),
+    (globalThis.UI_ART && globalThis.UI_ART.intro_hero) ? h('img', { class: 'tuthero', src: globalThis.UI_ART.intro_hero, alt: '1枚のカードが、召喚・呪文・仕掛けの3つに分かれる', draggable: 'false' }) : '',   /* 2026-12-26: 文字だけだとカードゲームだと伝わらないので、絵を1枚(左=召喚の金、中=呪文の青、右=仕掛けの紫。下の3つの枠と同じ並び) */
     h('div', { class: 'tutbig' }, '1枚のカードを、', h('br'), '3通りに使う'),
     h('div', { class: 'tutroles' }, role('M', '召喚', '場に出して戦う'), role('S', '呪文', '1回きりの効果'), role('T', '仕掛け', '伏せて待ち伏せ')),
     h('div', { class: 'tutwin' }, '相手のHPを0にしたら勝ち'),
@@ -1558,7 +1636,7 @@ function tutApply() {
   const q = (sel) => document.querySelectorAll(sel).forEach((e) => e.classList.add('tutglow'));
   if (st === 3) q('.field .card.can'); else if (st === 4) q('.card.target'); else if (st === 5) q('.info .atkbtn'); else if (st === 6 || st === 9) { const id = st === 6 ? '見習い魔導士' : '盾持ちの兵'; document.querySelectorAll('.hand .card').forEach((e) => { if (e.textContent.includes(id)) e.classList.add('tutglow'); }); } else if (st === 7) q('.info .tagbtn.S:not([disabled])'); else if (st === 10) q('.info .tagbtn.T:not([disabled])'); else if (st === 8 || st === 11) q('.actions button.primary:not(.waitbtn)'); else if (st === 0) q(TUT.fixed ? '.hand .card:first-child' : '.hand .card.can'); else if (st === 1) q('.info .tagbtn.M:not([disabled])'); else q('.actions button.primary:not(.waitbtn)');
 }
-globalThis.__W3UI = { TUT, tutIntro, effectLines, artRefresh, App, render, answer, undo, startGame, markTerms, showEffect, playFx, run, colFinish, colS, colOrphans, BG_RULES };   // テスト用フック
+globalThis.__W3UI = { TUT, tutIntro, effectLines, artRefresh, App, render, answer, undo, startGame, markTerms, showEffect, playFx, run, colFinish, colS, colOrphans, BG_RULES, BGL, bgState: () => ({ cur: bgCur, pre: !!bgPreG }) };   // テスト用フック
 /* 港南市(ストーリーのマップ)から来たとき: ?deck=<相手のデッキID>&story=<相手のid>&back=<戻り先URL>
  * - 相手デッキを指定し、収集(ストーリー)モードで即対戦。自分のデッキは、持っているカードで組めていればそのまま、組めなければ最初の「始まりの国」。
  * - 終わったら「マップへ戻る」で back に ?result=win|lose&npc=<id> を付けて戻る(中断は result なし)。 */
