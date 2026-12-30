@@ -813,3 +813,12 @@ html,body{overflow-x:clip}
 .btnskin .info.hasthumb .tagbtn.M{border-image-source:var(--bi-summon)}.btnskin .info.hasthumb .tagbtn.S{border-image-source:var(--bi-spell)}.btnskin .info.hasthumb .tagbtn.T{border-image-source:var(--bi-trap)}
 .btnskin .info.hasthumb .tagbtn:active:not(:disabled){filter:brightness(.85)}
 .btnskin .info.hasthumb .tagbtn:disabled{filter:grayscale(.8) brightness(.75);opacity:.5}
+
+/* 2026-12-29 神を超える写身: 写した相手の絵を、鏡写し(左右反転)＋銀色がかった色で見せる */
+.card .art.mimicart{transform:scaleX(-1);filter:saturate(.35) brightness(1.08) contrast(1.12) hue-rotate(200deg)}
+
+/* 2026-12-30 相手モンスターへの「攻撃」ボタン: 選んだ相手の札の上に重ねる(ダイレクトアタックのボタンと同じ「相手の場」) */
+.fieldwrap button.tgbtn{position:absolute;top:50%;transform:translate(-50%,-50%);z-index:6;margin:0;padding:11px 6px;font-size:15px;border-radius:11px;white-space:nowrap;box-shadow:0 0 0 2px #ffd0d4 inset,0 4px 16px #ff3b4e99}
+.fieldwrap button.tgbtn:not(:disabled){animation:beatRedC 1.8s ease-in-out infinite}
+.fieldwrap button.tgbtn:active{animation:none}
+@media (prefers-reduced-motion:reduce){.fieldwrap button.tgbtn:not(:disabled){animation:none}}

@@ -57,5 +57,17 @@ def({ id: 'bsbeast', name: '飢えた猛獣', atk: 150,
 def({ id: 'bscage', name: '檻の番人', atk: 100,
   monster: R({ text: HEAD + '効果はない。' }), magic: chainMagic(), trap: negAtk() });
 
+/* 2026-12-29 専用エクストラ(仮・アルファさん案): 墓地の狂乱の下級を2体まで起こす。起こされた札は攻撃力0になり、その戦闘では持ち主は戦闘ダメージを受けない。
+   狙い: ATK0の狂戦士は必ず攻撃して倒れる → 倒れたときの効果(ダメージ・ドロー・回収・蘇生)だけを、痛手なしで使う。 */
+raw.push({ id: 'xbshorde', name: '止まらぬ戦列', theme: '狂', atk: 200, n: {}, extra: { theme: '狂', n: 2 },
+  monster: { kind: 'revive', text: '【合成: 狂乱の下級2体】\n合成召喚時：自分の墓地の狂乱の下級を2体まで場に出す。その攻撃力は0になり、その召喚体の戦闘では、自分は戦闘ダメージを受けない。',
+    on: { SUMMON: (g, m, ev) => ev.mon === m && ev.from === 'extra' },
+    resolve: (g, c) => { const p = c.player; for (let k = 0; k < 2; k++) { if (!g.canSummon(p) || g.graveDenied(p) || g.graveLimited(p)) break; const l = U(g.p[p].grave.filter((i) => RG(i) && g.revivable(i))); if (!l.length) break;
+      const t = l.length === 1 ? l[0] : g.pick(p, 'card', `起こす狂乱の札を選択(${k + 1}/2)`, l); if (!t) break; const m = g.reviveInst(p, t); if (m) { const a = g.atk(m); if (a > 0) g.addMod(m, -a, true); m.noBD = true; g.stat('bsHorde', p); g.logOn && g.L(`${m.def.name} が起こされた(攻撃力0・この札の戦闘では戦闘ダメージを受けない)`); } } g.flush(); } },
+  magic: { kind: 'none', text: '効果なし。', can: () => false, resolve: () => {} }, trap: { kind: 'none', trig: 'summon', text: '効果なし。', cond: () => false, resolve: () => {} } });
+/* 2026-12-29 専用エクストラ2枚目(仮・アルファさん案): 蘇生はしない。場にいる間、狂乱の下級の攻撃力を上げる。 */
+raw.push({ id: 'xbsorder', name: '鳴りやまぬ号令', theme: '狂', atk: 150, n: {}, extra: { theme: '狂', n: 2 },
+  monster: { kind: 'static', aura: (g, m, f) => (m.def.theme === '狂' && !m.def.extra ? 100 : 0), text: '【合成: 狂乱の下級2体】\nこのカードが場にあるかぎり、自分の狂乱の下級の攻撃力は+100される。' },
+  magic: { kind: 'none', text: '効果なし。', can: () => false, resolve: () => {} }, trap: { kind: 'none', trig: 'summon', text: '効果なし。', cond: () => false, resolve: () => {} } });
 W3.BS_DEFS = raw; W3.BS_IDS = raw.map((d) => d.id); W3.BS_MAIN = raw.filter((d) => !d.extra).map((d) => d.id);
 })();

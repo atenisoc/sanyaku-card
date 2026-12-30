@@ -186,6 +186,7 @@ class Game {
     this.p[p].hp -= amt; this.fx({ t: 'damage', p, amt, hp: this.p[p].hp }); this.logOn && this.L(`${this.nm(p)} はHPを${amt}支払った (HP ${this.p[p].hp})`); return amt;
   }
   bdamage(p, amt, atk, tgt) {   // 戦闘ダメージ(v3.9 終戦の抵抗軍: 決死の防衛=抵抗軍の召喚体が戦闘しているとき、その持ち主が受ける戦闘ダメージは0)
+    if ((atk && atk.owner === p && atk.noBD) || (tgt && tgt.owner === p && tgt.noBD)) { this.stat('noBD', p, amt); return 0; }   // 2026-12-29 止まらぬ戦列(仮): 起こされた狂戦士の戦闘では、持ち主は戦闘ダメージを受けない
     if (amt > 0 && ((atk && atk.owner === p && !atk.ctrl && atk.def.monster.imGuard && this.imMatch(atk, tgt)) || (tgt && tgt.owner === p && !tgt.ctrl && tgt.def.monster.imGuard && this.imMatch(tgt, atk)))) { this.stat('imGuard', p, amt); return 0; }   // v3.25 透明な防衛膜: 抗体一致の相手との戦闘で、持ち主が受ける戦闘ダメージは0
     if ((atk && atk.owner !== p && !atk.ctrl && atk.def.monster.noDeal) || (tgt && tgt.owner !== p && !tgt.ctrl && tgt.def.monster.noDeal)) return 0;   // v3.32 防疫の大盾: 戦闘で相手に戦闘ダメージを与えない
     if ((atk && atk.noBdT === this.turn && atk.owner === p) || (tgt && tgt.noBdT === this.turn && tgt.owner === p)) return 0;
@@ -243,6 +244,8 @@ class Game {
     if (inst.def.n && inst.def.n.bguard) m.bguard = inst.def.n.bguard;   // 戦闘破壊を防ぐ回数(三神竜)
     if (from === 'grave' && inst.def.rb) { inst.rbN = (inst.rbN || 0) + 1; this.stat('rbReboot', p); }   // v3.35 再起動の継承機: 墓地から戻るたびに強くなる(カード個体に数を持つ)
     inst.zone = 'field'; this.p[p].field.push(m); this.p[p].summons++;
+    if (inst.def.monster.mimic && inst.def.monster.mimic.def === 'snap') { const F = this.p[1 - p].field; const top = F.reduce((x, y) => Math.max(x, this.atk(y)), 0); const src = F.find((y) => this.atk(y) === top); if (src) { m.mimicOf = src.def.artId || src.def.id; this.logOn && this.L(`  超越模倣: ${inst.def.name} が ${src.def.name} を写す(ATK${top + 10})`); } this.addMod(m, top + 10, true); this.stat('mimic', p); this.stat('mimicTgt', p, top); }   // 2026-12-29 神を超える写身: 場に出たときの、相手の場で最も高いATK+10で固定(戦闘のたびに写す方式から変更)
+    if (inst.def.atk > (this.p[p].topSum || 0)) this.p[p].topSum = inst.def.atk;   // 2026-12-28 この対戦で召喚した中で最も高い「元々の攻撃力」(あなたとの思い出(仮)が相手側の値を読む)
     if (this.p[p].summons > this.st.maxSummons[p]) this.st.maxSummons[p] = this.p[p].summons;
     this.logOn && this.L(`${this.nm(p)}：${inst.def.name}を${how === 'normal' ? '召喚' : '特殊召喚'}(${from}→場, ATK${this.atk(m)})`);
     this.lastAct[p] = m.def.id;   // 結果画面の「最後に行動したモンスター」用
@@ -266,6 +269,7 @@ class Game {
     if (reason === 'effect' && this.immune(m)) { this.logOn && this.L(`${m.def.name} は効果では破壊されない`); return false; }
     if (reason === 'effect' && m.guard > 0) { m.guard--; this.stat('guardUsed', m.owner); this.fx({ t: 'guard', p: m.owner, slot: m.slot, id: m.def.id }); this.logOn && this.L(`${m.def.name} は効果破壊耐性で破壊を免れた(残り${m.guard}回)`); return false; }   // v1.7: 効果破壊を1回防ぐ(素材ボーナス/固有)
     if (reason === 'battle' && (m.bimm === this.turn || (m.bimmTo != null && m.bimmTo >= this.turn) || (m.hsShield != null && m.hsShield >= this.turn) || (this.active === m.owner && this.p[m.owner].field.some((x) => !x.ctrl && x.def.monster.bImmOwn)) || (!m.ctrl && m.def.monster.bImmIf && m.def.monster.bImmIf(this, m))))   /* bImmIf: 条件つきの戦闘破壊耐性(Zero の無手の極み) */ { this.stat('bimmUsed', m.owner); this.fx({ t: 'guard', p: m.owner, slot: m.slot, id: m.def.id }); this.logOn && this.L(`${m.def.name} は戦闘では破壊されない`); return false; }   // v3.22 不滅の誓約者: 戦闘破壊だけを防ぐ(ダメージ・効果破壊は別)
+    if (reason === 'battle' && !m.ctrl && m.def.monster.bOnce && m.bOnceT !== this.turn) { m.bOnceT = this.turn; this.stat('bOnceUsed', m.owner); this.fx({ t: 'guard', p: m.owner, slot: m.slot, id: m.def.id }); this.logOn && this.L(`${m.def.name} は戦闘で破壊されなかった(1ターンに1度)`); return false; }   // 2026-12-28 bOnce: 1ターンに1度だけ戦闘破壊を防ぐ(毎ターン戻る)
     if (reason === 'battle' && m.bguard > 0) { m.bguard--; this.stat('bguardUsed', m.owner); this.fx({ t: 'guard', p: m.owner, slot: m.slot, id: m.def.id }); this.logOn && this.L(`${m.def.name} は戦闘で破壊されなかった(残り${m.bguard}回)`); return false; }
     if (this.patchSave(m, reason)) return false;   // v2.0 緊急パッチ: 伏せてあれば、電力を払って破壊を防ぐ
     if (m.def.extra && m.def.extra.kg) this.stat('kgLost', m.owner);   // v3.9 測定: 進化の途中で破壊された
@@ -402,12 +406,16 @@ class Game {
     if (c === 'M' && d.post && inst.retTurn === this.turn) return '【再生成】で戻したカードは、このターンはもう一度召喚できません(次の自分のターンから)';   // v3.21 漂流郵便局: 戻したカードの出し直しは次のターンから
     if (c === 'M' && d.sumCond && d.sumWhy && d.sumCond(this, p)) return typeof d.sumWhy === 'function' ? d.sumWhy(this, p) : d.sumWhy;   // v3.36 世界の監査役: 場に出せるのは3体まで
     if (c === 'M') { if (P.field.length >= CFG.MAXMON) return `場がいっぱいです(${CFG.MAXMON}体まで)`; if (P.summons >= this.summonCap(p)) return '今ターンはこれ以上召喚できません(相手の効果)'; if (P.noSum === this.turn) return '今ターンはこれ以上召喚できません(終戦協定)'; return ''; }
+    if (c === 'T' && d.trap.kind === 'none') return 'このカードは仕掛けとしては使えません';
+    if (c === 'T' && this.phase === 'set' && d.setCond && d.setCond(this, p)) return d.setWhy || '今は伏せられません';
     if (c === 'T') return this.phase === 'set' ? '' : '仕掛けは「仕掛けの配置」フェイズに伏せます';
     return this.magicWhy(p, inst);
   }
   magicWhy(p, inst) {
     const e = inst.def.magic, P = this.p[p], ctx = { player: p, src: inst, def: inst.def };
     if (!e) return '';
+    if (e.kind === 'none') return 'このカードは呪文としては使えません';
+    if (this.ownStatic(p, 'selfLock')) return '自分の場の「' + (this.p[p].field.find((m) => !m.ctrl && m.def.monster.static && m.def.monster.static.selfLock) || { def: { name: '' } }).def.name + '」がいる間、呪文は発動できません';
     try { if (e.target && !e.target(this, ctx).length) return '対象にできるカードがありません'; } catch (er) { /* 判定できない */ }
     let ok = true; try { ok = !e.can || !!e.can(this, ctx); } catch (er) { return ''; }
     if (ok) return '';
@@ -423,6 +431,7 @@ class Game {
   }
   magicUsable(p, inst) {
     const e = inst.def.magic; const ctx = { player: p, src: inst, def: inst.def };
+    if (this.ownStatic(p, 'selfLock')) return false;   // 2026-12-28 沈黙の巨像(仮): 場にいる間、自分は呪文・仕掛けを発動できない
     if (e.target && !e.target(this, ctx).length) return false;
     return !e.can || !!e.can(this, ctx);
   }
@@ -470,7 +479,8 @@ class Game {
   }
   eligibleTraps(who, ev, chain) {
     const P = this.p[who], top = chain[chain.length - 1], res = [];
-    if (P.trapLock === this.turn) return res;   // v3.9 強襲支援機: このターン、仕掛けを発動できない
+    if (P.trapLock === this.turn) return res;
+    if (this.ownStatic(who, 'selfLock')) return res;   // 沈黙の巨像(仮)   // v3.9 強襲支援機: このターン、仕掛けを発動できない
     const key = { SUMMON: 'summon', ATTACK: 'attack', DESTROYED: 'destroyed' }[ev.type];
     for (const t of P.traps) {
       if (t.setTurn >= this.turn) continue;            // セットした次のターン以降のみ
@@ -576,7 +586,7 @@ class Game {
       if (this.canSummon(a) && !(inst.def.post && inst.retTurn === this.turn) && (!inst.def.bsum || this.bsumCands(a, inst).length) && !(inst.def.sumCond && inst.def.sumCond(this, a))) opts.push({ act: 'summon', inst, label: inst.def.bsum ? `${inst.def.name}を召喚(${this.bsumName(inst)}を除外)` : `${inst.def.name}を召喚` });   // v3.21 漂流郵便局: 帰便したカードは同じターンに召喚し直せない
       if (this.magicUsable(a, inst) && (this.castN[a][inst.def.id] || 0) < 4) opts.push({ act: 'magic', inst, label: `${inst.def.name}を魔法として発動` });
     }
-    for (const inst of P.extra.concat(P.hand.filter((i) => i.def.god))) { const k = this.fusionCheck(a, inst); const xx = inst.def.extra || inst.def.god; if (k.ok) opts.push({ act: 'fusion', inst, cands: k.cands, need: xx.n, label: xx.bsum ? `${inst.def.name}を召喚(${this.bsumName(inst)}を除外)` : `${inst.def.name}を${inst.def.god ? '神降臨' : '合成召喚'}(素材${xx.n}体${(xx.need || []).length ? '・' + xx.need.map((id) => this.defs[id].name).join('・') + '必須' : ''})` }); }
+    for (const inst of P.extra.concat(P.hand.filter((i) => i.def.god))) { const k = this.fusionCheck(a, inst); const xx = inst.def.extra || inst.def.god; if (k.ok) opts.push({ act: 'fusion', inst, cands: k.cands, need: xx.n, label: xx.costLabel ? `${inst.def.name}を合成召喚(${xx.costLabel})` : xx.bsum ? `${inst.def.name}を召喚(${this.bsumName(inst)}を除外)` : `${inst.def.name}を${inst.def.god ? '神降臨' : '合成召喚'}(素材${xx.n}体${(xx.need || []).length ? '・' + xx.need.map((id) => this.defs[id].name).join('・') + '必須' : ''})` }); }
     for (const m of P.field) {   // v2.5 起動能力: 場にいる自分のモンスターの、自分ターンに1回の能力(養分を払うものがある)
       const ab = !m.ctrl && m.def.monster.ability; if (!ab || (m.abTurn === this.turn && !ab.multi)) continue; if (ab.cost && !this.hasNut(a, ab.cost)) continue; if (ab.can && !ab.can(this, m)) continue;
       opts.push({ act: 'ability', mon: m, cost: ab.cost || 0, label: `${m.def.name}の能力${ab.cost ? '(養分' + ab.cost + ')' : ''}: ${ab.label}` });
@@ -664,14 +674,16 @@ class Game {
     if (x.handLow) { const hl = this.p[a].hand.filter((i) => i.def.ann && !i.def.extra); const hi = hl.length === 1 ? 0 : this.choose(a, { type: 'pick', hint: 'discard', label: '素材にする手札の殲滅下級を選択', options: hl.map((i) => ({ item: i, label: i.def.name })) }); const hx = hl[hi]; if (hx) { this.move(hx, 'grave'); this.logOn && this.L(`${hx.def.name} を手札から素材として墓地へ`); } }   // v3.9 殲滅機竜零: 手札の下級1枚も素材
     if (x.hsLast) { for (const m of mats) this.banishMon(m); for (const h of globalThis.W3.HS_HEROES) { const hi = this.p[a].grave.find((i) => i.def.id === h); if (hi) this.banishInst(hi); } }   // 継承機も墓地の英雄5種も「除外」(墓地へは行かない)
     else for (const m of mats) this.sendCost(m);
+    if (x.payFn) x.payFn(this, a);   // 2026-12-29 場以外で払う素材(頁を重ねる者: 墓地のAI下級2体を除外)
     if (x.payLP) this.payLP(a, x.payLP);
     this.use(inst.id, 0, a); inst.lastUse = 'monster'; this.st.fusion[a]++; (this.st.firstFus || (this.st.firstFus = [0, 0]))[a] = this.st.firstFus[a] || this.turn; if (x.once) this.p[a].fusedOnce = { t: this.turn };
-    this.logOn && this.L(`${this.nm(a)}：${inst.def.name}を合成召喚(素材: ${mats.map((m) => m.def.name).join('・')})`);
+    this.logOn && this.L(`${this.nm(a)}：${inst.def.name}を合成召喚(素材: ${mats.length ? mats.map((m) => m.def.name).join('・') : (x.costLabel || 'なし')})`);
     this.fx({ t: 'fusion', p: a, mats: mats.map((m) => ({ slot: m.slot, id: m.def.id })), id: inst.id, once: !!x.once, to: (() => { const u = new Set(this.p[a].field.map((y) => y.slot)); let k = 0; while (u.has(k)) k++; return k; })() });   // to: 召喚される枠(summonと同じ決め方)
     if (x.zeroMat) inst.zN = mats.length;   // v3.39 飛来するAI: 素材にしたATK0の数(ATK=数×100)
     const nm = this.summon(a, inst, 'special');
     if (nm) this.fx({ t: 'fusionAnn', p: a, id: inst.id, mats: matDefs.map((d) => d.id), god: !!inst.def.god });   // 合成召喚・神降臨の発表: 素材を送り、場に召喚された後に、画面の中央に出してタップで進める(そのあとに召喚時効果の表示)
     if (nm) this.applyMatBonus(a, nm, matDefs, matInsts);
+    if (nm) nm.mats = matInsts;   // 2026-12-29 素材にした札の控え(瓶の中の小さな者たち: 【分解】で素材を戻す)
     if (nm && inst.def.rs) this.stat('rsx_' + inst.def.id, a);   // v3.9 終戦の抵抗軍: エクストラの合成召喚の測定
     if (nm) this.stat('fx_' + inst.def.id, a);   // 測定: エクストラの合成召喚の回数(全カード共通)
     if (nm && inst.def.nc) this.stat('ncx_' + inst.def.id, a);   // v3.9 ネクロマンシー: エクストラの合成召喚の測定
@@ -714,9 +726,9 @@ class Game {
     }
   }
   /* v3.2 超越模倣: 模倣持ち(def.monster.mimic)が戦闘するとき、戦闘相手の現在ATK+10として計算する。条件: min=相手のATKがその値以上 / solo=相手の場の召喚体が1体だけ。支配中の召喚体は模倣できない。 */
-  mimicAtk(m, other) { const d = m.def.monster.mimic; if (!d || m.ctrl) return null; const oa = this.atk(other); if (d.min != null && oa < d.min) return null; if (d.solo && this.p[other.owner].field.length !== 1) return null; return oa + 10; }
+  mimicAtk(m, other, isDef) { const d = m.def.monster.mimic; if (!d || m.ctrl) return null; const oa = this.atk(other); if (d.def === 'snap') return null; if (isDef && d.def === 'none') return null; if (isDef && d.def === 'tie') return oa; if (d.min != null && oa < d.min) return null; if (d.solo && this.p[other.owner].field.length !== 1) return null; return oa + 10; }
   /* 戦闘の計算に使うATKの予測 [攻撃側, 守備側](模倣を反映)。COMの判断が、実際の戦闘と同じ数字で行えるようにする */
-  battleAtks(atk, tgt) { let a1 = this.atk(atk), a2 = this.atk(tgt); const m1 = this.mimicAtk(atk, tgt), m2 = this.mimicAtk(tgt, atk); if (m1 != null && m2 == null) a1 = m1; else if (m2 != null && m1 == null) a2 = m2; return [a1, a2]; }
+  battleAtks(atk, tgt) { let a1 = this.atk(atk), a2 = this.atk(tgt); const m1 = this.mimicAtk(atk, tgt), m2 = this.mimicAtk(tgt, atk, true); if (m1 != null && m2 == null) a1 = m1; else if (m2 != null && m1 == null) a2 = m2; return [a1, a2]; }
   /* v3.10 死者の徴兵: 屍の使役者(def.ncGuard)は、同じ持ち主の場に死者の兵(nctoken)が1体でもいる間、攻撃の対象にならない(攻撃先の縛り)。
    * ダイレクトアタックは元から、相手の場が空のときだけなので、使役者本人への攻撃もトークンを倒すまでできない。効果の対象指定には働かない。 */
   ncShield(t) { return !!(t && t.def.ncGuard && !t.ctrl && this.p[t.owner].field.some((x) => x.def.id === 'nctoken' && !x.ctrl)); }
@@ -753,6 +765,7 @@ class Game {
       if (!O.field.length && m.exOnly !== this.turn) opts.push({ act: 'attack', attacker: m, target: null, label: `${m.def.name}でダイレクトアタック` });
       else for (const t of O.field) if (!this.ncShield(t) && (!taunt.length || m.ctrl || t.def.monster.taunt) && (!m.def.monster.hunt || m.ctrl || this.atk(t) === maxO) && (!m.def.monster.huntLow || m.ctrl || this.atk(t) === minO) && (!m.ctrl || m.ctrl.perm || this.atk(m) > this.atk(t))) opts.push(   // 支配中の召喚体は、確実に倒せる相手にしか攻撃できない(殴らせて持ち主の墓地へ送る使い方を防ぐ)
         { act: 'attack', attacker: m, target: t, label: `${m.def.name}で${t.def.name}を攻撃` });
+      if (O.field.length && m.exOnly !== this.turn && this.lowDirect(m)) opts.push({ act: 'attack', attacker: m, target: null, label: `${m.def.name}でダイレクトアタック(抜け道)` });   // 2026-12-28 抜け道の案内人(仮): 元々のATK100以下は、相手に召喚体がいても直接攻撃を選べる
     }
     if (this.p[a].rageFree !== this.turn && opts.some((o) => o.attacker && o.attacker.def.monster.rage && !o.attacker.ctrl)) return opts;   // v3.32 【狂乱】: 攻撃できる狂乱の召喚体が残っているあいだは、攻撃フェイズを終えられない(強制)
     if (opts.some((o) => o.attacker && o.attacker.def.monster.annAll && !o.attacker.ctrl)) return opts;   // 殲滅命令: 攻撃できる敵が残っているあいだは、攻撃フェイズを終えられない(強制)
@@ -813,15 +826,15 @@ class Game {
     if (ev.negated || !atk.onField || atk.owner !== a) { if (ev.negated && firstAtk && atk.def.theme === '閃') this.stat('ikNeg', a); this.logOn && this.L('  攻撃は無効/中断された'); return; }
     if (ev.redirect && ev.redirect.onField && ev.redirect.owner === atk.owner && ev.redirect !== atk) { tgt = ev.redirect; friendly = true; this.logOn && this.L(`  攻撃対象が ${tgt.def.name} に変えられた(同士討ち・プレイヤーへのダメージなし)`); }
     if (tgt && !tgt.onField) { this.logOn && this.L('  攻撃対象が消失し攻撃は中断'); return; }
-    if (!tgt && O.field.length && !((atk.def.monster.annDirect || atk.def.monster.directAtk) && !atk.ctrl)) { this.logOn && this.L('  相手の場が変化し攻撃は中断'); return; }   // 殲滅機竜零: 全員に攻撃したあとの直接攻撃は、敵が残っていても成立する
+    if (!tgt && O.field.length && !((atk.def.monster.annDirect || atk.def.monster.directAtk) && !atk.ctrl) && !this.lowDirect(atk)) { this.logOn && this.L('  相手の場が変化し攻撃は中断'); return; }   // 殲滅機竜零: 全員に攻撃したあとの直接攻撃は、敵が残っていても成立する
     if (tgt && atk.def.monster.bombStrike && !atk.ctrl && !tgt.bomb && !this.immune(tgt)) { this.bombStrike(a, atk, tgt); this.flush(); return; }   // v3.24 巨星の最期: 一撃目=戦闘の代わりに爆装を施して自壊する(戦闘ダメージ・戦闘破壊なし)
     if (firstAtk && atk.def.monster.onFirst) atk.def.monster.onFirst(this, atk, tgt);   // v3.9 最初の攻撃の戦闘の直前の効果(心眼の剣士)
     const sk = atk.def.monster.statKey; if (sk && atk.def.monster.selfBonus && atk.def.monster.selfBonus(this, atk) > 0) this.stat(sk, a);   // 測定用: 動的ATKが上がった状態での攻撃(ダイレクト含む)
     if (!tgt) { if (atk.ctrl) this.stat('ctlDmg', a, halve(this.atk(atk))); const dealt = this.damage(1 - a, this.directCut(1 - a, halve(this.atk(atk)))); if (dealt > 0 && atk.def.pawn) this.promote(a, atk); return; }
     let a1 = this.atk(atk), a2 = this.atk(tgt);
-    { const m1 = this.mimicAtk(atk, tgt), m2 = this.mimicAtk(tgt, atk);   // v3.2 神を超える写身: 戦闘の計算だけ、相手の現在ATK+10になる(永続の強化ではない。戦闘が終われば元のATK)
-      if (m1 != null && m2 == null) { a1 = m1; this.stat('mimic', a); this.stat('mimicTgt', a, a2); this.logOn && this.L(`  超越模倣: ${atk.def.name} のATKが ${a1} になる`); }
-      else if (m2 != null && m1 == null) { a2 = m2; this.stat('mimic', 1 - a); this.stat('mimicTgt', 1 - a, a1); this.logOn && this.L(`  超越模倣: ${tgt.def.name} のATKが ${a2} になる`); } }
+    { const m1 = this.mimicAtk(atk, tgt), m2 = this.mimicAtk(tgt, atk, true);   // v3.2 神を超える写身: 戦闘の計算だけ、相手の現在ATK+10になる(永続の強化ではない。戦闘が終われば元のATK)
+      if (m1 != null && m2 == null) { a1 = m1; this.fx({ t: 'mimic', uid: atk.uid, v: a1, p: atk.owner, slot: atk.slot }); this.stat('mimic', a); this.stat('mimicTgt', a, a2); this.logOn && this.L(`  超越模倣: ${atk.def.name} のATKが ${a1} になる`); }
+      else if (m2 != null && m1 == null) { a2 = m2; this.fx({ t: 'mimic', uid: tgt.uid, v: a2, p: tgt.owner, slot: tgt.slot }); this.stat('mimic', 1 - a); this.stat('mimicTgt', 1 - a, a1); this.logOn && this.L(`  超越模倣: ${tgt.def.name} のATKが ${a2} になる`); } }
     { const i1 = this.imBonus(atk, tgt), i2 = this.imBonus(tgt, atk); if (i1) { a1 += i1; this.stat('imBonus', a); this.logOn && this.L(`  抗体一致: ${atk.def.name} のATK+${i1}`); } if (i2) { a2 += i2; this.stat('imBonus', 1 - a); this.logOn && this.L(`  抗体一致: ${tgt.def.name} のATK+${i2}`); } }   // v3.25 免疫の記憶: 抗体一致の相手との戦闘だけ、ATKが上がる
     this.logOn && this.L(`  戦闘: ${a1} vs ${a2}`);
     this._bTgt = friendly ? null : tgt;   // 監査役の解析: 戦闘で破壊された側の仕掛けが「戦った相手」を知るため(DESTROYED の vs。攻守どちらで倒されても入る)
@@ -962,6 +975,7 @@ class Game {
     this.move(inst, 'extra'); this.stat('queenBack', p); this.logOn && this.L(`${this.nm(p)}：${inst.def.name}がエクストラデッキに戻った`); return true;
   }
   /* ---------- v2.3 伏魔迷城 ---------- */
+  lowDirect(m) { return !m.ctrl && m.def.atk <= 100 && (m.lowDirT === this.turn || this.ownStatic(m.owner, 'lowDirect')); }   // 2026-12-28 元々のATK100以下に直接攻撃を与える効果(場の案内人 / 呪文でこのターンだけ)
   directCut(p, amt) {   // 相手の攻撃で受けるダメージ(直接攻撃・戦闘ダメージ)を軽減する札(相手ターンに1回)。軽減は札ごとの directCut(g, m) の値。直接攻撃は場にモンスターがいないときだけなので、場にいる札のための効果としては戦闘ダメージにも働かせる
     for (const m of this.p[p].field) {
       const f = !m.ctrl && m.def.monster.directCut; if (!f || this.limitUsed(p, 'dcut') >= 1) continue;
@@ -998,7 +1012,7 @@ class Game {
   setTrap(a, inst) { this.stat('trapSet', a); this.stageAdd(a, 'T'); this.fx({ t: 'trapset', p: a }); this.detach(inst); inst.zone = 'trap'; this.p[a].traps.push({ inst, setTurn: this.turn }); this.use(inst.id, 2, a); this.logOn && this.L(`${this.nm(a)}：カードを罠としてセット`); }
   setPhase(a) {
     for (let k = 0; k < 60; k++) {
-      const opts = uniqById(this.p[a].hand.filter((i) => !i.def.god && i.def.trap.kind !== 'none')).map((inst) => ({ act: 'setTrap', inst, label: `${inst.def.name}を罠としてセット` }));
+      const opts = uniqById(this.p[a].hand.filter((i) => !i.def.god && i.def.trap.kind !== 'none' && !(i.def.setCond && i.def.setCond(this, a)))).map((inst) => ({ act: 'setTrap', inst, label: `${inst.def.name}を罠としてセット` }));
       if (!opts.length && !this.confirmEnd[a]) break;
       opts.push({ act: 'end', label: '罠配置フェイズ終了' });
       const o = opts[this.choose(a, { type: 'set', options: opts })];

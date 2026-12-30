@@ -1,7 +1,8 @@
 /* 神を超える写身 (コピーキャット) (v3.2): 自分の強さは持たない。戦闘のとき、相手の現在ATK+10になって倒す、対大型エースのデッキ。
  * エース(ccace, ATK0, 最大3枚) + 下級8種 + エクストラ5種。元の定義には手を入れない(opts.copycat)。
  * 超越模倣(engine.mimicAtk): 戦闘の計算のときだけ、自身のATKが戦闘相手の現在ATK+10になる(攻撃するときも、攻撃されるときも)。コピーするのはATKだけ。永続の強化ではなく、戦闘が終われば元のATK。
- *   戦闘破壊耐性・効果耐性は通常どおり有効。ダイレクトアタックは基本ATK0のまま。ATK上限400は無視(計算だけ)。 */
+ *   戦闘破壊耐性・効果耐性は通常どおり有効。ダイレクトアタックは基本ATK0のまま。ATK上限400は無視(計算だけ)。
+ * 2026-12-29: エース(ccace)だけ方式を変更。場に出たとき、相手の場で最も高いATK+10で固定(mimic.def='snap'・engine.summon)。写した相手の絵で表示(m.mimicOf)。エクストラの2枚(min/solo)は従来の戦闘時+10のまま。 */
 (function () {
 'use strict';
 const W3 = (globalThis.W3 = globalThis.W3 || {});
@@ -22,8 +23,8 @@ const salv = (g, c) => g.salvageInst(c.player, c.target);
 
 /* ===== エース ===== */
 def({ id: 'ccace', name: '神を超える写身', atk: 0, ace: true, n: { down: 50, tDown: 100 },
-  monster: { kind: 'static', mimic: {},
-    text: '【超越模倣】このカードが相手の召喚体と戦闘するとき(攻撃するときも、攻撃されるときも)、戦闘の計算のときだけ、このカードのATKが戦闘相手の現在ATK+10になる。(ATKだけを写す。効果や耐性は写さない。戦闘が終われば元のATK0)\n【空虚の本性】ダイレクトアタックのときは、基本ATK0のまま(ダメージなし)。' },
+  monster: { kind: 'static', mimic: { def: 'snap' },   // 2026-12-29 戦闘のたびに相手+10(受けでも勝つ)が強すぎたため、「場に出たときの相手の最高ATK+10で固定」へ
+    text: '【超越模倣】このカードが場に出たとき、相手の場でATKが最も高い召喚体のATK+10が、このカードのATKになる。(その時点の値で固定。あとから出た、より強い相手には負ける。相手の場が空なら10)\n(ATKだけを写す。効果や耐性は写さない。墓地から戻ったときは、そのときの相手で決まり直す)' },
   magic: { kind: 'debuff', text: '相手のモンスター1体のATKを永続-50する。', hint: 'debuff', target: (g, c) => foe(g, c), resolve: (g, c) => g.addMod(c.target, -c.def.n.down, true) },
   trap: { kind: 'debuff', trig: 'attack', text: '相手の攻撃宣言時：攻撃してきたモンスターのATKをこのターン-100する。', cond: (g, c) => oppAtk(c) && c.ev.attacker.onField, resolve: (g, c) => g.addMod(c.ev.attacker, -c.def.n.tDown, false) } });
 

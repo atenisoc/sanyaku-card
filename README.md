@@ -25,7 +25,7 @@
 | `src/ai.js` | CPUの思考と、デッキの一覧 |
 | `ui/` | 画面(`ui.js`・`style.css`)と、1ファイルにまとめるビルド(`build.js`) |
 | `ui/art/` | 絵(入門デッキ・チュートリアル・枠・ボタン・背景) |
-| `test/run_tests.js` | 自動テスト(1,032件。結果は `out/test_results.json`) |
+| `test/run_tests.js` | 自動テスト(1,051件。結果は `out/test_results.json`) |
 | `sim/stress.js` | 全デッキ総当たりの安全性テスト(例外・終わらない対戦・リプレイのずれを検出) |
 | `tools/` | 登録もれの検査(`check_registry.js`)、カード番号の採番(`assign_numbers.js`)、絵の変換(`make_art.py`・`make_derivs.py`) |
 | `AGENTS.md`・`docs/EXTENDING.ja.md` | 生成AIと一緒に拡張するための決まりごとと手順 |

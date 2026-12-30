@@ -53,7 +53,7 @@ const NEW = {
     trap: { text: '相手が魔法を発動した時：手札1枚を捨てて、カードを1枚ドローする。', cond: (g, c) => c.link.kind === 'magic' && g.p[c.player].hand.length >= 1,
       resolve: (g, c) => { if (!g.p[c.player].hand.length) return; g.discard(c.player, 1); g.draw(c.player, 1); } } },
   chainer: { atk: 150 }, echo: { atk: 150, retired: true },
-  wither: { n: { mDown: 100 }, monster: { text: '攻撃宣言時：攻撃対象のモンスターのATKを永続-100。' } },
+  wither: { atk: 150, n: { mDown: 100, tDown: 200 }, monster: { text: '攻撃宣言時：攻撃対象のモンスターのATKを永続-100。' }, trap: { text: '相手の攻撃宣言時：攻撃モンスターのATKをこのターン-200。' } },   // 2026-12-30 No.039 衰弱の魔剣士: ATK200→150、仕掛け-250→-200(アルファさん: 強い)
   voidlibrarian: { atk: 50, n: { sMill: 5 }, magic: { text: '相手の山札の上から5枚を墓地へ送る。' } },
   oblivion: { atk: 50 },
   endpriest: { n: { sMill: 4 }, magic: { text: '相手の山札の上から4枚を墓地へ送る。' } },

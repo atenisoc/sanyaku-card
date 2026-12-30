@@ -1642,11 +1642,11 @@ const GC = (o = {}) => G(Object.assign({ cards: CT32, deck0: ccDeck(), deck1: cc
 const foeAt32 = (g, atk) => { const m = put(g, 1, 'dummy', 'field'); g.addMod(m, atk - CT32.dummy.atk, true); return m; };
 const battle = (g, atk, tgt) => { g.active = 0; atk.attacked = false; atk.attackN = 0; g.attack(0, atk, tgt); g.flush(); };
 C32('エース: ATK0・3用途・耐性なし。下級8種・エクストラ5種。v3.1には入らない。デッキ30枚・エクストラ5種', () => { const d = B32.map.ccace; eq(d.atk, 0); ok(d.monster.text && d.magic.text && d.trap.text); ok(!d.monster.static); eq(W3.COPYCAT_MAIN.length, 9); eq(W3.COPYCAT_EXTRA.length, 5); for (const id of W3.COPYCAT_MAIN.filter((i) => i !== 'ccace')) { const x = B32.map[id]; ok(x.monster.text && x.magic.text && x.trap.text, id); ok(x.atk >= 0 && x.atk <= 100, id); } ok(!B31.map.ccace); const ids = ccDeck(); eq(ids.length, 30); eq(ids.filter((i) => i === 'ccace').length, 3); eq(W3.pickExtras(ids, B32.map, () => 0.5, 10).length, 5); });
-C32('超越模倣: 相手ATK0・50・300・400に対して、戦闘の計算は相手+10。相手を倒し、ダメージは10。ATK400でも410', () => { for (const v of [0, 50, 300, 400]) { const g = GC({ turn: 3 }); const ace = put(g, 0, 'ccace', 'field'); const t = foeAt32(g, v); const hp = g.p[1].hp; battle(g, ace, t); ok(g.p[1].grave.includes(t.inst), 'ATK' + v + 'を倒す'); eq(hp - g.p[1].hp, 10, 'ATK' + v + 'のダメージは10'); ok(ace.onField); eq(g.atk(ace), 0, '戦闘後は元のATK0'); } });
-C32('模倣は永続しない: 何度戦闘しても蓄積しない。戦闘ごとに相手のATKを参照する', () => { const g = GC({ turn: 3 }); const ace = put(g, 0, 'ccace', 'field'); const t1 = foeAt32(g, 300); battle(g, ace, t1); eq(g.atk(ace), 0); const t2 = foeAt32(g, 100); const hp = g.p[1].hp; battle(g, ace, t2); eq(hp - g.p[1].hp, 10, '2回目はATK100+10'); eq(ace.mods.length, 0, 'modsは増えない'); });
-C32('守備でも模倣: 相手に攻撃されたとき、相手ATK+10になって反撃で勝つ(相手が破壊され、攻撃側が10ダメージ)', () => { const g = GC({ turn: 3 }); g.active = 1; const ace = put(g, 0, 'ccace', 'field'); const atk = foeAt32(g, 350); atk.attacked = false; const hp = g.p[1].hp; g.attack(1, atk, ace); g.flush(); ok(g.p[1].grave.includes(atk.inst), '攻撃してきた大型が倒される'); ok(ace.onField); eq(hp - g.p[1].hp, 10); });
-C32('ダイレクトアタックは基本ATK0のまま(ダメージなし)。効果・耐性はコピーしない', () => { const g = GC({ turn: 3 }); g.active = 0; const ace = put(g, 0, 'ccace', 'field'); const hp = g.p[1].hp; ace.attacked = false; g.attack(0, ace, null); g.flush(); eq(g.p[1].hp, hp); const g2 = GC({ turn: 3 }); const ace2 = put(g2, 0, 'ccace', 'field'); const t = put(g2, 1, 'gastrazel', 'field'); g2.addMod(t, 0, true); ok(!g2.immune(ace2), '耐性はコピーしない'); });
-C32('戦闘破壊耐性は有効: 戦闘では破壊されない耐性(bguard)の相手は倒せない', () => { const g = GC({ turn: 3 }); const ace = put(g, 0, 'ccace', 'field'); const t = foeAt32(g, 300); t.bguard = 1; battle(g, ace, t); ok(t.onField, '耐性で残る'); eq(t.bguard, 0); });
+C32('超越模倣(2026-12-29 変更): 場に出たとき、相手の場で最も高いATK+10で固定。相手ATK0・50・300・400の相手を倒し、ダメージは10', () => { for (const v of [0, 50, 300, 400]) { const g = GC({ turn: 3 }); const t = foeAt32(g, v); foeAt32(g, 0); const ace = put(g, 0, 'ccace', 'field'); eq(g.atk(ace), v + 10, '最も高い相手+10'); const hp = g.p[1].hp; battle(g, ace, t); ok(g.p[1].grave.includes(t.inst), 'ATK' + v + 'を倒す'); eq(hp - g.p[1].hp, 10, 'ATK' + v + 'のダメージは10'); ok(ace.onField); eq(g.atk(ace), v + 10, '戦闘後も同じ値(固定)'); } });
+C32('超越模倣は固定: あとから出た、より強い相手には負ける。相手の場が空なら10。戦闘では写し直さない', () => { const g = GC({ turn: 3 }); foeAt32(g, 200); const ace = put(g, 0, 'ccace', 'field'); eq(g.atk(ace), 210); const big = foeAt32(g, 300); eq(g.atk(ace), 210, 'あとから出た相手では変わらない'); battle(g, ace, big); ok(!ace.onField && big.onField, '210 vs 300 で負ける'); const g2 = GC({ turn: 3 }); const a2 = put(g2, 0, 'ccace', 'field'); eq(g2.atk(a2), 10, '相手の場が空なら10'); });
+C32('守備では写さない: 場に出たあとに現れた大型に攻撃されると負ける(固定値のまま)', () => { const g = GC({ turn: 3 }); foeAt32(g, 100); const ace = put(g, 0, 'ccace', 'field'); eq(g.atk(ace), 110); g.active = 1; const atk = foeAt32(g, 350); atk.attacked = false; const hp = g.p[0].hp; g.attack(1, atk, ace); g.flush(); ok(!ace.onField && atk.onField, '350 に 110 で負ける'); eq(hp - g.p[0].hp, 240); });
+C32('ダイレクトアタックは固定されたATKでダメージ。効果・耐性はコピーしない。墓地から戻ると決まり直す', () => { const g = GC({ turn: 3 }); g.active = 0; const t = foeAt32(g, 150); const ace = put(g, 0, 'ccace', 'field'); g.p[1].field.length = 0; t.onField = false; const hp = g.p[1].hp; ace.attacked = false; g.attack(0, ace, null); g.flush(); eq(hp - g.p[1].hp, 160); const g2 = GC({ turn: 3 }); const ace2 = put(g2, 0, 'ccace', 'field'); const t2 = put(g2, 1, 'gastrazel', 'field'); g2.addMod(t2, 0, true); ok(!g2.immune(ace2), '耐性はコピーしない'); const g3 = GC({ turn: 3 }); foeAt32(g3, 100); const a3 = put(g3, 0, 'ccace', 'field'); eq(g3.atk(a3), 110); g3.destroy(a3, 'effect'); g3.flush(); foeAt32(g3, 300); const inst = g3.p[0].grave.find((i) => i.def.id === 'ccace'); const b3 = g3.summon(0, inst, 'special'); g3.flush(); eq(g3.atk(b3), 310, '戻ったときの相手で決まり直す(前の値は残らない)'); });
+C32('戦闘破壊耐性は有効: 戦闘では破壊されない耐性(bguard)の相手は倒せない', () => { const g = GC({ turn: 3 }); const t = foeAt32(g, 300); const ace = put(g, 0, 'ccace', 'field'); t.bguard = 1; battle(g, ace, t); ok(t.onField, '耐性で残る'); eq(t.bguard, 0); });
 C32('エクストラ: 偽神の肖像はATK300以上にだけ模倣、終末の写神は相手が1体のときだけ、鏡界の反逆者・千貌の贋作者のATK上昇', () => { const g = GC({ turn: 3, extras: [['xccportrait'], []] }); const p = put(g, 0, 'xccportrait', 'field'); const small = foeAt32(g, 200); battle(g, p, small); ok(small.onField, '300未満は模倣しない(ATK0で負ける)'); const g2 = GC({ turn: 3 }); const p2 = put(g2, 0, 'xccportrait', 'field'); const big = foeAt32(g2, 350); battle(g2, p2, big); ok(g2.p[1].grave.includes(big.inst)); const g3 = GC({ turn: 3 }); const gd = put(g3, 0, 'xccgod', 'field'); const a = foeAt32(g3, 200), b = foeAt32(g3, 300); battle(g3, gd, b); ok(b.onField, '相手が2体のときは模倣しない'); g3.p[1].field.splice(g3.p[1].field.indexOf(a), 1); a.onField = false; const g4 = GC({ turn: 3 }); const gd4 = put(g4, 0, 'xccgod', 'field'); const c4 = foeAt32(g4, 300); battle(g4, gd4, c4); ok(g4.p[1].grave.includes(c4.inst), '1体のときは模倣'); const g5 = GC({ turn: 3 }); const f5 = put(g5, 0, 'xccforger', 'field'); foeAt32(g5, 100); foeAt32(g5, 100); eq(g5.atk(f5), 50 + 100); const g6 = GC({ turn: 3 }); const r6 = put(g6, 0, 'xccrebel', 'field'); const buff = foeAt32(g6, 100); g6.addMod(buff, 200, true); eq(g6.atk(r6), 100 + 200 + (CT32.dummy.atk ? 0 : 0) - 0 + (g6.atk(buff) - buff.def.atk - 200)); });
 C32('エースの蘇生・回収: 鏡面培養体が墓地から手札へ、残滓回収体の呪文で蘇生(場にエースがいないとき)', () => { const g = GC({ turn: 3 }); put(g, 0, 'ccace', 'grave'); const m = g.mk('ccculture', 0); m.zone = 'limbo'; g.summon(0, m, 'normal'); g.flush(); ok(g.p[0].hand.some((i) => i.def.id === 'ccace')); const g2 = GC({ turn: 3 }); put(g2, 0, 'ccace', 'grave'); ok(B32.map.ccremnant.magic.can(g2, { player: 0 })); const i = put(g2, 0, 'ccremnant', 'limbo'); i.zone = 'limbo'; B32.map.ccremnant.magic.resolve(g2, { player: 0, def: B32.map.ccremnant }); g2.flush(); ok(g2.p[0].field.some((x) => x.def.ace)); put(g2, 0, 'ccace', 'grave'); ok(!B32.map.ccremnant.magic.can(g2, { player: 0 }), '場にエースがいると蘇生できない'); });
 C32('既存カードへの影響なし: v3.1までの収録はATK不変。模倣持ち以外の戦闘は従来どおり', () => { for (const d of B31.list) { ok(B32.map[d.id], d.id); eq(B32.map[d.id].atk, d.atk, d.id); } const g = GC({ turn: 3 }); const a = put(g, 0, 'dummy', 'field'); const t = foeAt32(g, 500); battle(g, a, t); ok(t.onField && !a.onField, 'ATK100 vs 500: 従来どおり負ける'); });
@@ -1977,7 +1977,7 @@ T39('No.061 戦場の伝令は廃止: v3.9の札の一覧になく、どのデ�
   ok(!B39.map.herald && !CT39.herald, '一覧にない'); ok(B38y.map.herald, 'v3.8にはある');
   for (const [k, d] of Object.entries(PS39)) ok(!d.ids.includes('herald'), k + ' に入っていない'); for (const k of Object.keys(PS39)) ok(PS39[k].ids.length === (k === 'overcopy' ? 41 : 30), k + ' は30枚(贋作のみ41枚)');
   ok(PS39.ikkan.ids.length === 30);
-  for (const k of Object.keys(PS39).filter((k) => !['starbreak','immune','overcopy','convert','crazyliquid','berserk','shield','proto','kodoku','reboot','agent','knowledge','balancer','flyai','runaway','renaissance','tsuka'].includes(k))) for (const i of PS39[k].ids) ok(B39.map[i], k + ':' + i); });   // v3.9より後に増えたデッキ(No.67〜)の札は、v3.9の一覧にない
+  for (const k of Object.keys(PS39).filter((k) => !['starbreak','immune','overcopy','convert','crazyliquid','berserk','bsmirror','flask','shield','proto','kodoku','reboot','agent','knowledge','balancer','flyai','runaway','renaissance','tsuka'].includes(k))) for (const i of PS39[k].ids) ok(B39.map[i], k + ':' + i); });   // v3.9より後に増えたデッキ(No.67〜)の札は、v3.9の一覧にない
 T39('No.064/065/068/087〜102 の調整: 岩石巨人ATK100 / 終末の鐘守は相手のATK最小を破壊 / 幸運の鼠の呪文は上限2枚 / 傀儡支配・魔女は全員ATK100', () => {
   eq(B39.map.golem.atk, 100); ok(/ATK最小/.test(B39.map.bellkeeper.monster.text));
   const g = GT(); g.turn = 3; g.active = 0; put(g, 1, 'dummy', 'field'); const lo = foeAt(g, 50), hi = foeAt(g, 300); const bk = put(g, 0, 'bellkeeper', 'hand'); g.normalSummon(0, bk); g.flush(); ok(!lo.onField, 'ATK最小を破壊'); ok(hi.onField, '大きい方は残る');
@@ -3277,6 +3277,158 @@ T15('[次元] 2026-12-27 除外する札を増やした: 探索者の呪文=山�
     put(g, 0, 'dmdust', 'grave'); sk.magic.resolve(g, c0); eq(g.p[0].banish.filter((i) => i.def.id === 'dmdust').length, 2, '山札に無ければ墓地から除外');
     g.turn = 5; g.comebacks(0); eq(g.p[0].field.filter((m) => m.def.id === 'dmdust').length, 2, '帰還する'); }
   { const g = G9(); g.turn = 3; g.active = 0; g.p[0].grave.length = 0; g.p[0].banish.length = 0; const c0 = { player: 0, def: df, ev: { player: 0 } }; eq(!!df.trap.cond(g, c0), false, '墓地にＳ・Ｕが無ければ発動しない'); put(g, 0, 'dmdust', 'grave'); const h = g.p[0].hand.length; eq(!!df.trap.cond(g, c0), true); df.trap.resolve(g, c0); eq(g.p[0].banish.filter((i) => i.def.id === 'dmdust').length, 1); eq(g.p[0].hand.length, h + 1); eq(!!df.trap.cond(g, { player: 0, def: df, ev: { player: 1 } }), false, '相手の召喚体が壊れたときは発動しない'); }
+});
+T15('[思い出(仮)] 2026-12-28 ひとひらの記憶(No.962): 墓地から除外して自分の1体を永続+10 / あなたとの思い出(No.963): ATK = 相手がこの対戦で召喚した最も高い元々のATK(その札が場を離れても残る)', () => {
+  const g = G9(); g.turn = 3; g.active = 0; g.phase = 'main'; for (const q of [0, 1]) { g.p[q].field.length = 0; g.p[q].traps.length = 0; g.p[q].hand.length = 0; }
+  const pe = put(g, 0, 'mmpetal', 'grave'), m = put(g, 0, 'dmdust', 'field'); const a0 = g.atk(m); ok(pe.def.monster.graveAct.can(g, 0, pe)); pe.def.monster.graveAct.run(g, 0, pe); eq(g.atk(m), a0 + 10, '永続+10'); ok(g.p[0].banish.includes(pe), '除外される'); ok(!g.p[0].grave.includes(pe));
+  const you = put(g, 0, 'xmmyou', 'field'); eq(g.atk(you), 0, '相手がまだ召喚していなければ0');
+  const h = put(g, 1, 'dmraider', 'hand'); const em = g.summon(1, h, 'normal'); g.flush(); eq(g.atk(you), em.def.atk, '相手の召喚した最大の元々ATK'); g.destroy(em, 'effect'); g.flush(); eq(g.atk(you), em.def.atk, 'その札が場を離れても残る');
+  eq(you.def.extra.n, 2); ok(you.def.extra.duet, '自動のエクストラ選択からは外す');
+});
+T15('[新規3枚(仮)] 2026-12-28 背水の一手(No.964): 自分の場が空のときだけ呪文・仕掛けには使えない / 沈黙の巨像(No.965): 場にいる間、自分は呪文・仕掛けを発動できない(伏せるのは可) / 無人の陣(No.966): 召喚・呪文不可、自分に召喚体がいると伏せも発動もできない', () => {
+  const g = G9(); g.turn = 3; g.active = 0; g.phase = 'main'; for (const q of [0, 1]) { g.p[q].field.length = 0; g.p[q].traps.length = 0; } g.p[0].hand.length = 0;
+  const gm = put(g, 0, 'lkgambit', 'hand'); const en = put(g, 1, 'dmraider', 'field'); const has = (act, id) => g.mainOptions(0).some((o) => o.act === act && o.inst && o.inst.def.id === id);
+  ok(has('magic', 'lkgambit'), '場が空なら呪文で使える'); ok(has('summon', 'lkgambit'), '召喚はできる(効果なし)');
+  const own = put(g, 0, 'dmdust', 'field'); ok(!has('magic', 'lkgambit'), '自分に召喚体がいると使えない'); ok(/召喚体か仕掛け/.test(g.useWhy(0, gm, 'S')), '理由が出る'); g.p[0].field.length = 0;
+  const tp = put(g, 0, 'dmdust', 'hand'); g.setTrap(0, tp); ok(!has('magic', 'lkgambit'), '自分に伏せ札があると使えない'); g.p[0].traps.length = 0;
+  const h = g.p[0].hand.length; gm.def.magic.resolve(g, { player: 0, def: gm.def, target: en }); g.flush(); eq(en.onField, false, '相手1体を破壊'); eq(g.p[0].hand.length, h + 1, '1枚引く');
+  eq(gm.def.trap.kind, 'none', '仕掛けには使えない');
+  const col = put(g, 0, 'lkcolossus', 'hand'), sp = put(g, 0, 'dmseeker', 'hand'); put(g, 0, 'dmdust', 'grave'); const before = g.magicUsable(0, sp);
+  ok(!has('magic', 'lkcolossus'), '巨像は呪文で使えない'); const cm = g.summon(0, col, 'normal'); g.flush(); eq(g.atk(cm), 260);
+  eq(g.magicUsable(0, sp), false, '巨像がいる間は呪文を発動できない'); ok(/沈黙の巨像/.test(g.useWhy(0, sp, 'S')), '理由に巨像の名前');
+  const t1 = put(g, 0, 'lkgambit', 'hand'); const tr = put(g, 0, 'dmdust', 'hand'); g.setTrap(0, tr); g.turn = 5; const atk = put(g, 1, 'dmraider', 'field'); const ev = { type: 'ATTACK', player: 1, attacker: atk, target: cm };
+  eq(g.eligibleTraps(0, ev, []).length, 0, '巨像がいる間は仕掛けも発動できない'); g.destroy(cm, 'effect'); g.flush(); eq(g.magicUsable(0, sp), before, '巨像がいなくなれば元どおり');
+  const g2 = G9(); g2.turn = 3; g2.active = 0; g2.phase = 'main'; for (const q of [0, 1]) { g2.p[q].field.length = 0; g2.p[q].traps.length = 0; } g2.p[0].hand.length = 0;
+  const am = put(g2, 0, 'lkambush', 'hand'); ok(!g2.mainOptions(0).some((o) => o.inst === am), '召喚も呪文もできない'); ok(/召喚できません/.test(g2.useWhy(0, am, 'M')));
+  const m2 = put(g2, 0, 'dmdust', 'field'); g2.phase = 'set'; ok(am.def.setCond(g2, 0), '召喚体がいると伏せられない'); ok(/伏せられません/.test(g2.useWhy(0, am, 'T')));
+  g2.p[0].field.length = 0; ok(!am.def.setCond(g2, 0)); eq(g2.useWhy(0, am, 'T'), ''); g2.setTrap(0, am); g2.turn = 5; const a2 = put(g2, 1, 'dmraider', 'field'); const ev2 = { type: 'ATTACK', player: 1, attacker: a2, target: null, negated: false };
+  eq(g2.eligibleTraps(0, ev2, []).length, 1, '場が空なら発動できる'); g2.p[0].field.push(m2); eq(g2.eligibleTraps(0, ev2, []).length, 0, '後から召喚体が出ていると発動できない'); g2.p[0].field.length = 0;
+  am.def.trap.resolve(g2, { player: 0, def: am.def, ev: ev2 }); g2.flush(); eq(ev2.negated, true, '攻撃を無効'); eq(a2.onField, false, '攻撃した召喚体を破壊');
+  const P = W3.deckPresets(...Array(40).fill(true)); for (const k of Object.keys(P)) for (const id of ['lkgambit', 'lkcolossus', 'lkambush']) if (P[k].ids && P[k].ids.includes(id)) ok(false, k + ' に入っている');
+});
+T15('[新規2枚(仮)] 2026-12-28 倒れない案山子(No.967・ATK0): 1ターンに1度だけ戦闘で破壊されない(次のターンには戻る・効果破壊は防がない) / 鏡写しの旗手(No.968): 自身以外の味方に、相手の場の最大ATKぶんを加える', () => {
+  const g = G9(); g.turn = 3; g.active = 1; for (const q of [0, 1]) { g.p[q].field.length = 0; g.p[q].traps.length = 0; }
+  const sc = put(g, 0, 'lkscare', 'field'); eq(g.atk(sc), 0);
+  eq(g.destroy(sc, 'battle'), false, '1回目は防ぐ'); ok(sc.onField); eq(!!g.destroy(sc, 'battle'), true, '同じターンの2回目は破壊される'); eq(sc.onField, false);
+  const sc2 = put(g, 0, 'lkscare', 'field'); g.destroy(sc2, 'battle'); g.turn = 4; eq(g.destroy(sc2, 'battle'), false, '次のターンにはまた防ぐ'); eq(!!g.destroy(sc2, 'effect'), true, '効果破壊は防がない');
+  const g2 = G9(); g2.turn = 3; g2.active = 0; for (const q of [0, 1]) { g2.p[q].field.length = 0; g2.p[q].traps.length = 0; }
+  const s = put(g2, 0, 'lkscare', 'field'), bn = put(g2, 0, 'lkbanner', 'field'); eq(g2.atk(s), 0, '相手の場が空なら増えない'); eq(g2.atk(bn), 100);
+  const e1 = put(g2, 1, 'dmdust', 'field'), e2 = put(g2, 1, 'dmraider', 'field'); eq(g2.atk(s), 300, '相手の最大ATK(300)ぶん'); eq(g2.atk(bn), 100, '旗手自身は増えない');
+  g2.addMod(e2, 100, true); eq(g2.atk(s), 400, '相手の強化にも追従'); g2.destroy(e2, 'effect'); g2.flush(); eq(g2.atk(s), g2.atk(e1), '最大の札が消えたら次に高い札');
+  const bn2 = put(g2, 0, 'lkbanner', 'field'); eq(g2.atk(s), 2 * g2.atk(e1), '旗手2体なら2回ぶん'); eq(g2.atk(bn), 100 + g2.atk(e1), '旗手同士は互いに上げる');
+  const eb = put(g2, 1, 'lkbanner', 'field'); const v = g2.atk(s); ok(Number.isFinite(v) && v >= 0, '相手にも旗手がいても計算が止まらない');
+  g2.destroy(bn, 'effect'); g2.destroy(bn2, 'effect'); g2.flush(); eq(g2.atk(s), 0, '旗手がいなくなれば元に戻る');
+});
+T15('[COM] 2026-12-28 攻撃力ダウンの仕掛け: 1枚で返り討ちにできる攻撃には使う / すでに勝っている戦闘には重ねない / 1枚で足りなければ2枚合わせる(cfg.trapFix:false なら従来どおり重ねる)', () => {
+  const mk = () => { const g = G9(); g.turn = 4; g.active = 0; for (const q of [0, 1]) { g.p[q].field.length = 0; g.p[q].traps.length = 0; g.p[q].hand.length = 0; } return g; };
+  const ask = (g, ai, ev, chain) => { const el = g.eligibleTraps(1, ev, chain); const options = el.map((t) => ({ trap: t, label: t.inst.def.name })).concat([{ none: true, label: '発動しない' }]); const i = ai(g, { type: 'trap', player: 1, options, ev, chain }); return i < el.length ? el[i] : null; };
+  const run = (cfg, tAtk, trapIds) => { const g = mk(); const A = put(g, 0, 'dmraider', 'field'), T = put(g, 1, 'dmdust', 'field'); g.addMod(A, 240 - g.atk(A), true); g.addMod(T, tAtk - g.atk(T), true); for (const id of trapIds) g.setTrap(1, put(g, 1, id, 'hand')); g.turn = 6; const ai = W3.makeAI('HARD', 7, cfg); const ev = { type: 'ATTACK', player: 0, attacker: A, target: T, negated: false }; const chain = [], used = [];
+    for (let n = 0; n < 4; n++) { const t = ask(g, ai, ev, chain); if (!t) break; used.push(t.inst.def.id); g.activateTrap(1, t, ev, chain); } return used; };
+  eq(run({}, 150, ['ccace']).length, 1, '240 対 150: -100 で返り討ちにできるので使う');
+  eq(run({}, 200, ['ccace', 'ccshadow', 'ccace']).length, 1, '240 対 200: 1枚で足りる。3枚は重ねない');
+  eq(run({ trapFix: false }, 200, ['ccace', 'ccshadow', 'ccace']).length, 3, '従来は3枚とも重ねていた');
+  eq(run({}, 100, ['ccshadow', 'ccshadow']).length, 2, '240 対 100: 1枚では足りないが、2枚合わせれば返り討ち(40 対 100)');
+});
+T15('[新規(仮)] 2026-12-28 抜け道の案内人(No.969): 場にいる間、自分の元々のATK100以下は相手に召喚体がいても直接攻撃を選べる(ふつうの攻撃も選べる) / 呪文は1体にこのターンだけ / 元々のATKが100を超える札・支配中の札は対象外 / 旗手で上がった攻撃力のまま直接攻撃', () => {
+  const g = G9(); g.turn = 3; g.active = 0; g.phase = 'attack'; for (const q of [0, 1]) { g.p[q].field.length = 0; g.p[q].traps.length = 0; g.p[q].hand.length = 0; }
+  const sc = put(g, 0, 'lkscare', 'field'), big = put(g, 0, 'dmraider', 'field'), en = put(g, 1, 'dmraider', 'field'); const dir = (m) => g.attackOptions(0).some((o) => o.attacker === m && !o.target), nor = (m) => g.attackOptions(0).some((o) => o.attacker === m && o.target === en);
+  ok(!dir(sc), '案内人がいなければ直接攻撃できない'); const gd = put(g, 0, 'lkguide', 'field'); ok(dir(sc) && nor(sc), '直接攻撃も、ふつうの攻撃も選べる'); ok(dir(gd), '案内人自身(ATK50)も'); ok(!dir(big), '元々のATK300は対象外');
+  const bn = put(g, 0, 'lkbanner', 'field'); eq(g.atk(sc), g.atk(en), '旗手で相手の最大ATKぶん上がる'); ok(dir(sc), '上がっても元々のATKは0なので直接攻撃できる');
+  const hp = g.p[1].hp, a = g.atk(sc); g.attack(0, sc, null); g.flush(); eq(g.p[1].hp, hp - a, '上がった攻撃力のまま直接ダメージ'); ok(en.onField, '相手の召喚体はそのまま');
+  g.destroy(gd, 'effect'); g.flush(); const s2 = put(g, 0, 'lkscare', 'field'); ok(!dir(s2), '案内人がいなくなれば戻る');
+  const sp = put(g, 0, 'lkguide', 'hand'); sp.def.magic.resolve(g, { player: 0, def: sp.def, target: s2 }); ok(dir(s2), '呪文: このターンだけ'); g.turn = 5; ok(!dir(s2), '次の自分のターンには切れている');
+});
+T15('[狂戦士] 2026-12-29 止まらぬ戦列(No.970・仮): 素材=狂乱の下級2体 / 合成召喚時に墓地の狂乱の下級を2体まで起こす / 起こされた札は攻撃力0・その戦闘では持ち主は戦闘ダメージを受けない(倒れたときの効果は働く)', () => {
+  require('../src/cards_bs.js'); const CB = Object.assign({}, W3.buildCards(require('../src/balance_v3_9.js'), 'v3.9', { tri: true }).map, { dummy: TEST_CARDS.dummy }); ok(CB.bsaxe && CB.xbshorde && CB.xbsorder, '狂戦士とエクストラ2枚が収録される'); ok(W3.CARD_NO.xbshorde === 970 && W3.CARD_NO.xbsorder === 971);
+  const g = G({ cards: CB, extras: [['xbshorde', 'xbsorder'], []] }); g.turn = 3; g.active = 0; g.phase = 'main'; for (const q of [0, 1]) { g.p[q].field.length = 0; g.p[q].traps.length = 0; g.p[q].hand.length = 0; g.p[q].grave.length = 0; }
+  const a = put(g, 0, 'bsaxe', 'field'), b = put(g, 0, 'bschain', 'field'); const x = g.p[0].extra.find((i) => i.def.id === 'xbshorde'); ok(g.fusionCheck(0, x).ok, '狂乱の下級2体で合成できる');
+  const xm = g.fusionSummon(0, x); g.flush(); ok(xm && xm.onField); const f = g.p[0].field.filter((m) => m !== xm); eq(f.length, 2, '素材にした2体が墓地から起こされる'); ok(f.every((m) => g.atk(m) === 0 && m.noBD), '攻撃力0・戦闘ダメージなしの印');
+  const en = put(g, 1, 'bsbeast', 'field'); const ch = f.find((m) => m.def.id === 'bschain'); const hp0 = g.p[0].hp, hp1 = g.p[1].hp; g.attack(0, ch, en); g.flush();
+  eq(ch.onField, false, '攻撃力0で倒れる'); eq(g.p[0].hp, hp0, '自分は戦闘ダメージを受けない'); eq(g.p[1].hp, hp1 - 100, '巨漢の「破壊されたとき100ダメージ」は働く');
+  const ax = put(g, 0, 'bsaxe', 'field'); const en2 = put(g, 1, 'bsbeast', 'field'); g.addMod(ax, -200, true); const h2 = g.p[0].hp; g.attack(0, ax, en2); g.flush(); ok(g.p[0].hp < h2, 'ふつうに出した札は、負ければ戦闘ダメージを受ける');
+  for (const q of [0, 1]) g.p[q].field.length = 0; const c1 = put(g, 0, 'bsguard', 'field'), c2 = put(g, 0, 'bsdrum', 'field'), c3 = put(g, 0, 'bsaxe', 'field'); const o = g.p[0].extra.find((i) => i.def.id === 'xbsorder'); const base = g.atk(c3); const om = g.fusionSummon(0, o); g.flush(); ok(om && om.onField, '号令も狂乱の下級2体で出せる');
+  const rest = g.p[0].field.filter((m) => m !== om); eq(rest.length, 1, '号令は蘇生しない'); eq(g.atk(rest[0]), rest[0].def.atk + 100, '狂乱の下級は+100'); eq(g.atk(om), 150, '号令自身は上がらない'); g.destroy(om, 'effect'); g.flush(); eq(g.atk(rest[0]), rest[0].def.atk, '号令がいなくなれば戻る');
+});
+T15('[喰らう] 2026-12-29 電脳の食べ放題: 元のATK100 / 墓地から喰えるのは2回まで、3回目は山札から(外れれば破壊)', () => {
+  require('../src/cards_kx.js'); const CK = Object.assign({}, W3.buildCards(require('../src/balance_v3_9.js'), 'v3.9', { tri: true }).map, { dummy: TEST_CARDS.dummy }); ok(CK.kxbuffet, '収録'); eq(CK.kxbuffet.atk, 100);
+  const mk = (deckId) => { const g = G({ cards: CK, deck0: Array(30).fill(deckId) }); g.turn = 3; g.active = 0; g.phase = 'main'; for (const q of [0, 1]) { g.p[q].field.length = 0; g.p[q].traps.length = 0; g.p[q].hand.length = 0; g.p[q].grave.length = 0; } for (let i = 0; i < 4; i++) put(g, 0, 'khbook', 'grave'); return g; };
+  const g = mk('khbook'); const h = put(g, 0, 'kxbuffet', 'hand'); const m = g.summon(0, h, 'normal'); g.flush(); eq(g.p[0].grave.filter((i) => i.def.id === 'khbook').length, 2, '墓地から喰ったのは2枚だけ(4枚中)'); eq(g.atk(m), 250, '3回目は山札の人類の知識に当たり +150'); ok(m.onField);
+  const g2 = mk('kxbuffet'); const h2 = put(g2, 0, 'kxbuffet', 'hand'); const m2 = g2.summon(0, h2, 'normal'); g2.flush(); eq(g2.p[0].grave.filter((i) => i.def.id === 'khbook').length, 2, '墓地が残っていても3回目は山札から'); eq(m2.onField, false, '山札で自分の札を喰うと外れて破壊される');
+});
+T15('[調整] 2026-12-30 磁気テープの保管庫: 召喚時の墓地送りは選ばずランダム2枚(選択の問いが出ない)', () => {
+  const g = G9(); g.turn = 3; g.active = 0; g.p[0].deck.length = 0; g.p[0].grave.length = 0; for (const id of ['khbook', 'khpress', 'khbook', 'kxsoup']) put(g, 0, id, 'deck');
+  let asked = 0; const pk = g.pick; g.pick = function () { asked++; return pk.apply(this, arguments); };
+  const m = put(g, 0, 'khtape', 'hand'); g.summon(0, m); g.flush();
+  eq(asked, 0, '選ぶ問いは出ない'); eq(g.p[0].grave.filter((i) => i.def.kxh).length, 2, '人類の知識がちょうど2枚墓地へ'); ok(g.p[0].deck.some((i) => i.def.id === 'kxsoup'), '人類の知識でない札は残る');
+  ok(/ランダム/.test(m.def.monster.text));
+});
+T15('[調整] 2026-12-30 人類の知識を墓地へ送る効果は、エクストラ以外すべてランダム(選ぶ問いが出ない)。頁を重ねる者だけ選ぶ', () => {
+  const run = (id, mode) => { const g = G9(); g.turn = 3; g.active = 0; g.p[0].deck.length = 0; g.p[0].grave.length = 0; for (const x of ['khpress', 'khpress', 'kxsoup', 'kxsoup']) put(g, 0, x, 'deck');
+    let asked = 0; const pk = g.pick; g.pick = function () { asked++; return pk.apply(this, arguments); };
+    const m = put(g, 0, id, 'hand'); if (mode === 'summon') g.summon(0, m); else m.def.magic.resolve(g, { player: 0, card: m, inst: m }); g.flush();
+    return { asked, n: g.p[0].grave.filter((i) => i.def.kxh && i !== m).length }; };
+  for (const [id, mode] of [['kxfirst', 'magic'], ['khbook', 'summon'], ['khherb', 'magic'], ['khtape', 'magic']]) { if (!C9[id]) { ok(false, id + ' が無い'); continue; } const r = run(id, mode); eq(r.asked, 0, id + ': 選ぶ問いは出ない'); eq(r.n, 1, id + ': 1枚墓地へ'); ok(/ランダム/.test(C9[id][mode === 'summon' ? 'monster' : 'magic'].text), id + ': 文面'); }
+  ok(/ランダム/.test(C9.khtape.trap.text)); ok(!/ランダム/.test(C9.kxpage.monster ? C9.kxpage.monster.text : ''), '頁を重ねる者は選ぶまま');
+});
+T15('[調整] 2026-12-30 【喰らう】: 墓地に人類の知識が複数あっても、選ばずランダムに1枚を除外(問いが出ない)', () => {
+  const g = G9(); g.turn = 3; g.active = 0; g.p[0].deck.length = 0; g.p[0].grave.length = 0; g.p[0].banish.length = 0; for (const x of ['khbook', 'khpress', 'khtape']) put(g, 0, x, 'grave'); put(g, 0, 'kxsoup', 'deck'); put(g, 0, 'kxsoup', 'deck');
+  let asked = 0; const pk = g.pick; g.pick = function () { asked++; return pk.apply(this, arguments); };
+  const m = put(g, 0, 'kxfirst', 'hand'); g.summon(0, m); g.flush();
+  eq(asked, 0, '選ぶ問いは出ない'); eq(g.p[0].banish.filter((i) => i.def.kxh).length, 1, '墓地の人類の知識が1枚だけ除外される'); eq(g.p[0].grave.filter((i) => i.def.kxh).length, 2); ok(g.p[0].field.some((x) => x && x.def.id === 'kxfirst'), '場に残る');
+});
+T15('[調整] 2026-12-30 博物館を平らげる者: ATK 300→200', () => { eq(C9.kxmuseum.atk, 200); });
+T15('[新規(仮)] 2026-12-29 葬送蛾(No.972・ATK200): 素材=元々のATK200以上2体(199以下は不可) / 破壊されたとき、相手の山札だけ3枚墓地へ(自分の山札は減らない)', () => {
+  const g = G9({ extras: [['xmoth'], []] }); g.turn = 3; g.active = 0; g.phase = 'main'; for (const q of [0, 1]) { g.p[q].field.length = 0; g.p[q].traps.length = 0; }
+  const x = g.p[0].extra.find((i) => i.def.id === 'xmoth'); const a = put(g, 0, 'dmraider', 'field'); const lo = put(g, 0, 'dmdust', 'field'); ok(lo.def.atk < 200 && a.def.atk >= 200); ok(!g.fusionCheck(0, x).ok, 'ATK200未満が混じると出せない');
+  g.p[0].field.length = 0; put(g, 0, 'dmraider', 'field'); put(g, 0, 'dmraider', 'field'); ok(g.fusionCheck(0, x).ok, 'ATK200以上2体で出せる'); const m = g.fusionSummon(0, x); g.flush(); ok(m && m.onField); eq(g.atk(m), 200);
+  const d0 = g.p[0].deck.length, d1 = g.p[1].deck.length; g.destroy(m, 'effect'); g.flush(); eq(g.p[1].deck.length, d1 - 3, '相手の山札が3枚減る'); eq(g.p[0].deck.length, d0, '自分の山札は減らない'); ok(x.def.extra.duet, '自動のエクストラ選択からは外してある');
+});
+T15('[喰らう] 2026-12-29 禁書を呑む者(No.973・仮): 呪文は学習量8以上のときだけ / 相手の召喚体1体を除外(墓地へ行かない・戦闘で倒せない札にも効く)', () => {
+  require('../src/cards_kx.js'); const CK = Object.assign({}, W3.buildCards(require('../src/balance_v3_9.js'), 'v3.9', { tri: true, copycat: true }).map, { dummy: TEST_CARDS.dummy }); ok(CK.kxforbid, '収録'); eq(W3.CARD_NO.kxforbid, 973);
+  const g = G({ cards: CK }); g.turn = 3; g.active = 0; g.phase = 'main'; for (const q of [0, 1]) { g.p[q].field.length = 0; g.p[q].traps.length = 0; g.p[q].hand.length = 0; g.p[q].grave.length = 0; g.p[q].banish.length = 0; }
+  const f = put(g, 0, 'kxforbid', 'hand'); const en = put(g, 1, 'ccace', 'field'); for (let i = 0; i < 7; i++) put(g, 0, 'khbook', 'banish');
+  eq(g.magicUsable(0, f), false, '学習量7では使えない'); ok(/学習量が8以上/.test(g.useWhy(0, f, 'S')), '理由が出る'); put(g, 0, 'khbook', 'banish'); eq(g.magicUsable(0, f), true, '学習量8で使える');
+  f.def.magic.resolve(g, { player: 0, def: f.def, target: en }); g.flush(); eq(en.onField, false); ok(g.p[1].banish.some((i) => i.def.id === 'ccace'), '除外ゾーンへ'); ok(!g.p[1].grave.some((i) => i.def.id === 'ccace'), '墓地へは行かない(培養体で戻せない)');
+});
+T15('COM 2026-12-29 倒す相手を選べるとき: 自分にしか倒せない一番強い相手を倒し、弱い相手は味方に任せる(ダメージの大きさだけで選ばない)', () => { const ai = W3.makeAI('HARD', 7), old = W3.makeAI('HARD', 7, { tgtPick: false });
+  const mk = () => { const g = GE({ turn: 3 }); const big = put(g, 1, 'dummy', 'field'); g.addMod(big, 350 - g.atk(big), true); const mid = put(g, 1, 'dummy', 'field'); g.addMod(mid, 250 - g.atk(mid), true); const a = put(g, 0, 'dummy', 'field'); g.addMod(a, 360 - g.atk(a), true); const b = put(g, 0, 'dummy', 'field'); g.addMod(b, 260 - g.atk(b), true); g.phase = 'battle'; return { g, big, mid, a, b }; };
+  { const { g, big, a } = mk(); const opts = g.attackOptions(0); const i = ai(g, { type: 'attack', player: 0, options: opts }); ok(opts[i].act === 'attack' && opts[i].target === big && opts[i].attacker === a, '360 の札は 350 を倒しに行く(250 は 260 の味方に任せる)'); }
+  { const { g, mid, b } = mk(); const opts = g.attackOptions(0).filter((o) => o.act !== 'attack' || o.attacker === b); const i = ai(g, { type: 'attack', player: 0, options: opts }); ok(opts[i].act === 'attack' && opts[i].target === mid, '260 の札は倒せる 250 を攻撃'); }
+  { const { g, big, mid, a } = mk(); const opts = g.attackOptions(0); const i = old(g, { type: 'attack', player: 0, options: opts }); ok(opts[i].act === 'attack', '切替を外した旧判断でも攻撃はする'); }
+});
+T15('COM 2026-12-29 攻撃フェイズ中に狂乱の札を戻すとき: すぐ強制される攻撃で勝てる札を選ぶ(負けて倒れる札を選ばない) / エクストラの払い方は payFn(画面の「電力」表示と名前が重ならない)', () => {
+  require('../src/cards_bs.js'); require('../src/cards_kx.js'); const CK = Object.assign({}, W3.buildCards(require('../src/balance_v3_9.js'), 'v3.9', { tri: true, copycat: true }).map, { dummy: TEST_CARDS.dummy });
+  ok(typeof CK.kxpage.extra.payFn === 'function' && CK.kxpage.extra.pay === undefined, 'pay(電力の数値)とは別名');
+  const g = G({ cards: CK }); g.turn = 3; g.active = 0; g.phase = 'battle'; for (const q of [0, 1]) { g.p[q].field.length = 0; g.p[q].traps.length = 0; g.p[q].hand.length = 0; g.p[q].grave.length = 0; } g.p[0].hp = 90;
+  const en = put(g, 1, 'dummy', 'field'); g.addMod(en, 270 - g.atk(en), true); const ids = ['bsflag', 'bsscout', 'bsaxe', 'bsguard', 'bsroar', 'bschain']; const items = ids.map((id) => put(g, 0, id, 'grave'));
+  const ai = W3.makeAI('HARD', 7); const i = ai(g, { type: 'pick', hint: 'card', player: 0, options: items.map((it) => ({ item: it, label: it.def.name })) }); eq(items[i].def.id, 'bsaxe', '攻撃時+100で300になり、270に勝てる斧兵を戻す');
+});
+T15('[瓶] 2026-12-29 瓶の中の小さな者たち(No.975〜990・仮): 【結合】は決まった元素2体 / 出たときに1度だけ効果 / 【分解】でエクストラへ戻り素材が場に戻る(1ターン1度) / 手札から結合 / 切り札は分解できない', () => {
+  const CK = Object.assign({}, W3.buildCards(require('../src/balance_v3_9.js'), 'v3.9', { tri: true, copycat: true }).map, { dummy: TEST_CARDS.dummy }); eq(W3.CARD_NO.fkh, 975); eq(W3.CARD_NO.xfkday, 990); eq(W3.FK_MAIN.length, 30); ok(!W3.CARD_NO.__proto__.x && Math.max(...Object.values(W3.CARD_NO)) === 990, '1000番は空いている');
+  const mk = () => { const g = G({ cards: CK }); g.turn = 3; g.active = 0; g.phase = 'main'; for (const q of [0, 1]) { g.p[q].field.length = 0; g.p[q].traps.length = 0; g.p[q].hand.length = 0; g.p[q].grave.length = 0; g.p[q].extra.length = 0; } return g; };
+  { const g = mk(); const w = put(g, 0, 'xfkwater', 'extra'), r = put(g, 0, 'xfkrust', 'extra'); const h = put(g, 0, 'fkh', 'field'); g.queue.length = 0; eq(g.fusionCheck(0, w).ok, false, '水素だけでは水の姉妹は出せない'); ok(/火を呼ぶ息/.test(g.fusionCheck(0, w).why), '足りない素材が理由に出る'); const o = put(g, 0, 'fko', 'field'); g.queue.length = 0; eq(g.fusionCheck(0, w).ok, true, '水素＋酸素で出せる'); eq(g.fusionCheck(0, r).ok, false, '鉄がいないので錆びた巨人は出せない');
+    g.p[0].deck.length = 0; for (let i = 0; i < 4; i++) put(g, 0, 'dummy', 'deck'); const h0 = g.p[0].hand.length; const m = g.fusionSummon(0, w); g.flush(); ok(m && m.onField, '結合できる'); eq(g.p[0].hand.length, h0 + 2, '出たときに2枚引く'); eq(g.p[0].field.length, 1); eq((m.mats || []).length, 2, '素材の控え');
+    const kp = put(g, 0, 'fkkeeper', 'hand'); eq(g.magicUsable(0, kp), true, '化合物がいれば分解できる'); kp.def.magic.resolve(g, { player: 0, def: kp.def }); g.queue.length = 0; ok(!m.onField && g.p[0].extra.includes(w), '化合物はエクストラへ戻る'); eq(g.p[0].field.filter((x) => x.def.fkE).length, 2, '素材の元素2体が場に戻る'); eq(g.fusionCheck(0, w).ok, true, '同じ化合物をもう一度結合できる');
+    const m2 = g.fusionSummon(0, w); g.flush(); ok(m2 && m2.onField); eq(g.magicUsable(0, kp), false, '分解は1ターンに1度'); }
+  { const g = mk(); const f = put(g, 0, 'xfkfire', 'extra'); put(g, 0, 'fkc', 'hand'); put(g, 0, 'fko', 'hand'); const ap = put(g, 0, 'fkappr', 'hand'); eq(g.magicUsable(0, ap), true, '手札に炭素と酸素があれば、見習いの呪文で結合できる'); const hp = g.p[1].hp; ap.def.magic.resolve(g, { player: 0, def: ap.def }); g.flush(); ok(g.p[0].field.some((m) => m.def.id === 'xfkfire'), '手札から燃える息が出る'); eq(hp - g.p[1].hp, 200, '出たときに200ダメージ'); eq(g.p[0].grave.filter((i) => i.def.fkE).length, 2, '手札の元素2体は墓地へ'); }
+  { const g = mk(); const d = put(g, 0, 'xfkday', 'extra'); put(g, 0, 'fkh', 'field'); put(g, 0, 'fkh', 'field'); put(g, 0, 'fko', 'field'); g.queue.length = 0; eq(g.fusionCheck(0, d).ok, false, '同じ名前が混ざると3種にならない'); put(g, 0, 'fks', 'field'); g.queue.length = 0; eq(g.fusionCheck(0, d).ok, true, '名前の違う元素3体で出せる'); const day = put(g, 0, 'xfkday', 'field'); g.queue.length = 0; const kp = put(g, 0, 'fkkeeper', 'hand'); eq(g.magicUsable(0, kp), false, '瓶の外の一日は分解できない'); }
+  { const g = mk(); const e1 = put(g, 1, 'dummy', 'field'), e2 = put(g, 1, 'dummy', 'field'); g.addMod(e2, 200, true); put(g, 0, 'xfkrust', 'extra'); put(g, 0, 'fkfe', 'field'); put(g, 0, 'fko', 'field'); g.queue.length = 0; const m = g.fusionSummon(0, g.p[0].extra[0]); g.flush(); ok(m && !e2.onField && e1.onField, '錆びた巨人: 一番強い相手だけを破壊'); }
+});
+T15('2026-12-30 No.039 衰弱の魔剣士: ATK150・仕掛けは攻撃モンスターをこのターン-200(召喚-100・呪文-200は据え置き)', () => { const D = W3.buildCards(require('../src/balance_v3_9.js'), 'v3.9', { tri: true }).map.wither; eq(D.atk, 150); eq(D.n.tDown, 200); eq(D.n.mDown, 100); eq(D.n.sDown, 200); ok(/-200。$/.test(D.trap.text), '仕掛けの文面も-200'); });
+T15('[喰らう] 2026-12-29 頁を重ねる者: 下級からエクストラへ(自分の場が空で相手3体以上のときだけ・墓地のAI下級2体を除外) / 合成召喚時に人類の知識を墓地へ / 破壊されたら1枚引く', () => {
+  require('../src/cards_kx.js'); const CK = Object.assign({}, W3.buildCards(require('../src/balance_v3_9.js'), 'v3.9', { tri: true, copycat: true }).map, { dummy: TEST_CARDS.dummy }); ok(CK.kxpage && CK.kxpage.extra, 'エクストラとして収録'); ok(!W3.KX_MAIN.includes('kxpage'), '通常デッキからは外れる'); { const PR = W3.deckPresets ? null : null; const bs = ['bsaxe','bsaxe','bsaxe','bsroar','bsroar','bsroar','bschain','bschain','bschain','bsboy','bsboy','bsboy','bsguard','bsguard','bsguard','bsscout','bsscout','bsscout','bsflag','bsflag','bsflag','ccace','ccace','ccace','ccdrop','ccdrop','ccdrop','ccculture','ccculture','ccculture']; for (let s = 1; s <= 12; s++) ok(!W3.pickExtrasFor('bsmirror', bs, CK, W3.mulberry32(s), 10).includes('kxpage'), '無関係なデッキのエクストラには付かない'); ok(W3.pickExtrasFor('knowledge', W3.KX_MAIN, CK, W3.mulberry32(1), 10).includes('kxpage'), '喰らうデッキには付く'); { const ex = W3.pickExtrasFor('knowledge', W3.KX_MAIN, CK, W3.mulberry32(1), 10); ok(ex.includes('xmoth') && ex.includes('xflower'), '2026-12-30 葬送蛾・葬送花も喰らうデッキのエクストラに入る'); eq(ex.length, 8); } } ok(W3.KX_MAIN.includes('kxforbid'), '代わりに禁書');
+  const g = G({ cards: CK }); g.turn = 3; g.active = 0; g.phase = 'main'; for (const q of [0, 1]) { g.p[q].field.length = 0; g.p[q].traps.length = 0; g.p[q].hand.length = 0; g.p[q].grave.length = 0; g.p[q].banish.length = 0; }
+  const x = put(g, 0, 'kxpage', 'extra'); put(g, 0, 'kxnews', 'grave'); eq(g.fusionCheck(0, x).ok, false, '墓地のAI下級が1体では出せない'); put(g, 0, 'kxreveal', 'grave'); put(g, 0, 'khbook', 'grave'); put(g, 1, 'dummy', 'field'); put(g, 1, 'dummy', 'field'); eq(g.fusionCheck(0, x).ok, false, '相手の場が2体では出せない'); ok(/相手の場に召喚体が3体以上/.test(g.fusionCheck(0, x).why), '理由が出る(相手の体数)'); put(g, 1, 'dummy', 'field'); eq(g.fusionCheck(0, x).ok, true, '自分の場が空・相手3体・墓地にAI下級2体で出せる');
+  const d = put(g, 0, 'dummy', 'field'); eq(g.fusionCheck(0, x).ok, false, '場に召喚体がいると出せない'); ok(/場に召喚体がいない/.test(g.fusionCheck(0, x).why), '理由が出る'); g.destroy(d, 'effect'); g.flush(); g.p[0].grave = g.p[0].grave.filter((i) => i.def.id !== 'dummy');
+  g.p[0].deck.length = 0; put(g, 0, 'khtape', 'deck'); put(g, 0, 'kxsoup', 'deck'); const m = g.fusionSummon(0, x); g.flush(); ok(m && m.onField, '合成召喚できる'); eq(g.atk(m), 200);
+  eq(g.p[0].banish.filter((i) => i.def.kxa).length, 2, '墓地のAI下級2体が除外される'); ok(g.p[0].grave.some((i) => i.def.id === 'khbook'), '人類の知識は墓地に残る'); ok(g.p[0].grave.some((i) => i.def.id === 'khtape'), 'デッキの人類の知識が墓地へ'); eq(g.p[0].deck.length, 1);
+  const h0 = g.p[0].hand.length; g.destroy(m, 'battle'); g.flush(); eq(g.p[0].hand.length, h0 + 1, '破壊されたら1枚引く');
+});
+T15('[新規(仮)] 2026-12-29 葬送花(No.974・ATK100): 素材=元々のATK100以上2体 / 合成召喚時、お互いにカードを1枚引く', () => {
+  const g = G9({ extras: [['xflower'], []] }); g.turn = 3; g.active = 0; g.phase = 'main'; for (const q of [0, 1]) { g.p[q].field.length = 0; g.p[q].traps.length = 0; }
+  const x = g.p[0].extra.find((i) => i.def.id === 'xflower'); put(g, 0, 'dmraider', 'field'); const z = put(g, 0, 'lkscare', 'field'); ok(!g.fusionCheck(0, x).ok, 'ATK0が混じると出せない');
+  g.p[0].field.length = 0; put(g, 0, 'dmraider', 'field'); put(g, 0, 'lkbanner', 'field'); ok(g.fusionCheck(0, x).ok, 'ATK100以上2体で出せる');
+  const d1 = g.p[1].deck.length, h1 = g.p[1].hand.length, d0 = g.p[0].deck.length, h0 = g.p[0].hand.length; const m = g.fusionSummon(0, x); g.flush(); ok(m && m.onField); eq(g.atk(m), 100); eq(g.p[1].deck.length, d1 - 1, '相手の山札-1'); eq(g.p[1].hand.length, h1 + 1, '相手の手札+1'); eq(g.p[0].deck.length, d0 - 1, '自分の山札-1'); eq(g.p[0].hand.length, h0 + 1, '自分の手札+1');
 });
 T15('[合作] 2026-12-27 合作 ― 幕と稿(No.961・ATK0): 素材=三幕劇場のエクストラ1体＋書斎のエクストラ1体(競作・下級・片側2体では出せない) / 同じターンに上演と再生成の両方を行うとターン終了時に章+1 / 片方だけでは進まない / 章3つで勝利(endReason gassaku) / 専用デッキ「幕と稿の合作」は30枚・同名3枚まで', () => {
   const mk = (ids) => { const g = G9(); g.turn = 3; g.active = 0; g.p[0].field.length = 0; g.p[0].extra.length = 0; const x = put(g, 0, 'xgassaku', 'extra'); for (const id of ids) put(g, 0, id, 'field'); return { g, x }; };
