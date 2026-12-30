@@ -28,6 +28,8 @@ Definition of done:
 - node tools/check_registry.js reports 0 problems
 - node sim/stress.js 1 reports "bad":0
 - the effect text of every new card matches what the code does
+If a test fails, read "fails" in out/test_results.json next to the assertion in that test.
+Do not delete or weaken an existing check; report the cause instead.
 When finished, report what you ran and what you did not run.
 ```
 
@@ -40,6 +42,19 @@ When finished, report what you ran and what you did not run.
 | `src/cards_<theme>.js` | add one card definition |
 | `src/card_numbers.js` | give the new card id the next free number (or run `node tools/assign_numbers.js`) |
 | `test/run_tests.js` | add a test for it |
+
+### Putting the card into an existing deck
+
+If the new card goes into (or replaces a card in) an existing deck, also change:
+
+| File | What to do |
+|---|---|
+| `src/ai.js` | edit that deck's `ids` (the list of 30). The starter deck is `std: { name: '始まりの国', ids: [...] }` |
+| `test/run_tests.js` | update any test that hard-codes that deck's contents (for the starter deck: `const SDK = [...]`) |
+
+- Use **the number after the current highest** (1000 is reserved; never use it). `node tools/assign_numbers.js` does this for you.
+- **Run `node ui/build.js` again** before reopening `dist/index.html`. Otherwise you are looking at the old build.
+- When checking on screen: **a trap is set face-down in your own "set traps" phase and fires on the opponent's turn**. It does nothing at the moment you play it.
 
 ### Shape of a card
 

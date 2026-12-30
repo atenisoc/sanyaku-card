@@ -60,6 +60,11 @@ def({ id: 'dmferry', name: '彼方への渡し守', atk: 100,
 - Monster triggers (`on`): `SUMMON`, `DESTROYED`, `ATTACK`, `MAGIC`, `TURNSTART`. `opt: true` = at most once per turn per card name.
 - Common engine calls: `g.draw(p, n)`, `g.damage(p, n)`, `g.heal(p, n)`, `g.destroy(mon, 'effect')`, `g.bounce(mon)`, `g.banishMon(mon)`, `g.addMod(mon, …)` (ATK changes — copy an existing call), `g.search(...)`, `g.salvageInst(p, inst)`, `g.revive(...)`, `g.pick(p, hint, label, list)` (player/CPU chooses one), `g.limitUsed(p, key)` / `g.limitInc(p, key)` (per-turn counters), `g.stat(name, p)`.
 - **Before using an engine call, grep an existing card that uses it and copy its exact arguments.** Signatures are not uniform.
+- Some theme files have shorthand builders (`mkM`/`mkS`/`mkT` in `src/cards_std.js`). **A builder may add a rule of its own** — `mkM` always sets `opt: true` (once per turn per card name). If the requested card has no such limit, write `on`/`resolve` directly instead of using the builder.
+- `g.addMod(mon, amount, permanent)`: the third argument is `true` for a permanent change and `false` for "this turn only".
+- Putting a new card into an existing deck means editing that deck's `ids` in `src/ai.js` **and** any test that hard-codes the deck (e.g. `const SDK = [...]` for the starter deck). `check_registry.js` cannot see that mismatch.
+- Card numbers: next after the current highest. **1000 is reserved.**
+- After any change, re-run `node ui/build.js`; `dist/index.html` is not rebuilt automatically.
 - Extra-deck cards add `extra: { theme, n, noReuse: true, exclusive: true }` (n = number of materials) and have only a `monster` role.
 - The `text` must describe exactly what the code does. Players read only the text.
 

@@ -68,6 +68,6 @@ if (args.length) {
 } else {
   for (const id of Object.keys(C.map)) { const r = checkCard(id); for (const e of r.err) { console.log(`× カード ${id}: ${e}`); bad++; } warns += r.warn.length; }
   for (const k of Object.keys(decks)) { const r = checkDeck(k); for (const e of r.err) { console.log(`× デッキ ${k}: ${e}`); bad++; } for (const w of r.warn) { if (!/絵/.test(w)) console.log(`△ デッキ ${k}: ${w}`); warns++; } }
-  console.log(`カード ${Object.keys(C.map).length}枚・デッキ ${Object.keys(decks).length}個を調べました(版 ${latest[1]})。問題 ${bad}件、注意 ${warns}件。`);
+  console.log(`カード ${Object.keys(C.map).length}枚・デッキ ${Object.keys(decks).length}個を調べました(カード表の版 ${latest[1]}。ゲームの版表示とは別の番号です)。問題 ${bad}件、注意 ${warns}件。`);
 }
 process.exit(bad ? 1 : 0);
